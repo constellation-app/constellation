@@ -19,6 +19,7 @@ import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import org.openide.util.Lookup;
 
 /**
@@ -134,7 +135,7 @@ public abstract class ConversationContributionProvider implements Comparable<Con
     public static List<ConversationContributionProvider> getCompatibleProviders(final GraphReadMethods graph) {
         final List<ConversationContributionProvider> compatibleProviders = new ArrayList<>();
         if (graph != null) {
-            for (ConversationContributionProvider provider : getProviders()) {
+            for (final ConversationContributionProvider provider : getProviders()) {
                 if (provider.isCompatibleWithGraph(graph)) {
                     compatibleProviders.add(provider);
                 }
@@ -147,4 +148,26 @@ public abstract class ConversationContributionProvider implements Comparable<Con
     public int compareTo(final ConversationContributionProvider other) {
         return Integer.compare(priority, other.priority);
     }
+
+    @Override
+    public int hashCode() {
+        int hash = 3;
+        hash = 43 * hash + Objects.hashCode(this.name);
+        hash = 43 * hash + this.priority;
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final ConversationContributionProvider other = (ConversationContributionProvider) obj;
+        return this.priority == other.priority && Objects.equals(this.name, other.name);
+    }
+    
 }

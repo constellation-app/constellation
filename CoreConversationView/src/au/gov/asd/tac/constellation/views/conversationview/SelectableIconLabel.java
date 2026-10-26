@@ -29,7 +29,6 @@ import javafx.scene.layout.HBox;
 public class SelectableIconLabel extends HBox {
 
     public SelectableIconLabel(final String text, boolean wrapText, String style, final TooltipPane tipsPane, final Image icon) {
-
         if (icon != null) {
             final ImageView imageView = new ImageView(icon);
             imageView.setFitHeight(20);

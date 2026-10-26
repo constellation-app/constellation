@@ -28,6 +28,10 @@ public class ConversationController {
     private final Conversation conversation = new Conversation();
     private final ConversationBox conversationBox = new ConversationBox(conversation);
     
+    private ConversationController() {
+        // Nothing to do here. We just only want people using the singleton instance.
+    }
+    
     /**
      * Singleton instance retrieval
      *

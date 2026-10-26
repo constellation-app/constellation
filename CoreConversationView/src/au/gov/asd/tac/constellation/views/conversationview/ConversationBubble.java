@@ -46,14 +46,12 @@ import javafx.scene.text.TextAlignment;
  */
 public class ConversationBubble extends VBox {
 
-    public static final double CORNER_RADIUS = 20;
-    public static final double PADDING = 10;
-    public static final double TAIL_OFFSET = 40;
-    public static final double TAIL_WIDTH = 10;
-    public static final double TAIL_HEIGHT = 18;
-    public static final double TAIL_TIP_OFFSET = 25;
-    public static final double TAIL_X_RADIUS = 50;
-    public static final double TAIL_Y_RADIUS = 50;
+    private static final double CORNER_RADIUS = 20;
+    private static final double TAIL_OFFSET = 40;
+    private static final double TAIL_WIDTH = 10;
+    private static final double TAIL_TIP_OFFSET = 25;
+    private static final double TAIL_X_RADIUS = 50;
+    private static final double TAIL_Y_RADIUS = 50;
 
     private final Rectangle bubbleGraphic;
     private final Path tail;
@@ -68,7 +66,6 @@ public class ConversationBubble extends VBox {
      * @param tipsPane A tool tips pane, e.g. to provide translation.
      */
     public ConversationBubble(final List<Region> contents, final ConversationMessage message, final TooltipPane tipsPane) {
-
         setCache(true);
         setCacheHint(CacheHint.SPEED);
 
@@ -98,13 +95,11 @@ public class ConversationBubble extends VBox {
         
         Region previousContent = null;
         for (final Region content : contents) {
-
             //Couldn't disable EnhancedTextArea scroll through css or java code. Reason is setWraptText disables horizantal scroll 
             //but unvoluntary enables vertical scroll. In this case, even setAutoHeight / autosize doesn't make any difference.
-            //So, to resize EnhancedTextArea hegith to fit to the content, capture EnhancedTextArea text height into hidden label 
+            //So, to resize EnhancedTextArea height to fit to the content, capture EnhancedTextArea text height into hidden label 
             //which auto grow as of text height unlike EnhancedTextArea which is adding a scroll. Then set EnhancedTextArea pref height as of hidden label height.
-            if (content instanceof EnhancedTextArea enhancedTextArea) {                
-                
+            if (content instanceof EnhancedTextArea enhancedTextArea) {
                 hiddenLabel.setText(enhancedTextArea.getText());
                 final Text helper = new Text();
                 helper.setText(enhancedTextArea.getText());
@@ -187,14 +182,14 @@ public class ConversationBubble extends VBox {
     }
 
     public final void setColor(final Color color) {
-        Color bottomColor = DARK_MODE ? color.darker() : color;
-        Color topColor = DARK_MODE ? color.brighter() : color.brighter().brighter();
+        final Color bottomColor = DARK_MODE ? color.darker() : color;
+        final Color topColor = DARK_MODE ? color.brighter() : color.brighter().brighter();
 
-        Stop[] stops = new Stop[]{
+        final Stop[] stops = new Stop[]{
             new Stop(0, topColor),
             new Stop(1, bottomColor)
         };
-        LinearGradient gradient = new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE, stops);
+        final LinearGradient gradient = new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE, stops);
 
         bubbleGraphic.setStroke(bottomColor);
         bubbleGraphic.setFill(gradient);

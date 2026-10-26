@@ -58,14 +58,11 @@ public class DefaultConversationColorProvider implements ConversationColorProvid
             final int colorPosition = colorPositions[senderPosition];
             if (colorPosition == 0) {
                 switch (message.getConversationSide()) {
-                    case LEFT:
-                        colorPositions[senderPosition] = ++leftVertexCount;
-                        break;
-                    case RIGHT:
-                        colorPositions[senderPosition] = rightVertexCount--;
-                        break;
-                    default:
-                        break;
+                    case LEFT -> colorPositions[senderPosition] = ++leftVertexCount;
+                    case RIGHT -> colorPositions[senderPosition] = rightVertexCount--;
+                    default -> {
+                        // do nothing
+                    }
                 }
             }
         }

@@ -48,11 +48,7 @@ public class DefaultConversationDatetimeProvider implements ConversationDatetime
         } else {
             for (final ConversationMessage message : messages) {
                 final ZonedDateTime dateTime = (ZonedDateTime) graph.getObjectValue(datetimeAttribute, message.getTransaction());
-                if (dateTime == null) {
-                    message.setDatetime(null);
-                } else {
-                    message.setDatetime(new DefaultConversationDatetime(dateTime, TemporalFormatting.ZONED_DATE_TIME_FORMATTER));
-                }
+                message.setDatetime(dateTime == null ? null : new DefaultConversationDatetime(dateTime, TemporalFormatting.ZONED_DATE_TIME_FORMATTER));
             }
         }
 

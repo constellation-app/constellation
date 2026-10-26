@@ -15,6 +15,7 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.plugins.AddContentAttributesPlugin;
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphWriteMethods;
 import au.gov.asd.tac.constellation.graph.ReadableGraph;
@@ -31,6 +32,7 @@ import au.gov.asd.tac.constellation.utilities.color.ConstellationColor;
 import au.gov.asd.tac.constellation.utilities.gui.MultiChoiceInputField;
 import au.gov.asd.tac.constellation.utilities.icon.UserInterfaceIconProvider;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
+import au.gov.asd.tac.constellation.utilities.text.SeparatorConstants;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationState;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationViewConcept;
@@ -43,7 +45,6 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
 import javafx.collections.ListChangeListener.Change;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -77,7 +78,6 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.util.Callback;
 import org.apache.commons.lang3.StringUtils;
 import org.eclipse.collections.api.map.primitive.MutableIntObjectMap;
 import org.eclipse.collections.impl.map.mutable.primitive.IntObjectHashMap;
@@ -99,7 +99,7 @@ import org.openide.util.HelpCtx;
  */
 public final class ConversationBox extends StackPane {
 
-    public static final double PADDING = 5;
+    private static final double PADDING = 5;
 
     private final Conversation conversation;
 
@@ -168,13 +168,13 @@ public final class ConversationBox extends StackPane {
         contentPerPageChoiceBox.valueProperty().addListener((observable, oldValue, newValue) -> {
             final Graph activeGraph = GraphManager.getDefault().getActiveGraph();
             if (activeGraph != null) {
-                final ReadableGraph graph = activeGraph.getReadableGraph();
-                conversation.setContentPerPage(contentPerPageChoiceBox.getValue());
-                messages.clear();
-                conversation.setPageNumber(pagination.currentPageIndexProperty().get());
-                messages.addAll(conversation.updateMessages(graph));
-                updatePages(conversation.getTotalPages());
-                graph.release();
+                try (final ReadableGraph graph = activeGraph.getReadableGraph()) {
+                    conversation.setContentPerPage(contentPerPageChoiceBox.getValue());
+                    messages.clear();
+                    conversation.setPageNumber(pagination.currentPageIndexProperty().get());
+                    messages.addAll(conversation.updateMessages(graph));
+                    updatePages(conversation.getTotalPages());
+                }
             }
         });
 
@@ -231,7 +231,7 @@ public final class ConversationBox extends StackPane {
         // When the list updates like during a selection, if there is any text
         // in the search field then highlight the text after the bubbles show
         // and update the found count label
-        messages.addListener((Change<? extends ConversationMessage> c) -> {
+        messages.addListener((final Change<? extends ConversationMessage> c) -> {
             updatePages(conversation.getTotalPages());
             highlightRegions(false);
             refreshCountUI(false);
@@ -251,7 +251,7 @@ public final class ConversationBox extends StackPane {
             isAdjustingSenderLabels = false;
         });
 
-        senderAttributesMultiChoiceInput.getCheckModel().getCheckedItems().addListener((final ListChangeListener.Change<? extends String> c) -> {
+        senderAttributesMultiChoiceInput.getCheckModel().getCheckedItems().addListener((final Change<? extends String> c) -> {
             if (!isAdjustingSenderLabels) {
                 updateSenderAttributes(senderAttributesMultiChoiceInput.getCheckModel().getCheckedItems());
             }
@@ -265,7 +265,7 @@ public final class ConversationBox extends StackPane {
             foundLabel.setStyle(FOUND_PASS_COLOR);
 
             // If they hit enter iterate through the results
-            searchCount = "\r".equals(e.getCharacter()) && foundCount > 0 ? (searchCount + 1) % foundCount : 0;
+            searchCount = SeparatorConstants.LINEFEED.equals(e.getCharacter()) && foundCount > 0 ? (searchCount + 1) % foundCount : 0;
 
             highlightRegions(true);
             refreshCountUI(false);
@@ -310,33 +310,26 @@ public final class ConversationBox extends StackPane {
         contributionsPane.setPadding(new Insets(PADDING));
         contributionsPane.setCenter(togglesPane);
 
-        pagination.setPageFactory(new Callback<Integer, Node>() {
-            public Node call(final Integer pageIndex) {
-
-                // Update the view to the next page and load new messages
-                final Graph activeGraph = GraphManager.getDefault().getActiveGraph();
-                if (activeGraph != null && conversation.getPageNumber() != pageIndex) {
-                    final ReadableGraph graph = activeGraph.getReadableGraph();
+        pagination.setPageFactory(pageIndex -> {
+            // Update the view to the next page and load new messages
+            final Graph activeGraph = GraphManager.getDefault().getActiveGraph();
+            if (activeGraph != null && conversation.getPageNumber() != pageIndex) {
+                try (final ReadableGraph graph = activeGraph.getReadableGraph()) {
                     conversation.setContentPerPage(contentPerPageChoiceBox.getValue());
                     conversation.setPageNumber(pageIndex);
                     messages.clear();
                     messages.addAll(conversation.updateMessages(graph));
                     updatePages(conversation.getTotalPages());
-                    graph.release();
                 }
-
-                content.getChildren().clear();
-                content.getChildren().addAll(optionsPane, searchHBox, contributionsPane, bubbles);
-                return content;
             }
+            
+            content.getChildren().clear();
+            content.getChildren().addAll(optionsPane, searchHBox, contributionsPane, bubbles);
+            return content;
         });
         getChildren().addAll(pagination, tipsPane);
     }
-
-    public Pagination getPagination() {
-        return pagination;
-    }
-
+    
     protected Conversation getConversation() {
         return conversation;
     }
@@ -350,14 +343,10 @@ public final class ConversationBox extends StackPane {
         Platform.runLater(() -> getChildren().remove(spinner));
     }
 
-    public void updatePages(final int totalPages) {
+    private void updatePages(final int totalPages) {
         Platform.runLater(() -> {
             pagination.setPageCount(totalPages);
-            if (totalPages > 10) {
-                pagination.setMaxPageIndicatorCount(10);
-            } else {
-                pagination.setMaxPageIndicatorCount(totalPages);
-            }
+            pagination.setMaxPageIndicatorCount(totalPages > 10 ? 10 : totalPages);
         });
     }
 
@@ -413,16 +402,17 @@ public final class ConversationBox extends StackPane {
             });
         });
         if (foundCount > 0) {
-            if (visibleMessages.contains(matches.get(searchCount))) {
+            final ConversationMessage match = matches.get(searchCount);
+            if (visibleMessages.contains(match)) {
                 // If the current match is on the current page, scroll to the bubble
-                bubbles.scrollTo(matches.get(searchCount));
-            } else if (senderMessages.contains(matches.get(searchCount)) && needsUpdate) {
+                bubbles.scrollTo(match);
+            } else if (senderMessages.contains(match) && needsUpdate) {
                 // If the next match is on a future page, swap to that page
-                final int indexOfSearch = senderMessages.indexOf(matches.get(searchCount));
+                final int indexOfSearch = senderMessages.indexOf(match);
                 final int pageNumber = (int) Math.ceil(indexOfSearch / contentPerPageChoiceBox.getValue());
 
                 pagination.setCurrentPageIndex(pageNumber);
-                bubbles.scrollTo(matches.get(searchCount));
+                bubbles.scrollTo(match);
             }
         }
     }

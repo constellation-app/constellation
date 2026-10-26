@@ -88,34 +88,6 @@ public class ConversationNGTest {
     }
 
     /**
-     * Test of setTotalMessageCount method, of class Conversation.
-     */
-    @Test
-    public void testSetTotalMessageCount() {
-        System.out.println("setTotalMessageCount");
-        
-        final int totalMessageCount = 3000;
-        final Conversation instance = new Conversation();
-        instance.setTotalMessageCount(totalMessageCount);
-        final int expResult = instance.getTotalMessageCount();
-        assertEquals(totalMessageCount, expResult);
-    }
-
-    /**
-     * Test of setTotalPages method, of class Conversation.
-     */
-    @Test
-    public void testSetTotalPages() {
-        System.out.println("setTotalPages");
-        
-        final int totalPages = 45;
-        final Conversation instance = new Conversation();
-        instance.setTotalPages(totalPages);
-        final int expResult = instance.getTotalPages();
-        assertEquals(totalPages, expResult);
-    }
-
-    /**
      * Test of setContentPerPage method, of class Conversation.
      */
     @Test
@@ -136,7 +108,7 @@ public class ConversationNGTest {
     public void testUpdateMessages() {
         System.out.println("updateMessages");
         
-        try (MockedStatic<ConversationController> controllerStatic = Mockito.mockStatic(ConversationController.class)) {
+        try (final MockedStatic<ConversationController> controllerStatic = Mockito.mockStatic(ConversationController.class)) {
             final ConversationController controller = spy(ConversationController.class);
             controllerStatic.when(ConversationController::getDefault).thenReturn(controller);
             final ConversationBox box = mock(ConversationBox.class);

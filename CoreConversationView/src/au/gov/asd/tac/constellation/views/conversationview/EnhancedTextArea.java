@@ -52,7 +52,6 @@ public final class EnhancedTextArea extends InlineCssTextArea {
      * Default constructor.
      */
     public EnhancedTextArea() {
-
         this.setBackground(Background.EMPTY);
         this.setAutoHeight(true);
         this.setWrapText(true);
@@ -67,7 +66,6 @@ public final class EnhancedTextArea extends InlineCssTextArea {
      * @param contribution Provides information required for context menu.
      */
     public EnhancedTextArea(final String text, final ConversationContribution contribution) {
-
         this.setBackground(Background.EMPTY);        
         this.setWrapText(true);
         this.setEditable(false);
@@ -122,12 +120,11 @@ public final class EnhancedTextArea extends InlineCssTextArea {
      * @return Count of the occurrences of the searched text string found.
      */
     public int highlightText(final String searchText) {
-
         // Clear any previous highlighting.
-        this.setStyle(0, this.getText().length(), "-rtfx-background-color: transparent;");
+        setStyle(0, this.getText().length(), "-rtfx-background-color: transparent;");
 
         // If searchText isn't whitespace, empty or null, find its occurrences in the EnhancedTextArea's text.
-        List<Tuple<Integer, Integer>> found = StringUtils.isBlank(searchText) ? new ArrayList<>() : StringUtilities.searchRange(this.getText(), searchText);
+        final List<Tuple<Integer, Integer>> found = StringUtils.isBlank(searchText) ? new ArrayList<>() : StringUtilities.searchRange(this.getText(), searchText);
 
         // Highlight each occurrence at its associated location.
         found.forEach(location -> this.setStyle(location.getFirst(), location.getSecond(), "-rtfx-background-color: yellow;"));

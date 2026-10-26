@@ -33,7 +33,6 @@ public class DefaultConversationBackgroundProvider implements ConversationBackgr
 
     @Override
     public void updateMessageBackgrounds(final GraphReadMethods graph, final List<ConversationMessage> messages) {
-
         final String[] colors = new String[]{"transparent", JavafxStyleManager.isDarkTheme() ? "rgb(60, 60, 60)" : "rgb(200, 200, 200)"};
         int currentColor = 1;
         int currentDay = -1;

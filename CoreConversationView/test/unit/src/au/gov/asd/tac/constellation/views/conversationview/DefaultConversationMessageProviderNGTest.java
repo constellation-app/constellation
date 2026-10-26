@@ -25,9 +25,6 @@ import au.gov.asd.tac.constellation.graph.schema.analytic.concept.ContentConcept
 import au.gov.asd.tac.constellation.graph.schema.visual.concept.VisualConcept;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import org.openide.util.Exceptions;
 import static org.testng.AssertJUnit.assertEquals;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
@@ -41,8 +38,6 @@ import org.testng.annotations.Test;
  * @author Delphinus8821
  */
 public class DefaultConversationMessageProviderNGTest {
-
-    private static final Logger LOGGER = Logger.getLogger(DefaultConversationMessageProviderNGTest.class.getName());
     
     private Graph graph;
     
@@ -66,8 +61,9 @@ public class DefaultConversationMessageProviderNGTest {
     @BeforeMethod
     public void setUpMethod() throws Exception {
         graph = new DualGraph(SchemaFactoryUtilities.getSchemaFactory(AnalyticSchemaFactory.ANALYTIC_SCHEMA_ID).createSchema());
+        
+        final WritableGraph wg = graph.getWritableGraph("", true);
         try {
-            final WritableGraph wg = graph.getWritableGraph("", true);
             
             final int contentAttributeId = ContentConcept.TransactionAttribute.CONTENT.ensure(wg);
             final int vertexSelectedAttribute = VisualConcept.VertexAttribute.SELECTED.ensure(wg);
@@ -84,11 +80,9 @@ public class DefaultConversationMessageProviderNGTest {
             
             wg.setBooleanValue(vertexSelectedAttribute, vxId1, true);
             
-            wg.commit();
             
-        } catch (final InterruptedException ex) {
-            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
-            Thread.currentThread().interrupt();
+        } finally {
+            wg.commit();
         }
     }
 

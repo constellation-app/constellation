@@ -50,11 +50,7 @@ public class TextConversationContributionProvider extends ConversationContributi
     public ConversationContribution createContribution(final GraphReadMethods graph, final ConversationMessage message) {
         final String text = graph.getStringValue(contentAttribute, message.getTransaction());
 
-        if (text != null) {
-            return new TextContribution(message, text);
-        }
-
-        return null;
+        return text != null ? new TextContribution(message, text): null;
     }
 
     protected class TextContribution extends ConversationContribution {

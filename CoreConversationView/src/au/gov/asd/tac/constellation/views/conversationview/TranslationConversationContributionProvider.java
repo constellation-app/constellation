@@ -100,7 +100,6 @@ public class TranslationConversationContributionProvider extends ConversationCon
 
         @Override
         protected Region createContent(final TooltipPane tips) {
-
             final GridPane content = new GridPane();
             content.setStyle("-fx-background-insets: 0 0 0 0;");
             content.setHgap(2);
@@ -162,8 +161,7 @@ public class TranslationConversationContributionProvider extends ConversationCon
             saveButton.setOnAction(event -> {
                 content.getChildren().removeAll(editTranslationTextArea, saveButton, cancelButton);
 
-                Graph graph = GraphNode.getGraph(graphId);
-
+                final Graph graph = GraphNode.getGraph(graphId);
                 if (graph != null) {
                     text = editTranslationTextArea.getText();
                     PluginExecution.withPlugin(new SetTranslationPlugin(transactionId, text)).executeLater(graph);

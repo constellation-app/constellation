@@ -175,20 +175,8 @@ public class Conversation {
         this.pageNumber = pageNumber;
     }
     
-    public int getTotalMessageCount() {
-        return totalMessageCount;
-    }
-
-    public void setTotalMessageCount(final int totalMessageCount) {
-        this.totalMessageCount = totalMessageCount;
-    }
-    
     public int getTotalPages() {
         return totalPages;
-    }
-
-    public void setTotalPages(final int totalPages) {
-        this.totalPages = totalPages;
     }
 
     public int getContentPerPage() {
@@ -208,7 +196,7 @@ public class Conversation {
     public List<ConversationMessage> updateMessages(final GraphReadMethods graph) {
         ConversationController.getDefault().getConversationBox().setInProgress();
         visibilityUpdater.update(graph);
-        return visibleMessages;
+        return Collections.unmodifiableList(visibleMessages);
     }
     
     /**
@@ -274,7 +262,6 @@ public class Conversation {
             }
 
             if (!conversationState.getSenderAttributes().equals(newConversationState.getSenderAttributes())) {
-
                 senderAttributes.updateAttributes(GraphElementType.VERTEX, newConversationState.getSenderAttributes(), false);
                 updateController.registerChange(senderUpdater, false);
                 updateController.registerChange(senderAttributeUpdater, false);
@@ -404,13 +391,13 @@ public class Conversation {
                         if (!allMessages.isEmpty()) {
                             Platform.runLater(() -> {
                                 for (final ConversationMessage message : allMessages) {
-                                    message.getAllContributions().clear();
+                                    message.clearAllContributions();
 
                                     for (final ConversationContributionProvider contributionProvider : compatibleContributionProviders) {
                                         final ConversationContribution contribution = contributionProvider.createContribution(graph, message);
                                         if (contribution != null) {
                                             contributingContributionProviders.add(contributionProvider);
-                                            message.getAllContributions().add(contribution);
+                                            message.addContribution(contribution);
                                         }
                                     }
 
@@ -659,7 +646,7 @@ public class Conversation {
         public boolean update(final GraphReadMethods graph) {
             if (contributorListener != null) {
                 final Map<String, Boolean> contributors = new TreeMap<>();
-                for (ConversationContributionProvider contributor : contributingContributionProviders) {
+                for (final ConversationContributionProvider contributor : contributingContributionProviders) {
                     contributors.put(contributor.getName(), !conversationState.getHiddenContributionProviders().contains(contributor.getName()));
                 }
                 contributorListener.contributorsChanged(contributors);

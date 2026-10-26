@@ -82,12 +82,9 @@ public class ConversationMessage {
         visibleContributions.clear();
 
         if (hiddenProviders == null) {
-
             visibleContributions.addAll(allContributions);
-
         } else {
-
-            for (ConversationContribution contribution : allContributions) {
+            for (final ConversationContribution contribution : allContributions) {
                 if (!hiddenProviders.contains(contribution.getProvider().getName())) {
                     visibleContributions.add(contribution);
                 }
@@ -233,7 +230,23 @@ public class ConversationMessage {
      * @return The list of all contributions.
      */
     public List<ConversationContribution> getAllContributions() {
-        return allContributions;
+        return Collections.unmodifiableList(allContributions);
+    }
+    
+    /**
+     * Add a contribution to this message.
+     * 
+     * @param contribution 
+     */
+    public void addContribution(final ConversationContribution contribution) {
+        allContributions.add(contribution);
+    }
+    
+    /**
+     * Remove all contributions from the message.
+     */
+    public void clearAllContributions() {
+        allContributions.clear();
     }
 
     /**
@@ -264,34 +277,18 @@ public class ConversationMessage {
 
     @Override
     public boolean equals(final Object obj) {
-        if (obj == null) {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
+        
         final ConversationMessage other = (ConversationMessage) obj;
-        if (this.transaction != other.transaction) {
-            return false;
-        }
-        if (this.sender != other.sender) {
-            return false;
-        }
-        if (this.conversationSide != other.conversationSide) {
-            return false;
-        }
-        if (!Objects.equals(this.datetime, other.datetime)) {
-            return false;
-        }
-        if (!Objects.equals(this.senderContent, other.senderContent)) {
-            return false;
-        }
-        if (!Objects.equals(this.color, other.color)) {
-            return false;
-        }
-        if (!Objects.equals(this.background, other.background)) {
-            return false;
-        }
-        return Objects.equals(this.backgroundColor, other.backgroundColor);
+        return this.transaction == other.transaction
+                && this.sender == other.sender
+                && this.conversationSide == other.conversationSide
+                && Objects.equals(this.datetime, other.datetime)
+                && Objects.equals(this.senderContent, other.senderContent)
+                && Objects.equals(this.color, other.color)
+                && Objects.equals(this.background, other.background)
+                && Objects.equals(this.backgroundColor, other.backgroundColor);
     }
 }

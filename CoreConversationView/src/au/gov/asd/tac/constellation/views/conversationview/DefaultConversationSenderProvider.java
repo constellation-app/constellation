@@ -26,8 +26,6 @@ import au.gov.asd.tac.constellation.utilities.text.SeparatorConstants;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -48,8 +46,6 @@ import org.eclipse.collections.impl.list.mutable.primitive.IntArrayList;
  */
 public class DefaultConversationSenderProvider implements ConversationSenderProvider {
 
-    private static final Logger LOGGER = Logger.getLogger(DefaultConversationSenderProvider.class.getName());
-
     @Override
     public void updateMessageSenders(final GraphReadMethods graph, final List<ConversationMessage> messages, final List<String> senderAttributes) {
         assert !SwingUtilities.isEventDispatchThread();
@@ -57,55 +53,51 @@ public class DefaultConversationSenderProvider implements ConversationSenderProv
         if (graph == null || messages.isEmpty()) {
             return; //Nothing to do
         }
-        try {
-            // Get the icon attribute if it exists
-            final int iconAttribute = VisualConcept.VertexAttribute.FOREGROUND_ICON.get(graph);
+        
+        // Get the icon attribute if it exists
+        final int iconAttribute = VisualConcept.VertexAttribute.FOREGROUND_ICON.get(graph);
 
-            // Find all the requested sender attributes
-            final MutableIntList senderAttributeIds = new IntArrayList(senderAttributes.size());
-            for (final String senderAttribute : senderAttributes) {
-                final int senderAttributeId = graph.getAttribute(GraphElementType.VERTEX, senderAttribute);
-                if (senderAttributeId != Graph.NOT_FOUND) {
-                    senderAttributeIds.add(senderAttributeId);
+        // Find all the requested sender attributes
+        final MutableIntList senderAttributeIds = new IntArrayList(senderAttributes.size());
+        for (final String senderAttribute : senderAttributes) {
+            final int senderAttributeId = graph.getAttribute(GraphElementType.VERTEX, senderAttribute);
+            if (senderAttributeId != Graph.NOT_FOUND) {
+                senderAttributeIds.add(senderAttributeId);
+            }
+        }
+
+        // Process each message
+        for (final ConversationMessage message : messages) {
+            boolean validSender = false;
+            List<String> senderLabels = new ArrayList<>(senderAttributeIds.size());
+
+            for (int i = 0; i < senderAttributeIds.size(); i++) {
+                final int senderAttributeId = senderAttributeIds.get(i);
+                final String senderLabel = graph.getStringValue(senderAttributeId, message.getSender());
+                if (StringUtils.isBlank(senderLabel)) {
+                    senderLabels.add(SeparatorConstants.HYPHEN);
+                } else {
+                    senderLabels.add(senderLabel);
+                    validSender = true;
                 }
             }
 
-            // Process each message
-            for (final ConversationMessage message : messages) {
-                boolean validSender = false;
-                List<String> senderLabels = new ArrayList<>(senderAttributeIds.size());
-
-                for (int i = 0; i < senderAttributeIds.size(); i++) {
-                    final int senderAttributeId = senderAttributeIds.get(i);
-                    final String senderLabel = graph.getStringValue(senderAttributeId, message.getSender());
-                    if (StringUtils.isBlank(senderLabel)) {
-                        senderLabels.add(SeparatorConstants.HYPHEN);
-                    } else {
-                        senderLabels.add(senderLabel);
-                        validSender = true;
+            Image iconImage = null;
+            if (iconAttribute != Graph.NOT_FOUND) {
+                final String iconName = graph.getStringValue(iconAttribute, message.getSender());
+                if (iconName != null) {
+                    final ConstellationIcon icon = IconManager.getIcon(iconName);
+                    if (icon != null) {
+                        iconImage = icon.buildImage();
                     }
                 }
-
-                Image iconImage = null;
-                if (iconAttribute != Graph.NOT_FOUND) {
-                    final String iconName = graph.getStringValue(iconAttribute, message.getSender());
-                    if (iconName != null) {
-                        final ConstellationIcon icon = IconManager.getIcon(iconName);
-                        if (icon != null) {
-                            iconImage = icon.buildImage();
-                        }
-                    }
-                }
-
-                if (!validSender) {
-                    senderLabels = Arrays.asList(String.valueOf(message.getSender()));
-                }
-
-                message.setSenderContent(new DefaultConversationSender(senderLabels, iconImage));
             }
 
-        } catch (Exception ex) {
-            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
+            if (!validSender) {
+                senderLabels = Arrays.asList(String.valueOf(message.getSender()));
+            }
+
+            message.setSenderContent(new DefaultConversationSender(senderLabels, iconImage));
         }
     }
 
@@ -121,44 +113,40 @@ public class DefaultConversationSenderProvider implements ConversationSenderProv
 
         @Override
         public Region createContent() {
-            Region region = null;
-            try {
-                if (senderLabels.size() == 1) {
-                    region = new SelectableLabel(
-                            senderLabels.get(0),
-                            false,
+            Region region;
+            if (senderLabels.size() == 1) {
+                region = new SelectableLabel(
+                        senderLabels.get(0),
+                        false,
+                        JavafxStyleManager.isDarkTheme() ? "-fx-text-fill: #cccccc;" : null,
+                        null,
+                        null
+                );
+            } else {
+                final VBox content = new VBox(-5.0);
+                content.setAlignment(Pos.CENTER_LEFT);
+                for (final String senderLabel : senderLabels) {
+                    content.getChildren().add(new SelectableLabel(
+                            senderLabel, 
+                            false, 
                             JavafxStyleManager.isDarkTheme() ? "-fx-text-fill: #cccccc;" : null,
-                            null,
+                            null, 
                             null
-                    );
-                } else {
-                    final VBox content = new VBox(-5.0);
-                    content.setAlignment(Pos.CENTER_LEFT);
-                    for (final String senderLabel : senderLabels) {
-                        content.getChildren().add(new SelectableLabel(
-                                senderLabel, 
-                                false, 
-                                JavafxStyleManager.isDarkTheme() ? "-fx-text-fill: #cccccc;" : null,
-                                null, 
-                                null
-                        ));
-                    }
-                    region = content;
+                    ));
                 }
+                region = content;
+            }
 
-                if (iconImage != null) {
-                    final BorderPane borderPane = new BorderPane();
-                    borderPane.setCenter(region);
+            if (iconImage != null) {
+                final BorderPane borderPane = new BorderPane();
+                borderPane.setCenter(region);
 
-                    final ImageView iconView = new ImageView(iconImage);
-                    iconView.setFitHeight(32);
-                    iconView.setPreserveRatio(true);
-                    borderPane.setLeft(iconView);
+                final ImageView iconView = new ImageView(iconImage);
+                iconView.setFitHeight(32);
+                iconView.setPreserveRatio(true);
+                borderPane.setLeft(iconView);
 
-                    region = borderPane;
-                }
-            } catch (final Exception ex) {
-                LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
+                region = borderPane;
             }
 
             return region;
