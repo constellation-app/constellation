@@ -95,10 +95,10 @@ public class ConversationBubble extends VBox {
         
         Region previousContent = null;
         for (final Region content : contents) {
-            //Couldn't disable EnhancedTextArea scroll through css or java code. Reason is setWraptText disables horizantal scroll 
-            //but unvoluntary enables vertical scroll. In this case, even setAutoHeight / autosize doesn't make any difference.
-            //So, to resize EnhancedTextArea height to fit to the content, capture EnhancedTextArea text height into hidden label 
-            //which auto grow as of text height unlike EnhancedTextArea which is adding a scroll. Then set EnhancedTextArea pref height as of hidden label height.
+            // Couldn't disable EnhancedTextArea scroll through css or java code. Reason is setWrapText disables horizontal scroll 
+            // but involuntarily enables vertical scroll. In this case, even setAutoHeight / autosize doesn't make any difference.
+            // So, to resize EnhancedTextArea height to fit to the content, capture EnhancedTextArea text height into hidden label 
+            // which auto grow as of text height unlike EnhancedTextArea which is adding a scroll. Then set EnhancedTextArea pref height as of hidden label height.
             if (content instanceof EnhancedTextArea enhancedTextArea) {
                 hiddenLabel.setText(enhancedTextArea.getText());
                 final Text helper = new Text();
@@ -108,7 +108,7 @@ public class ConversationBubble extends VBox {
                 helper.setWrappingWidth(160);
                 
                 content.setPrefHeight(helper.getLayoutBounds().getHeight() 
-                        + (enhancedTextArea.getPadding().getLeft() + enhancedTextArea.getPadding().getRight()- enhancedTextArea.getParagraphs().size()));
+                        + enhancedTextArea.getPadding().getLeft() + enhancedTextArea.getPadding().getRight() - enhancedTextArea.getParagraphs().size());
             }
             
             if (previousContent != null) {
@@ -181,7 +181,7 @@ public class ConversationBubble extends VBox {
         this.requestFocus();
     }
 
-    public final void setColor(final Color color) {
+    private void setColor(final Color color) {
         final Color bottomColor = DARK_MODE ? color.darker() : color;
         final Color topColor = DARK_MODE ? color.brighter() : color.brighter().brighter();
 

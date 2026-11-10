@@ -82,7 +82,7 @@ public class Conversation {
     
     private static final Logger LOGGER = Logger.getLogger(Conversation.class.getName());
 
-    private static final Comparator<ConversationMessage> TEMPORAL_COMPARATOR = (ConversationMessage o1, ConversationMessage o2) -> o1.getDatetime().compareTo(o2.getDatetime());
+    private static final Comparator<ConversationMessage> TEMPORAL_COMPARATOR = (o1, o2) -> o1.getDatetime().compareTo(o2.getDatetime());
 
     private static final int LOCK_STAGE = 0;
     private static final int UPDATE_STAGE = 1;
@@ -91,7 +91,7 @@ public class Conversation {
     private final UpdateController<GraphReadMethods> updateController = new UpdateController<>();
     private final GraphUpdateController graphUpdateController = new GraphUpdateController(updateController);
     private final GraphUpdateManager graphUpdateManager = new GraphUpdateManager(graphUpdateController, 2);
-    private final MultiAttributeUpdateComponent senderAttributes = new MultiAttributeUpdateComponent((graphUpdateController));
+    private final MultiAttributeUpdateComponent senderAttributes = new MultiAttributeUpdateComponent(graphUpdateController);
 
     private ConversationState conversationState = new ConversationState();
 
@@ -225,7 +225,7 @@ public class Conversation {
      * Inspects the contents of the conversation state and registers any changes
      * that have occurred.
      */
-    private UpdateComponent<GraphReadMethods> conversationExistanceUpdater = new UpdateComponent<GraphReadMethods>("Existance State", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> conversationExistanceUpdater = new UpdateComponent<>("Existance State", LOCK_STAGE) {
 
         @Override
         public boolean update(final GraphReadMethods graph) {
@@ -236,7 +236,7 @@ public class Conversation {
      * Inspects the contents of the conversation state and registers any changes
      * that have occurred.
      */
-    private UpdateComponent<GraphReadMethods> conversationStateUpdater = new UpdateComponent<GraphReadMethods>("Conversation State", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> conversationStateUpdater = new UpdateComponent<>("Conversation State", LOCK_STAGE) {
 
         @Override
         public boolean update(final GraphReadMethods graph) {
@@ -277,7 +277,7 @@ public class Conversation {
      * Updates the list of possible sender attributes so that it can be set in
      * the GUI. Needs to update each time the attributes on the graph change.
      */
-    private UpdateComponent<GraphReadMethods> possibleSenderAttributeUpdater = new UpdateComponent<GraphReadMethods>("Possible Senders", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> possibleSenderAttributeUpdater = new UpdateComponent<>("Possible Senders", LOCK_STAGE) {
 
         @Override
         public boolean update(final GraphReadMethods graph) {
@@ -302,7 +302,7 @@ public class Conversation {
      * GUI. Needs to update whenever the attributes on the graph, or the
      * selected sender attributes in GUI change.
      */
-    private UpdateComponent<GraphReadMethods> senderAttributeUpdater = new UpdateComponent<GraphReadMethods>("Sender Attribute", JAVAFX_STAGE) {
+    private UpdateComponent<GraphReadMethods> senderAttributeUpdater = new UpdateComponent<>("Sender Attribute", JAVAFX_STAGE) {
 
         @Override
         public boolean updateThread(final Runnable runnable) {
@@ -327,7 +327,7 @@ public class Conversation {
      * Updates the contribution providers for this Conversation. Needs to update
      * when the graph attributes change.
      */
-    private UpdateComponent<GraphReadMethods> contributionProviderUpdater = new UpdateComponent<GraphReadMethods>("Contribution Providers", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> contributionProviderUpdater = new UpdateComponent<>("Contribution Providers", LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             compatibleContributionProviders = ConversationContributionProvider.getCompatibleProviders(graph);
@@ -339,7 +339,7 @@ public class Conversation {
      * Updates the messages in this Conversation. Needs to update whenever the
      * graph selection changes.
      */
-    private UpdateComponent<GraphReadMethods> messageUpdater = new UpdateComponent<GraphReadMethods>("Messages", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> messageUpdater = new UpdateComponent<>("Messages", LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
@@ -376,7 +376,7 @@ public class Conversation {
      * Updates the contribution stage of filtering and formatting for messages.
      * Needs to update whenever the graph selection changes.
      */
-    private UpdateComponent<GraphReadMethods> contributionUpdater = new UpdateComponent<GraphReadMethods>("Contributions", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> contributionUpdater = new UpdateComponent<>("Contributions", LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
@@ -431,7 +431,7 @@ public class Conversation {
      * includes setting date times that are used to sort messages in this
      * Conversation. Needs to update whenever the graph selection changes.
      */
-    private UpdateComponent<GraphReadMethods> datetimeUpdater = new UpdateComponent<GraphReadMethods>("Datetime", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> datetimeUpdater = new UpdateComponent<>("Datetime", LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
@@ -485,7 +485,7 @@ public class Conversation {
      * messages. Needs to update whenever the graph selection changes, or the
      * values of an attribute in the current list of senderAttributes changes.
      */
-    private UpdateComponent<GraphReadMethods> senderUpdater = new UpdateComponent<GraphReadMethods>("Senders", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> senderUpdater = new UpdateComponent<>("Senders", LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
@@ -524,7 +524,7 @@ public class Conversation {
      * Updates the background stage of filtering and formatting for messages.
      * Updates whenever the senderUpdater does.
      */
-    private UpdateComponent<GraphReadMethods> backgroundUpdater = new UpdateComponent<GraphReadMethods>("Backgrounds", LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> backgroundUpdater = new UpdateComponent<>("Backgrounds", LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             backgroundProvider.updateMessageBackgrounds(graph, senderMessages);
@@ -536,7 +536,7 @@ public class Conversation {
      * Updates the color stage of filtering and formatting for messages. Updates
      * whenever the senderUpdater does.
      */
-    private UpdateComponent<GraphReadMethods> colorUpdater = new UpdateComponent<GraphReadMethods>(LOCK_STAGE) {
+    private UpdateComponent<GraphReadMethods> colorUpdater = new UpdateComponent<>(LOCK_STAGE) {
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
@@ -566,7 +566,7 @@ public class Conversation {
      * Updates the visibility stage of filtering and formatting for messages.
      * Updates whenever the senderUpdater does.
      */
-    private UpdateComponent<GraphReadMethods> visibilityUpdater = new UpdateComponent<GraphReadMethods>("Visibility", UPDATE_STAGE) {
+    private UpdateComponent<GraphReadMethods> visibilityUpdater = new UpdateComponent<>("Visibility", UPDATE_STAGE) {
 
         @Override
         public boolean updateThread(final Runnable runnable) {
@@ -604,7 +604,7 @@ public class Conversation {
      * Updates the final list of messages that will be actually displayed by the
      * GUI. Updates whenever the senderUpdater does.
      */
-    private UpdateComponent<GraphReadMethods> resultUpdater = new UpdateComponent<GraphReadMethods>("Results", JAVAFX_STAGE) {
+    private UpdateComponent<GraphReadMethods> resultUpdater = new UpdateComponent<>("Results", JAVAFX_STAGE) {
 
         @Override
         public boolean updateThread(final Runnable runnable) {
@@ -630,7 +630,7 @@ public class Conversation {
      * active in messages currently in the conversation so that the listener can
      * reflect this in the GUI. Update whenever the senderUpdater does.
      */
-    private final UpdateComponent<GraphReadMethods> contributorUpdater = new UpdateComponent<GraphReadMethods>("Contributors", JAVAFX_STAGE) {
+    private final UpdateComponent<GraphReadMethods> contributorUpdater = new UpdateComponent<>("Contributors", JAVAFX_STAGE) {
 
         @Override
         public boolean updateThread(final Runnable runnable) {
