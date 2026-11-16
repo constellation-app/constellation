@@ -15,6 +15,8 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationDatetime;
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationSender;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

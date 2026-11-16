@@ -15,6 +15,8 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationBox;
+
 /**
  * Controller class for the Conversation View 
  * 

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphElementType;
@@ -23,6 +23,8 @@ import au.gov.asd.tac.constellation.utilities.icon.ConstellationIcon;
 import au.gov.asd.tac.constellation.utilities.icon.IconManager;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.text.SeparatorConstants;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.SelectableLabel;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -38,15 +40,15 @@ import org.eclipse.collections.api.list.primitive.MutableIntList;
 import org.eclipse.collections.impl.list.mutable.primitive.IntArrayList;
 
 /**
- * The DefaultConversationSenderProvider creates a sender display based on the
- * attributes the user has selected. It also adds the vertices icon if
+ * A ConversationSenderProvider provides sender information for a bubble based
+ * on the properties of a message. The provider creates a sender display based 
+ * on the attributes the user has selected. It also adds the vertices icon if
  * available.
  *
  * @author sirius
  */
-public class DefaultConversationSenderProvider implements ConversationSenderProvider {
-
-    @Override
+public class ConversationSenderProvider {
+    
     public void updateMessageSenders(final GraphReadMethods graph, final List<ConversationMessage> messages, final List<String> senderAttributes) {
         assert !SwingUtilities.isEventDispatchThread();
 

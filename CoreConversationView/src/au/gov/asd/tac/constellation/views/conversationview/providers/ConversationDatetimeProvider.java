@@ -13,13 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.TemporalConcept;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TemporalFormatting;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.SelectableLabel;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -27,14 +29,14 @@ import javafx.scene.layout.Region;
 import javax.swing.SwingUtilities;
 
 /**
- * The DefaultConversationDatetimeProvider simply creates a datetime for a
+ * A ConversationDatetimeProvider provides datetimes for a bubble based on the
+ * properties of the message. The Provider simply creates a datetime for a
  * bubble based on the datetime attribute of a transaction.
  *
  * @author sirius
  */
-public class DefaultConversationDatetimeProvider implements ConversationDatetimeProvider {
-
-    @Override
+public class ConversationDatetimeProvider {
+    
     public void updateDatetimes(final GraphReadMethods graph, final List<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
         if (messages.isEmpty()) {

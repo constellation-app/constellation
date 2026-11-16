@@ -13,8 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.components;
 
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationSender;
 import au.gov.asd.tac.constellation.views.conversationview.plugins.AddContentAttributesPlugin;
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphWriteMethods;
@@ -34,6 +35,10 @@ import au.gov.asd.tac.constellation.utilities.icon.UserInterfaceIconProvider;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.text.SeparatorConstants;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
+import au.gov.asd.tac.constellation.views.conversationview.Conversation;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationContribution;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationState;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationViewConcept;
 import java.util.ArrayList;
@@ -330,8 +335,8 @@ public final class ConversationBox extends StackPane {
         getChildren().addAll(pagination, tipsPane);
     }
     
-    protected Conversation getConversation() {
-        return conversation;
+    public boolean isSameConversation(final ConversationBox other) {
+        return conversation.equals(other.conversation);
     }
 
     public void setInProgress() {

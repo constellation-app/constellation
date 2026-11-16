@@ -15,6 +15,13 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.listeners.ConversationSenderAttributeListener;
+import au.gov.asd.tac.constellation.views.conversationview.listeners.ConversationContributionProviderListener;
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationMessageProvider;
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationDatetimeProvider;
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationBackgroundProvider;
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationSenderProvider;
+import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationColorProvider;
 import au.gov.asd.tac.constellation.graph.Attribute;
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphAttribute;
@@ -27,6 +34,7 @@ import au.gov.asd.tac.constellation.plugins.update.GraphUpdateManager;
 import au.gov.asd.tac.constellation.plugins.update.MultiAttributeUpdateComponent;
 import au.gov.asd.tac.constellation.plugins.update.UpdateComponent;
 import au.gov.asd.tac.constellation.plugins.update.UpdateController;
+import au.gov.asd.tac.constellation.utilities.threadpool.ConstellationGlobalThreadPool;
 import au.gov.asd.tac.constellation.views.conversationview.TextConversationContributionProvider.TextContribution;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationState;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationViewConcept;
@@ -96,11 +104,11 @@ public class Conversation {
     private ConversationState conversationState = new ConversationState();
 
     private List<ConversationContributionProvider> compatibleContributionProviders;
-    private ConversationMessageProvider messageProvider = new DefaultConversationMessageProvider();
-    private ConversationDatetimeProvider datetimeProvider = new DefaultConversationDatetimeProvider();
-    private ConversationSenderProvider senderProvider = new DefaultConversationSenderProvider();
-    private ConversationColorProvider colorProvider = new DefaultConversationColorProvider();
-    private ConversationBackgroundProvider backgroundProvider = new DefaultConversationBackgroundProvider();
+    private ConversationMessageProvider messageProvider = new ConversationMessageProvider();
+    private ConversationDatetimeProvider datetimeProvider = new ConversationDatetimeProvider();
+    private ConversationSenderProvider senderProvider = new ConversationSenderProvider();
+    private ConversationColorProvider colorProvider = new ConversationColorProvider();
+    private ConversationBackgroundProvider backgroundProvider = new ConversationBackgroundProvider();
 
     private final List<ConversationMessage> allMessages = new ArrayList<>();
     private final List<ConversationMessage> contributingMessages = new ArrayList<>();
@@ -120,11 +128,6 @@ public class Conversation {
     private List<String> possibleSenderAttributes = new ArrayList<>();
 
     // Thread names.
-    private static final String CONVERSATION_VIEW_UPDATE_COLOR_THREAD_NAME = "Conversation View: Update Color Stage";
-    private static final String CONVERSATION_VIEW_UPDATE_CONTRIBUTIONS_THREAD_NAME = "Conversation View: Update Contributions";
-    private static final String CONVERSATION_VIEW_UPDATE_DATETIME_THREAD_NAME = "Conversation View: Update Datetime";
-    private static final String CONVERSATION_VIEW_UPDATE_MESSAGE_THREAD_NAME = "Conversation View: Update Message in Conversation";
-    private static final String CONVERSATION_VIEW_UPDATE_SENDER_THREAD_NAME = "Conversation View: Update Sender Attribute Stage";
     private static final String CONVERSATION_VIEW_VISIBILITY_THREAD_NAME = "Conversation View: Visibility Updater";
 
     /**
@@ -328,6 +331,7 @@ public class Conversation {
      * when the graph attributes change.
      */
     private UpdateComponent<GraphReadMethods> contributionProviderUpdater = new UpdateComponent<>("Contribution Providers", LOCK_STAGE) {
+        
         @Override
         public boolean update(final GraphReadMethods graph) {
             compatibleContributionProviders = ConversationContributionProvider.getCompatibleProviders(graph);
@@ -340,26 +344,23 @@ public class Conversation {
      * graph selection changes.
      */
     private UpdateComponent<GraphReadMethods> messageUpdater = new UpdateComponent<>("Messages", LOCK_STAGE) {
+        
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
                 final CountDownLatch latch = new CountDownLatch(1);
 
-                final Thread thread = new Thread(CONVERSATION_VIEW_UPDATE_MESSAGE_THREAD_NAME) {
-                    @Override
-                    public void run() {
-                        ConversationController.getDefault().getConversationBox().setInProgress();
-                        messageProvider.getMessages(graph, allMessages);
-                        totalMessageCount = messageProvider.getTotalMessageCount();
-                        if (totalMessageCount != 0) {
-                            totalPages = (int) Math.ceil((double) totalMessageCount / contentPerPage);
-                        } else {
-                            totalPages = 1;
-                        }
-                        latch.countDown();
+                ConstellationGlobalThreadPool.getThreadPool().getCachedThreadPool().submit(() -> {
+                    ConversationController.getDefault().getConversationBox().setInProgress();
+                    messageProvider.getMessages(graph, allMessages);
+                    totalMessageCount = messageProvider.getTotalMessageCount();
+                    if (totalMessageCount != 0) {
+                        totalPages = (int) Math.ceil((double) totalMessageCount / contentPerPage);
+                    } else {
+                        totalPages = 1;
                     }
-                };
-                thread.start();
+                    latch.countDown();
+                });
 
                 latch.await();
             } catch (final InterruptedException ex) {
@@ -377,43 +378,39 @@ public class Conversation {
      * Needs to update whenever the graph selection changes.
      */
     private UpdateComponent<GraphReadMethods> contributionUpdater = new UpdateComponent<>("Contributions", LOCK_STAGE) {
+        
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
                 final CountDownLatch latch = new CountDownLatch(1);
 
-                final Thread thread = new Thread(CONVERSATION_VIEW_UPDATE_CONTRIBUTIONS_THREAD_NAME) {
-                    @Override
-                    public void run() {
-                        contributingMessages.clear();
-                        contributingContributionProviders.clear();
+                ConstellationGlobalThreadPool.getThreadPool().getCachedThreadPool().submit(() -> {
+                    contributingMessages.clear();
+                    contributingContributionProviders.clear();
 
-                        if (!allMessages.isEmpty()) {
-                            Platform.runLater(() -> {
-                                for (final ConversationMessage message : allMessages) {
-                                    message.clearAllContributions();
+                    if (!allMessages.isEmpty()) {
+                        Platform.runLater(() -> {
+                            for (final ConversationMessage message : allMessages) {
+                                message.clearAllContributions();
 
-                                    for (final ConversationContributionProvider contributionProvider : compatibleContributionProviders) {
-                                        final ConversationContribution contribution = contributionProvider.createContribution(graph, message);
-                                        if (contribution != null) {
-                                            contributingContributionProviders.add(contributionProvider);
-                                            message.addContribution(contribution);
-                                        }
-                                    }
-
-                                    if (!message.getAllContributions().isEmpty()) {
-                                        contributingMessages.add(message);
+                                for (final ConversationContributionProvider contributionProvider : compatibleContributionProviders) {
+                                    final ConversationContribution contribution = contributionProvider.createContribution(graph, message);
+                                    if (contribution != null) {
+                                        contributingContributionProviders.add(contributionProvider);
+                                        message.addContribution(contribution);
                                     }
                                 }
-                                latch.countDown();
-                            });
-                        } else {
+
+                                if (!message.getAllContributions().isEmpty()) {
+                                    contributingMessages.add(message);
+                                }
+                            }
                             latch.countDown();
-                        }
-                        
+                        });
+                    } else {
+                        latch.countDown();
                     }
-                };
-                thread.start();
+                });
 
                 latch.await();
             } catch (final InterruptedException ex) {
@@ -436,38 +433,34 @@ public class Conversation {
         public boolean update(final GraphReadMethods graph) {
             try {
                 final CountDownLatch latch = new CountDownLatch(1);
+                
+                ConstellationGlobalThreadPool.getThreadPool().getCachedThreadPool().submit(() -> {
+                    temporalMessages.clear();
+                    if (!contributingMessages.isEmpty()) {
+                        datetimeProvider.updateDatetimes(graph, contributingMessages);
 
-                final Thread thread = new Thread(CONVERSATION_VIEW_UPDATE_DATETIME_THREAD_NAME) {
-                    @Override
-                    public void run() {
-                        temporalMessages.clear();
-                        if (!contributingMessages.isEmpty()) {
-                            datetimeProvider.updateDatetimes(graph, contributingMessages);
+                        for (final ConversationMessage message : contributingMessages) {
+                            boolean thereIsTextContribution = false;
 
-                            for (final ConversationMessage message : contributingMessages) {
-                                boolean thereIsTextContribution = false;
-
-                                if (message != null) {
-                                    for (final ConversationContribution cont : message.getAllContributions()) {
-                                        if (cont instanceof TextContribution) {
-                                            thereIsTextContribution = true;
-                                            break;
-                                        }
+                            if (message != null) {
+                                for (final ConversationContribution cont : message.getAllContributions()) {
+                                    if (cont instanceof TextContribution) {
+                                        thereIsTextContribution = true;
+                                        break;
                                     }
+                                }
 
-                                    // We only want to add messages that contain any content in them.
-                                    if (message.getDatetime() != null && thereIsTextContribution) {
-                                        temporalMessages.add(message);
-                                    }
+                                // We only want to add messages that contain any content in them.
+                                if (message.getDatetime() != null && thereIsTextContribution) {
+                                    temporalMessages.add(message);
                                 }
                             }
                         }
-                        temporalMessages.sort(TEMPORAL_COMPARATOR);
-
-                        latch.countDown();
                     }
-                };
-                thread.start();
+                    temporalMessages.sort(TEMPORAL_COMPARATOR);
+
+                    latch.countDown();
+                });
 
                 latch.await();
             } catch (final InterruptedException ex) {
@@ -486,28 +479,25 @@ public class Conversation {
      * values of an attribute in the current list of senderAttributes changes.
      */
     private UpdateComponent<GraphReadMethods> senderUpdater = new UpdateComponent<>("Senders", LOCK_STAGE) {
+        
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
                 final CountDownLatch latch = new CountDownLatch(1);
 
-                final Thread thread = new Thread(CONVERSATION_VIEW_UPDATE_SENDER_THREAD_NAME) {
-                    @Override
-                    public void run() {
-                        senderMessages.clear();
-                        if (!temporalMessages.isEmpty()) {
-                            senderProvider.updateMessageSenders(graph, temporalMessages, conversationState.getSenderAttributes());
+                ConstellationGlobalThreadPool.getThreadPool().getCachedThreadPool().submit(() -> {
+                    senderMessages.clear();
+                    if (!temporalMessages.isEmpty()) {
+                        senderProvider.updateMessageSenders(graph, temporalMessages, conversationState.getSenderAttributes());
 
-                            for (final ConversationMessage message : temporalMessages) {
-                                if (message.getSenderContent() != null) {
-                                    senderMessages.add(message);
-                                }
+                        for (final ConversationMessage message : temporalMessages) {
+                            if (message.getSenderContent() != null) {
+                                senderMessages.add(message);
                             }
                         }
-                        latch.countDown();
                     }
-                };
-                thread.start();
+                    latch.countDown();
+                });
 
                 latch.await();
             } catch (final InterruptedException ex) {
@@ -525,6 +515,7 @@ public class Conversation {
      * Updates whenever the senderUpdater does.
      */
     private UpdateComponent<GraphReadMethods> backgroundUpdater = new UpdateComponent<>("Backgrounds", LOCK_STAGE) {
+        
         @Override
         public boolean update(final GraphReadMethods graph) {
             backgroundProvider.updateMessageBackgrounds(graph, senderMessages);
@@ -537,21 +528,19 @@ public class Conversation {
      * whenever the senderUpdater does.
      */
     private UpdateComponent<GraphReadMethods> colorUpdater = new UpdateComponent<>(LOCK_STAGE) {
+        
         @Override
         public boolean update(final GraphReadMethods graph) {
             try {
                 final CountDownLatch latch = new CountDownLatch(1);
 
-                final Thread thread = new Thread(CONVERSATION_VIEW_UPDATE_COLOR_THREAD_NAME) {
-                    @Override
-                    public void run() {
-                        if (!senderMessages.isEmpty()) {
-                            colorProvider.updateMessageColors(graph, senderMessages);
-                        }
-                        latch.countDown();
+                ConstellationGlobalThreadPool.getThreadPool().getCachedThreadPool().submit(() -> {
+                    if (!senderMessages.isEmpty()) {
+                        colorProvider.updateMessageColors(graph, senderMessages);
                     }
-                };
-                thread.start();
+                    latch.countDown();
+                });
+                
                 latch.await();
             } catch (final InterruptedException ex) {
                 LOGGER.log(Level.SEVERE, "Message colors update was interrupted");
@@ -692,11 +681,11 @@ public class Conversation {
      *
      * @return List of current visible messages.
      */
-    protected final List<ConversationMessage> getVisibleMessages() {
+    public final List<ConversationMessage> getVisibleMessages() {
         return Collections.unmodifiableList(visibleMessages);
     }
     
-    protected List<ConversationMessage> getSenderMessages() {
+    public List<ConversationMessage> getSenderMessages() {
         return Collections.unmodifiableList(senderMessages);
     }
 }

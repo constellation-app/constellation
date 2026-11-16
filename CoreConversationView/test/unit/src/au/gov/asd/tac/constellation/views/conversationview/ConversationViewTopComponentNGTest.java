@@ -15,6 +15,7 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationBox;
 import au.gov.asd.tac.constellation.graph.Graph;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
@@ -26,7 +27,8 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.testfx.api.FxToolkit;
-import static org.testng.AssertJUnit.assertEquals;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
@@ -99,7 +101,7 @@ public class ConversationViewTopComponentNGTest {
             final ConversationBox expResult = new ConversationBox(conversation);
             topComponent = new ConversationViewTopComponent();
             final ConversationBox result = topComponent.createContent();
-            assertEquals(result.getConversation(), expResult.getConversation());
+            assertTrue(result.isSameConversation(expResult));
         }
     }
 

@@ -13,29 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphIndexResult;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.schema.visual.concept.VisualConcept;
 import au.gov.asd.tac.constellation.graph.utilities.GraphIndexUtilities;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
 import java.util.List;
 import javax.swing.SwingUtilities;
 
 /**
- * The DefaultConversationMessageProvider creates messages based on the current selection in a number of ways: 1) If a
- * single vertex is selected then messages are created for all adjacent transactions. 2) If 2 vertices are selected then
- * messages are created for all transactions between them 3) If transactions are selected and there is a common vertex
- * in all of them then messages are created for each.
+ * The ConversationMessageProvider creates messages based on the current selection in a number of ways: 
+ * 1) If a single node is selected then messages are created for all adjacent transactions. 
+ * 2) If 2 nodes are selected then messages are created for all transactions between them 
+ * 3) If transactions are selected and there is a common node in all of them then messages are created for each.
  *
  * @author sirius
  */
-public class DefaultConversationMessageProvider implements ConversationMessageProvider {
+public class ConversationMessageProvider {
 
     private int totalMessageCount = 0;
-
-    @Override
+    
     public void getMessages(final GraphReadMethods graph, final List<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
         messages.clear();
@@ -116,8 +117,7 @@ public class DefaultConversationMessageProvider implements ConversationMessagePr
             }
         }
     }
-
-    @Override
+    
     public int getTotalMessageCount() {
         return totalMessageCount;
     }
