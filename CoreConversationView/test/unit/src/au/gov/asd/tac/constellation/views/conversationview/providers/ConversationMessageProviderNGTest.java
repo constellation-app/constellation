@@ -16,6 +16,7 @@
 package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.StoreGraph;
+import au.gov.asd.tac.constellation.graph.schema.Schema;
 import au.gov.asd.tac.constellation.graph.schema.SchemaFactoryUtilities;
 import au.gov.asd.tac.constellation.graph.schema.analytic.AnalyticSchemaFactory;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.ContentConcept;
@@ -59,10 +60,10 @@ public class ConversationMessageProviderNGTest {
 
     @BeforeMethod
     public void setUpMethod() throws Exception {
-        graph = new StoreGraph(SchemaFactoryUtilities.getSchemaFactory(AnalyticSchemaFactory.ANALYTIC_SCHEMA_ID).createSchema());
+        final Schema schema = SchemaFactoryUtilities.getSchemaFactory(AnalyticSchemaFactory.ANALYTIC_SCHEMA_ID).createSchema();
+        graph = new StoreGraph(schema);
 
         final int contentAttributeId = ContentConcept.TransactionAttribute.CONTENT.ensure(graph);
-        final int vertexSelectedAttribute = VisualConcept.VertexAttribute.SELECTED.ensure(graph);
 
         vxId1 = graph.addVertex();
         vxId2 = graph.addVertex();
@@ -73,8 +74,6 @@ public class ConversationMessageProviderNGTest {
         graph.setStringValue(contentAttributeId, tnId1, "first message");
         graph.setStringValue(contentAttributeId, tnId2, "second message");
         graph.setStringValue(contentAttributeId, tnId3, "third message");
-
-        graph.setBooleanValue(vertexSelectedAttribute, vxId1, true);
     }
 
     @AfterMethod
@@ -83,26 +82,70 @@ public class ConversationMessageProviderNGTest {
     }
 
     /**
-     * Test of getMessages method, of class ConversationMessageProvider.
+     * Test of getMessages method, of class ConversationMessageProvider. Vertex selected.
      */
     @Test
-    public void testGetMessages() {
-        System.out.println("getMessages");
+    public void testGetMessagesVertexSelected() {
+        System.out.println("getMessagesVertexSelected");
+        
+        final int vertexSelectedAttribute = VisualConcept.VertexAttribute.SELECTED.ensure(graph);
+        graph.setBooleanValue(vertexSelectedAttribute, vxId1, true);
         
         final ConversationMessageProvider instance = new ConversationMessageProvider();
         
         final List<ConversationMessage> messages = new ArrayList<>();
         final ConversationMessage message1 = new ConversationMessage(tnId1, vxId1, ConversationSide.LEFT);
-        final ConversationMessage message2 = new ConversationMessage(tnId3, vxId1, ConversationSide.LEFT);
+        final ConversationMessage message2 = new ConversationMessage(tnId2, vxId2, ConversationSide.RIGHT);
         messages.add(message1);
         messages.add(message2);
+        
         final List<ConversationMessage> resultMessages = new ArrayList<>();
         instance.getMessages(graph, resultMessages);
-        assertEquals(messages.size(), resultMessages.size());      
         
-        // test getTotalMessageCount
-        final int expResult = 2;
-        final int result = instance.getTotalMessageCount();
-        assertEquals(result, expResult);
+        assertEquals(resultMessages, messages);      
+        assertEquals(instance.getTotalMessageCount(), 2);
+    }
+    
+    /**
+     * Test of getMessages method, of class ConversationMessageProvider. Transaction selected
+     */
+    @Test
+    public void testGetMessagesTransactionSelected() {
+        System.out.println("getMessagesTransactionSelected");
+        
+        final int transactionSelectedAttribute = VisualConcept.TransactionAttribute.SELECTED.ensure(graph);
+        graph.setBooleanValue(transactionSelectedAttribute, tnId2, true);
+        
+        final ConversationMessageProvider instance = new ConversationMessageProvider();
+        
+        final List<ConversationMessage> messages = new ArrayList<>();
+        final ConversationMessage message = new ConversationMessage(tnId2, vxId2, ConversationSide.LEFT);
+        messages.add(message);
+        
+        final List<ConversationMessage> resultMessages = new ArrayList<>();
+        instance.getMessages(graph, resultMessages);
+        
+        assertEquals(resultMessages, messages);      
+        assertEquals(instance.getTotalMessageCount(), 1);
+    }
+    
+    /**
+     * Test of getMessages method, of class ConversationMessageProvider. Undirected Transaction selected
+     */
+    @Test
+    public void testGetMessagesUndirectedTransactionSelected() {
+        System.out.println("getMessagesUndirectedTransactionSelected");
+        
+        final int transactionSelectedAttribute = VisualConcept.TransactionAttribute.SELECTED.ensure(graph);
+        graph.setBooleanValue(transactionSelectedAttribute, tnId3, true);
+        
+        final ConversationMessageProvider instance = new ConversationMessageProvider();
+        
+        final List<ConversationMessage> resultMessages = new ArrayList<>();
+        instance.getMessages(graph, resultMessages);
+        
+        // because the selected transaction is undirected, it's message shouldn't be added
+        assertEquals(resultMessages, new ArrayList<>());      
+        assertEquals(instance.getTotalMessageCount(), 0);
     }
 }

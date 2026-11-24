@@ -78,7 +78,7 @@ public final class ConversationViewTopComponent extends JavaFxTopComponent<Conve
         setToolTipText(Bundle.HINT_ConversationViewTopComponent());
         Platform.setImplicitExit(false);
         controller = ConversationController.getDefault();
-        controller.getConversation().getGraphUpdateManager().setManaged(true);
+        controller.updateComponent();
         initContent();
     }
 

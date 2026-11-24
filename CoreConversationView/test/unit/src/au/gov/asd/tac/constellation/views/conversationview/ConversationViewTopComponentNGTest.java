@@ -24,6 +24,7 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.testfx.api.FxToolkit;
@@ -118,7 +119,7 @@ public class ConversationViewTopComponentNGTest {
             final Graph graph = mock(Graph.class);
             topComponent = new ConversationViewTopComponent();
             topComponent.handleNewGraph(graph);
-            verify(ConversationController.getDefault()).updateComponent();
+            verify(ConversationController.getDefault(), times(2)).updateComponent();
         }
     }
 }

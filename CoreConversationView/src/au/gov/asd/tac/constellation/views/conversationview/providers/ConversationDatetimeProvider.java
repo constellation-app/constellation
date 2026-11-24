@@ -25,6 +25,7 @@ import au.gov.asd.tac.constellation.views.conversationview.components.Selectable
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import javafx.scene.layout.Region;
 import javax.swing.SwingUtilities;
 
@@ -44,7 +45,7 @@ public class ConversationDatetimeProvider {
         }
         final int datetimeAttribute = TemporalConcept.TransactionAttribute.DATETIME.get(graph);
         if (datetimeAttribute == Graph.NOT_FOUND) {
-            for (ConversationMessage message : messages) {
+            for (final ConversationMessage message : messages) {
                 message.setDatetime(null);
             }
         } else {
@@ -56,7 +57,7 @@ public class ConversationDatetimeProvider {
 
     }
 
-    private static class DefaultConversationDatetime implements ConversationDatetime {
+    protected static class DefaultConversationDatetime implements ConversationDatetime {
 
         private final ZonedDateTime date;
         private final DateTimeFormatter formatter;
@@ -87,5 +88,28 @@ public class ConversationDatetimeProvider {
         public int compareTo(final ConversationDatetime o) {
             return date.compareTo(((DefaultConversationDatetime) o).date);
         }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 13 * hash + Objects.hashCode(this.date);
+            hash = 13 * hash + Objects.hashCode(this.formatter);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final DefaultConversationDatetime other = (DefaultConversationDatetime) obj;
+            return Objects.equals(this.date, other.date)
+                    && Objects.equals(this.formatter, other.formatter);
+        }
+        
     }
 }

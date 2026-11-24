@@ -28,6 +28,7 @@ import au.gov.asd.tac.constellation.views.conversationview.components.Selectable
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -103,7 +104,7 @@ public class ConversationSenderProvider {
         }
     }
 
-    private static class DefaultConversationSender implements ConversationSender {
+    protected static class DefaultConversationSender implements ConversationSender {
 
         private final List<String> senderLabels;
         private final Image iconImage;
@@ -153,5 +154,30 @@ public class ConversationSenderProvider {
 
             return region;
         }
+
+        @Override
+        public int hashCode() {
+            int hash = 3;
+            hash = 71 * hash + Objects.hashCode(this.senderLabels);
+            hash = 71 * hash + Objects.hashCode(this.iconImage);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final DefaultConversationSender other = (DefaultConversationSender) obj;
+            return Objects.equals(this.senderLabels, other.senderLabels)
+                    // Image doesn't override .equals() and so they can't be compared directly
+                    // since images are retrieved locally, we should be able to compare the urls
+                    && Objects.equals(this.iconImage.getUrl(), other.iconImage.getUrl());
+        }
+        
     }
 }
