@@ -74,6 +74,24 @@ public class TranslationConversationContributionProvider extends ConversationCon
         return new TranslationContribution(graph.getId(), message, text);
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), this.contentAttribute);
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        
+        final TranslationConversationContributionProvider other = (TranslationConversationContributionProvider) obj;
+        return this.contentAttribute == other.contentAttribute;
+    }
+    
     protected class TranslationContribution extends ConversationContribution {
 
         private final String graphId;

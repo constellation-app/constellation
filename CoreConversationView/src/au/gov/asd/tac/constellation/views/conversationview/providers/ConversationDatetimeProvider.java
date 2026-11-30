@@ -24,7 +24,7 @@ import au.gov.asd.tac.constellation.views.conversationview.components.Conversati
 import au.gov.asd.tac.constellation.views.conversationview.components.SelectableLabel;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
+import java.util.Collection;
 import java.util.Objects;
 import javafx.scene.layout.Region;
 import javax.swing.SwingUtilities;
@@ -38,7 +38,7 @@ import javax.swing.SwingUtilities;
  */
 public class ConversationDatetimeProvider {
     
-    public void updateDatetimes(final GraphReadMethods graph, final List<ConversationMessage> messages) {
+    public void updateDatetimes(final GraphReadMethods graph, final Collection<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
         if (messages.isEmpty()) {
             return; // No messages means nothing to do.

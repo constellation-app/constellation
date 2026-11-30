@@ -27,6 +27,7 @@ import au.gov.asd.tac.constellation.views.conversationview.components.Conversati
 import au.gov.asd.tac.constellation.views.conversationview.components.SelectableLabel;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import javafx.geometry.Pos;
@@ -50,7 +51,7 @@ import org.eclipse.collections.impl.list.mutable.primitive.IntArrayList;
  */
 public class ConversationSenderProvider {
     
-    public void updateMessageSenders(final GraphReadMethods graph, final List<ConversationMessage> messages, final List<String> senderAttributes) {
+    public void updateMessageSenders(final GraphReadMethods graph, final Collection<ConversationMessage> messages, final Collection<String> senderAttributes) {
         assert !SwingUtilities.isEventDispatchThread();
 
         if (graph == null || messages.isEmpty()) {

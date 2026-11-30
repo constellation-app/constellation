@@ -19,7 +19,7 @@ import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import static au.gov.asd.tac.constellation.views.conversationview.ConversationSide.LEFT;
 import static au.gov.asd.tac.constellation.views.conversationview.ConversationSide.RIGHT;
-import java.util.List;
+import java.util.Collection;
 import javafx.scene.paint.Color;
 import javax.swing.SwingUtilities;
 
@@ -34,7 +34,7 @@ import javax.swing.SwingUtilities;
  */
 public class ConversationColorProvider {
     
-    public void updateMessageColors(final GraphReadMethods graph, final List<ConversationMessage> messages) {
+    public void updateMessageColors(final GraphReadMethods graph, final Collection<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
 
         if (graph == null || messages.isEmpty()) {

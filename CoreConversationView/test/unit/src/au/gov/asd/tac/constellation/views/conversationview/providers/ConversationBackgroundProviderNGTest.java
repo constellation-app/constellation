@@ -100,7 +100,7 @@ public class ConversationBackgroundProviderNGTest {
         
         final List<ConversationMessage> messages = Arrays.asList(message1, message2, message3);
         final ConversationBackgroundProvider instance = new ConversationBackgroundProvider();
-        instance.updateMessageBackgrounds(graph, messages);
+        instance.updateMessageBackgrounds(messages);
         
         assertEquals(message1.getBackgroundColor(), "transparent");
         assertEquals(message2.getBackgroundColor(), "transparent");

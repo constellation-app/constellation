@@ -519,7 +519,7 @@ public class Conversation {
         
         @Override
         public boolean update(final GraphReadMethods graph) {
-            backgroundProvider.updateMessageBackgrounds(graph, senderMessages);
+            backgroundProvider.updateMessageBackgrounds(senderMessages);
             return true;
         }
     };

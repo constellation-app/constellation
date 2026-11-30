@@ -55,6 +55,24 @@ public class TextConversationContributionProvider extends ConversationContributi
 
         return text != null ? new TextContribution(message, text): null;
     }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), this.contentAttribute);
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        
+        final TextConversationContributionProvider other = (TextConversationContributionProvider) obj;
+        return this.contentAttribute == other.contentAttribute;
+    }
 
     protected class TextContribution extends ConversationContribution {
 

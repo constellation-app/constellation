@@ -22,7 +22,7 @@ import au.gov.asd.tac.constellation.graph.schema.visual.concept.VisualConcept;
 import au.gov.asd.tac.constellation.graph.utilities.GraphIndexUtilities;
 import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
-import java.util.List;
+import java.util.Collection;
 import javax.swing.SwingUtilities;
 
 /**
@@ -37,7 +37,7 @@ public class ConversationMessageProvider {
 
     private int totalMessageCount = 0;
     
-    public void getMessages(final GraphReadMethods graph, final List<ConversationMessage> messages) {
+    public void getMessages(final GraphReadMethods graph, final Collection<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
         messages.clear();
         if (graph == null) {

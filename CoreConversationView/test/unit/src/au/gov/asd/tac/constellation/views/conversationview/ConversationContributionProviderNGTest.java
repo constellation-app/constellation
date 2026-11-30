@@ -65,8 +65,8 @@ public class ConversationContributionProviderNGTest {
         final List<ConversationContributionProvider> result = ConversationContributionProvider.getProviders();
         // can't be assured what the size of the list returned will be, since as a Lookup, different environments may have different providers available
         // that said, we can reasonably assume that Text and Translation should be there since they are in Core
-        assertTrue(result.stream().anyMatch(provider -> provider instanceof TextConversationContributionProvider));
-        assertTrue(result.stream().anyMatch(provider -> provider instanceof TranslationConversationContributionProvider));
+        assertTrue(result.stream().anyMatch(TextConversationContributionProvider.class::isInstance));
+        assertTrue(result.stream().anyMatch(TranslationConversationContributionProvider.class::isInstance));
     }
 
     /**
@@ -84,7 +84,7 @@ public class ConversationContributionProviderNGTest {
         final List<ConversationContributionProvider> result = ConversationContributionProvider.getCompatibleProviders(graph);
         // can't be assured what the size of the list returned will be, since as a Lookup, different environments may have different providers available
         // that said, we can reasonably assume that Text and Translation should be there since they are in Core
-        assertFalse(result.stream().anyMatch(provider -> provider instanceof TextConversationContributionProvider));
-        assertTrue(result.stream().anyMatch(provider -> provider instanceof TranslationConversationContributionProvider));
+        assertFalse(result.stream().anyMatch(TextConversationContributionProvider.class::isInstance));
+        assertTrue(result.stream().anyMatch(TranslationConversationContributionProvider.class::isInstance));
     }
 }

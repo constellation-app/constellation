@@ -15,13 +15,11 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview.providers;
 
-import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TimeZoneUtilities;
 import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoField;
-import java.util.List;
 
 /**
  * The ConversationBackgroundProvider updates the background area on which a
@@ -33,7 +31,7 @@ import java.util.List;
  */
 public class ConversationBackgroundProvider {
     
-    public void updateMessageBackgrounds(final GraphReadMethods graph, final List<ConversationMessage> messages) {
+    public void updateMessageBackgrounds(final Iterable<ConversationMessage> messages) {
         final String[] colors = new String[]{"transparent", JavafxStyleManager.isDarkTheme() ? "rgb(60, 60, 60)" : "rgb(200, 200, 200)"};
         int currentColor = 1;
         int currentDay = -1;
