@@ -20,7 +20,7 @@ import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.TemporalConcept;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TemporalFormatting;
-import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.components.SelectableLabel;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;

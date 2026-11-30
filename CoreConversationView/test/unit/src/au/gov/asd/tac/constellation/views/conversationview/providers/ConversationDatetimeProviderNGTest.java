@@ -21,7 +21,7 @@ import au.gov.asd.tac.constellation.graph.schema.SchemaFactoryUtilities;
 import au.gov.asd.tac.constellation.graph.schema.analytic.AnalyticSchemaFactory;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.TemporalConcept;
 import au.gov.asd.tac.constellation.utilities.temporal.TemporalFormatting;
-import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
 import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationDatetimeProvider.DefaultConversationDatetime;
 import java.time.ZoneId;

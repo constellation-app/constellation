@@ -15,6 +15,7 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.listeners.ConversationSenderAttributeListener;
 import au.gov.asd.tac.constellation.views.conversationview.listeners.ConversationContributionProviderListener;
 import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationMessageProvider;

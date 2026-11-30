@@ -16,7 +16,7 @@
 package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
-import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import static au.gov.asd.tac.constellation.views.conversationview.ConversationSide.LEFT;
 import static au.gov.asd.tac.constellation.views.conversationview.ConversationSide.RIGHT;
 import java.util.List;

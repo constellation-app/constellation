@@ -18,7 +18,7 @@ package au.gov.asd.tac.constellation.views.conversationview.providers;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TimeZoneUtilities;
-import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoField;
 import java.util.List;

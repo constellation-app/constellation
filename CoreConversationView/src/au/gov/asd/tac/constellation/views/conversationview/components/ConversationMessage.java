@@ -13,8 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.components;
 
+import au.gov.asd.tac.constellation.views.conversationview.ConversationContribution;
+import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
 import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationDatetime;
 import au.gov.asd.tac.constellation.views.conversationview.providers.ConversationSender;
 import java.util.ArrayList;

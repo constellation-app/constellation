@@ -15,12 +15,14 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.components.EnhancedTextArea;
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.ContentConcept;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipUtilities;
+import java.util.Objects;
 import javafx.scene.layout.Region;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -75,6 +77,28 @@ public class TextConversationContributionProvider extends ConversationContributi
             return textArea;
         }
 
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 79 * hash + Objects.hashCode(this.text);
+            hash = 79 * hash + Objects.hashCode(this.getMessage());
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final TextContribution other = (TextContribution) obj;
+            return Objects.equals(this.text, other.text)
+                    && Objects.equals(this.getMessage(), other.getMessage());
+        }
+        
         @Override
         public String toString() {
             return "Text Contribution";

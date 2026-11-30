@@ -17,7 +17,6 @@ package au.gov.asd.tac.constellation.views.conversationview.components;
 
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
-import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
 import java.util.List;
 import javafx.geometry.Insets;

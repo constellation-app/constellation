@@ -15,6 +15,7 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -169,5 +170,4 @@ public abstract class ConversationContributionProvider implements Comparable<Con
         final ConversationContributionProvider other = (ConversationContributionProvider) obj;
         return this.priority == other.priority && Objects.equals(this.name, other.name);
     }
-    
 }

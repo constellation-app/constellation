@@ -37,7 +37,6 @@ import au.gov.asd.tac.constellation.utilities.text.SeparatorConstants;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
 import au.gov.asd.tac.constellation.views.conversationview.Conversation;
 import au.gov.asd.tac.constellation.views.conversationview.ConversationContribution;
-import au.gov.asd.tac.constellation.views.conversationview.ConversationMessage;
 import au.gov.asd.tac.constellation.views.conversationview.ConversationSide;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationState;
 import au.gov.asd.tac.constellation.views.conversationview.state.ConversationViewConcept;
