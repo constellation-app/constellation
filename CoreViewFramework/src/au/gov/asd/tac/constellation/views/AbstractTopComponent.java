@@ -121,7 +121,6 @@ public abstract class AbstractTopComponent<P> extends TopComponent {
                 for (final Window window : Window.getWindows()) {
                     if (getTopLevelAncestor() != null && getTopLevelAncestor().getName().equals(window.getName())) {
                         final Frame mainWindow = windowManager.getMainWindow();
-
                         thisWindow = window;
 
                         cl = new ComponentAdapter() {
@@ -137,7 +136,6 @@ public abstract class AbstractTopComponent<P> extends TopComponent {
                         };
 
                         thisWindow.addComponentListener(cl);
-
                         thisWindow.setSize(lastSize != null ? lastSize : createFloatingSize(mainWindow, getModeName()));
                         thisWindow.setLocation(lastLocation != null ? lastLocation : createFloatingLocation(mainWindow, thisWindow));
                     }
@@ -269,8 +267,8 @@ public abstract class AbstractTopComponent<P> extends TopComponent {
     }
 
     /**
-     * Creates a location point for the floating top component based on the size of Constellation's window and already
-     * opened top components.
+     * Creates a location point for the floating top component based on the size of Constellation's window and the
+     * number of opened top components.
      *
      * @param mainWindow
      * @param thisWindow

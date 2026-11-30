@@ -18,7 +18,6 @@ package au.gov.asd.tac.constellation.views.namedselection;
 import au.gov.asd.tac.constellation.utilities.color.ConstellationColor;
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.icon.UserInterfaceIconProvider;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import au.gov.asd.tac.constellation.views.SwingTopComponent;
 import au.gov.asd.tac.constellation.views.namedselection.panes.NamedSelectionListElement;
 import au.gov.asd.tac.constellation.views.namedselection.panes.NamedSelectionModDescPanel;
@@ -52,7 +51,6 @@ import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -87,7 +85,6 @@ import org.openide.windows.TopComponent;
     "CTL_NamedSelectionAction=Named Selections",
     "CTL_NamedSelectionTopComponent=Named Selections",
     "HINT_NamedSelectionTopComponent=This window presents all named selections for an active graph."})
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class NamedSelectionTopComponent extends SwingTopComponent<JPanel> {
     // Labels used to mask UI in the event of having no active graph:
 

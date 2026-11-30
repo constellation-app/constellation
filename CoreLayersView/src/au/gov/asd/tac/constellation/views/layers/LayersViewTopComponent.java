@@ -22,7 +22,6 @@ import au.gov.asd.tac.constellation.graph.schema.attribute.SchemaAttribute;
 import au.gov.asd.tac.constellation.plugins.logging.ConstellationLogger;
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import au.gov.asd.tac.constellation.views.layers.components.LayersViewPane;
 import au.gov.asd.tac.constellation.views.layers.state.LayersViewConcept;
@@ -32,7 +31,6 @@ import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 import org.openide.windows.WindowManager;
 
@@ -62,7 +60,6 @@ import org.openide.windows.WindowManager;
     "CTL_LayersViewAction=Layers View",
     "CTL_LayersViewTopComponent=Layers View",
     "HINT_LayersViewTopComponent=Layers View"})
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class LayersViewTopComponent extends JavaFxTopComponent<LayersViewPane> {
 
     private final LayersViewController layersViewController;

@@ -28,7 +28,6 @@ import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -61,7 +60,6 @@ import org.openide.windows.TopComponent;
     "CTL_MemoryManagerTopComponent=Memory Manager",
     "HINT_MemoryManagerTopComponent=Memory Manager"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class MemoryManagerTopComponent extends AbstractTopComponent implements MemoryManagerListener {
 
     public MemoryManagerTopComponent() {

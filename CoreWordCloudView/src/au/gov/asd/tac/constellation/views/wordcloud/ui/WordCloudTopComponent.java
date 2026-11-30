@@ -19,7 +19,6 @@ import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.manager.GraphManager;
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -31,7 +30,6 @@ import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -66,7 +64,6 @@ import org.openide.windows.TopComponent;
     "CTL_WordCloudTopComponent=Word Cloud View",
     "HINT_WordCloudTopComponent=Word Cloud View"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class WordCloudTopComponent extends JavaFxTopComponent<WordCloudPane> {
 
     private final JFXPanel panel = new JFXPanel();

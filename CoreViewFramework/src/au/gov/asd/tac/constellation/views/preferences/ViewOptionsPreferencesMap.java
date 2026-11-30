@@ -41,7 +41,6 @@ public class ViewOptionsPreferencesMap extends ViewOptionsProvider {
     public Map<String, Boolean> getDefaultFloatingPreferences() {
 
         if (dfpInfo.isEmpty()) {
-            dfpInfo.put("Data Access View", Boolean.FALSE); // Remove when Data Access View lookup issue is fixed.
             Lookup.getDefault().lookupAll(AbstractTopComponent.class).forEach(
                     lookup -> dfpInfo.put(
                             (String) lookup.getDefaultFloatingInfo().getFirst(),

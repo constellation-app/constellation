@@ -71,7 +71,6 @@ import org.openide.windows.TopComponent;
     "CTL_DataAccessViewTopComponent=Data Access View",
     "HINT_DataAccessViewTopComponent=Data Access View"
 })
-//@ServiceProvider(service = AbstractTopComponent.class) // Uncomment when Data Access View lookup issue is fixed.
 public final class DataAccessViewTopComponent extends JavaFxTopComponent<DataAccessPane> {
 
     private static final String DATA_ACCESS_VIEW_GRAPH_CHANGED_THREAD_NAME = "Data Access View Graph Changed Updater";

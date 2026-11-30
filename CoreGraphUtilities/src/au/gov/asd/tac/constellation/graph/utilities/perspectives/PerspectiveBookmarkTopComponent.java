@@ -56,7 +56,6 @@ import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -93,7 +92,6 @@ import org.openide.windows.TopComponent;
     "MSG_AddPerspective=Add perspective",
     "MSG_RemovePerspective=Remove perspective"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class PerspectiveBookmarkTopComponent extends AbstractTopComponent implements GraphManagerListener {
 
     private static final Logger LOGGER = Logger.getLogger(PerspectiveBookmarkTopComponent.class.getName());

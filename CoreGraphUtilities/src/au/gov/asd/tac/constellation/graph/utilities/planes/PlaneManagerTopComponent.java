@@ -72,7 +72,6 @@ import org.openide.util.LookupEvent;
 import org.openide.util.LookupListener;
 import org.openide.util.NbBundle.Messages;
 import org.openide.util.Utilities;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -107,7 +106,6 @@ import org.openide.windows.TopComponent;
     "CTL_PlaneManagerTopComponent=Plane Manager",
     "HINT_PlaneManagerTopComponent=Plane Manager"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class PlaneManagerTopComponent extends AbstractTopComponent implements LookupListener, GraphChangeListener {
 
     private static final String TITLE = "Import plane";

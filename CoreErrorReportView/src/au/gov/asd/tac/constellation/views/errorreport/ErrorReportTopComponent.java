@@ -26,7 +26,6 @@ import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.font.FontUtilities;
 import au.gov.asd.tac.constellation.utilities.icon.UserInterfaceIconProvider;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import java.awt.Color;
 import java.awt.Image;
@@ -73,7 +72,6 @@ import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -108,7 +106,6 @@ import org.openide.windows.TopComponent;
     "CTL_ErrorReportTopComponent=Error Report",
     "HINT_ErrorReportTopComponent=Error Report"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public class ErrorReportTopComponent extends JavaFxTopComponent<BorderPane> {
 
     private static final Logger LOGGER = Logger.getLogger(ErrorReportTopComponent.class.getName());
