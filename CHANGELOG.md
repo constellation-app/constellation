@@ -1,5 +1,11 @@
 # Constellation Changes
 
+## Changes in December 2026
+-   Added `AnnouncementBanner`, a 16px announcement banner across the top of the main window, below the title/menu bar. It is configured with the
+    system properties `constellation.announcement.text`, `constellation.announcement.background` and
+    `constellation.announcement.foreground` (e.g. `-J-Dconstellation.announcement.text="..."` in `constellation.conf`).
+    The banner is hidden when the text is blank or not set.
+
 ## Changes in October 2026
 -   Fixed a ConcurrentModificationException in `PluginReport.addChildReport` when a listener was added or removed on another thread.
 

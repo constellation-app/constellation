@@ -97,6 +97,9 @@ public class Startup implements Runnable {
                 final JFrame frame = (JFrame) WindowManager.getDefault().getMainWindow();
                 final String title = String.format("%s - %s", name, VERSION);
                 frame.setTitle(title);
+
+                // show the announcement banner if one has been configured
+                AnnouncementBanner.install(frame);
             });
         }
 
