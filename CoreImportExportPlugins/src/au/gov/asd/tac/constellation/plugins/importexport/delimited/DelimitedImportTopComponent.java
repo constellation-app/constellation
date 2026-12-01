@@ -17,7 +17,6 @@ package au.gov.asd.tac.constellation.plugins.importexport.delimited;
 
 import au.gov.asd.tac.constellation.plugins.importexport.ConfigurationPane;
 import au.gov.asd.tac.constellation.plugins.importexport.ImportTopComponent;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import javafx.application.Platform;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
@@ -101,12 +100,7 @@ public final class DelimitedImportTopComponent extends ImportTopComponent {
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_ImportDelimitedFileAction(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 

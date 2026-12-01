@@ -20,7 +20,6 @@ import au.gov.asd.tac.constellation.graph.manager.GraphManager;
 import au.gov.asd.tac.constellation.graph.monitor.AttributeValueMonitor;
 import au.gov.asd.tac.constellation.graph.schema.attribute.SchemaAttribute;
 import au.gov.asd.tac.constellation.plugins.logging.ConstellationLogger;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import au.gov.asd.tac.constellation.views.layers.components.LayersViewPane;
@@ -214,12 +213,7 @@ public final class LayersViewTopComponent extends JavaFxTopComponent<LayersViewP
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_LayersViewTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 

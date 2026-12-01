@@ -16,7 +16,6 @@
 package au.gov.asd.tac.constellation.views.conversationview;
 
 import au.gov.asd.tac.constellation.graph.Graph;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import java.util.Properties;
 import javafx.application.Platform;
@@ -124,12 +123,7 @@ public final class ConversationViewTopComponent extends JavaFxTopComponent<Conve
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_ConversationViewTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 

@@ -22,7 +22,6 @@ import au.gov.asd.tac.constellation.graph.monitor.GraphChangeEvent;
 import au.gov.asd.tac.constellation.graph.monitor.GraphChangeListener;
 import au.gov.asd.tac.constellation.graph.node.GraphNode;
 import au.gov.asd.tac.constellation.preferences.utilities.PreferenceUtilities;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import java.util.ArrayList;
@@ -263,12 +262,7 @@ public final class AttributeEditorTopComponent extends JavaFxTopComponent<Attrib
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_AttributeEditorTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 }

@@ -13,37 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.plugins.algorithms.clustering.hierarchical;
+package au.gov.asd.tac.constellation.views.errorreport;
 
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
+import au.gov.asd.tac.constellation.views.preferences.FloatingPreference;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
- * Class to facilitate the lookup of HierarchicalControllerTopComponent.
+ * Interface to facilitate the lookup of ErrorReportTopComponent.
  *
  * @author sol695510
  */
-@ServiceProvider(service = AbstractTopComponent.class)
-public class HierarchicalControllerLookupTarget extends AbstractTopComponent<Object> {
+@ServiceProvider(service = FloatingPreference.class)
+public class ErrorReportFloatingPreference implements FloatingPreference {
 
     @Override
-    protected void initContent() {
-        // Intentionally left blank.
-    }
-
-    @Override
-    protected Object createContent() {
-        return null;
-    }
-
-    @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_HierarchicalControllerTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
-        return "output";
+    public Tuple<String, Boolean> getDefaultFloatingPreference() {
+        return Tuple.create(Bundle.CTL_ErrorReportTopComponent(), Boolean.FALSE);
     }
 }

@@ -451,12 +451,7 @@ public final class TableViewTopComponent extends JavaFxTopComponent<TablePane> {
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_TableViewTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "output";
     }
 

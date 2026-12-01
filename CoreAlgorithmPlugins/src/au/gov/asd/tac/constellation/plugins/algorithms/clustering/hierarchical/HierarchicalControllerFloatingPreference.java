@@ -13,37 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.find;
+package au.gov.asd.tac.constellation.plugins.algorithms.clustering.hierarchical;
 
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
+import au.gov.asd.tac.constellation.views.preferences.FloatingPreference;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
- * Class to facilitate the lookup of FindViewTopComponent.
+ * Interface to facilitate the lookup of HierarchicalControllerTopComponent.
  *
  * @author sol695510
  */
-@ServiceProvider(service = AbstractTopComponent.class)
-public class FindViewLookupTarget extends AbstractTopComponent<Object> {
+@ServiceProvider(service = FloatingPreference.class)
+public class HierarchicalControllerFloatingPreference implements FloatingPreference {
 
     @Override
-    protected void initContent() {
-        // Intentionally left blank.
-    }
-
-    @Override
-    protected Object createContent() {
-        return null;
-    }
-
-    @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_FindViewTopComponent(), Boolean.TRUE);
-    }
-
-    @Override
-    protected String getModeName() {
-        return "output";
+    public Tuple<String, Boolean> getDefaultFloatingPreference() {
+        return Tuple.create(Bundle.CTL_HierarchicalControllerTopComponent(), Boolean.FALSE);
     }
 }

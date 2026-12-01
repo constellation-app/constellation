@@ -16,34 +16,19 @@
 package au.gov.asd.tac.constellation.plugins.algorithms.clustering.ktruss;
 
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
+import au.gov.asd.tac.constellation.views.preferences.FloatingPreference;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
- * Class to facilitate the lookup of KTrussControllerTopComponent.
+ * Interface to facilitate the lookup of KTrussControllerTopComponent.
  *
  * @author sol695510
  */
-@ServiceProvider(service = AbstractTopComponent.class)
-public class KTrussControllerLookupTarget extends AbstractTopComponent<Object> {
+@ServiceProvider(service = FloatingPreference.class)
+public class KTrussControllerFloatingPreference implements FloatingPreference {
 
     @Override
-    protected void initContent() {
-        // Intentionally left blank.
-    }
-
-    @Override
-    protected Object createContent() {
-        return null;
-    }
-
-    @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
+    public Tuple<String, Boolean> getDefaultFloatingPreference() {
         return Tuple.create(Bundle.CTL_KTrussControllerTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
-        return "output";
     }
 }

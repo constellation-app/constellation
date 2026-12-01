@@ -17,7 +17,6 @@ package au.gov.asd.tac.constellation.views.scripting;
 
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.manager.GraphManager;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.views.SwingTopComponent;
 import javax.swing.ScrollPaneConstants;
 import org.openide.awt.ActionID;
@@ -94,12 +93,7 @@ public final class ScriptingViewTopComponent extends SwingTopComponent {
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_ScriptingViewTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 

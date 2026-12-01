@@ -16,7 +16,6 @@
 package au.gov.asd.tac.constellation.views;
 
 import au.gov.asd.tac.constellation.plugins.logging.ConstellationLogger;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.views.preferences.ViewOptionsPanelController;
 import java.awt.Dimension;
 import java.awt.Frame;
@@ -136,14 +135,14 @@ public abstract class AbstractTopComponent<P> extends TopComponent {
                         };
 
                         thisWindow.addComponentListener(cl);
-                        thisWindow.setSize(lastSize != null ? lastSize : createFloatingSize(mainWindow, getModeName()));
+                        thisWindow.setSize(lastSize != null ? lastSize : createFloatingSize(mainWindow));
                         thisWindow.setLocation(lastLocation != null ? lastLocation : createFloatingLocation(mainWindow, thisWindow));
                     }
                 }
 
                 this.setRequestFocusEnabled(true);
             } else {
-                windowManager.setTopComponentMinimized(this, List.of("leftSlidingSide", "bottomSlidingSide", "rightSlidingSide", "isSliding").contains(getModeName()));
+                windowManager.setTopComponentMinimized(this, List.of("leftSlidingSide", "bottomSlidingSide", "rightSlidingSide", "isSliding").contains(getDefaultModeName()));
             }
         }
 
@@ -241,25 +240,24 @@ public abstract class AbstractTopComponent<P> extends TopComponent {
      * of the top component.
      *
      * @param mainWindow
-     * @param mode
      * @return a size dimension for the floating top component.
      */
-    protected Dimension createFloatingSize(final Frame mainWindow, final String mode) {
+    protected Dimension createFloatingSize(final Frame mainWindow) {
         final int windowWidth = mainWindow.getWidth();
         final int windowHeight = mainWindow.getHeight();
 
         final Dimension size;
 
-        switch (mode) {
+        switch (getDefaultModeName()) {
             case "output", "bottomSlidingSide", "isSliding" -> // Bottom opening top components.
                 size = new Dimension(
-                        Math.round(windowWidth * 0.8F),
+                        Math.round(windowWidth * 0.9F),
                         Math.round(windowHeight * 0.3F)
                 );
             default -> // Side opening top components; "leftSlidingSide", "explorer", "navigator", "commonpalette", "properties", "rightSlidingSide", and any other modes by default.
                 size = new Dimension(
                         Math.round(windowWidth * 0.3F),
-                        Math.round(windowHeight * 0.8F)
+                        Math.round(windowHeight * 0.9F)
                 );
         }
 
@@ -302,7 +300,10 @@ public abstract class AbstractTopComponent<P> extends TopComponent {
         return new Point(locationX, locationY);
     }
 
-    public abstract Tuple<String, Boolean> getDefaultFloatingInfo();
-
-    protected abstract String getModeName();
+    /**
+     * Gets the string representation of the mode registered to the top component.
+     *
+     * @return a string representation of the registered mode.
+     */
+    protected abstract String getDefaultModeName();
 }

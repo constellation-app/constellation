@@ -13,37 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.attributeeditor;
+package au.gov.asd.tac.constellation.views.schemaview;
 
 import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
+import au.gov.asd.tac.constellation.views.preferences.FloatingPreference;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
- * Class to facilitate the lookup of AttributeEditorTopComponent.
+ * Interface to facilitate the lookup of SchemaViewTopComponent.
  *
  * @author sol695510
  */
-@ServiceProvider(service = AbstractTopComponent.class)
-public class AttributeEditorLookupTarget extends AbstractTopComponent<Object> {
+@ServiceProvider(service = FloatingPreference.class)
+public class SchemaViewFloatingPreference implements FloatingPreference {
 
     @Override
-    protected void initContent() {
-        // Intentionally left blank.
-    }
-
-    @Override
-    protected Object createContent() {
-        return null;
-    }
-
-    @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_AttributeEditorTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
-        return "explorer";
+    public Tuple<String, Boolean> getDefaultFloatingPreference() {
+        return Tuple.create(Bundle.CTL_SchemaViewTopComponent(), Boolean.FALSE);
     }
 }
