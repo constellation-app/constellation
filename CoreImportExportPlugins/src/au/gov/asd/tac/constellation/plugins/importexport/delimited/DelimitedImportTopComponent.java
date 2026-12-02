@@ -17,14 +17,11 @@ package au.gov.asd.tac.constellation.plugins.importexport.delimited;
 
 import au.gov.asd.tac.constellation.plugins.importexport.ConfigurationPane;
 import au.gov.asd.tac.constellation.plugins.importexport.ImportTopComponent;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import javafx.application.Platform;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -52,7 +49,6 @@ import org.openide.windows.TopComponent;
 @Messages({
     "CTL_ImportDelimitedFileAction=From File...",
     "HINT_ImportDelimitedFile=Import from File"})
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class DelimitedImportTopComponent extends ImportTopComponent {
 
     private final DelimitedImportPane delimitedImportPane;
@@ -104,12 +100,7 @@ public final class DelimitedImportTopComponent extends ImportTopComponent {
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_ImportDelimitedFileAction(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 

@@ -16,8 +16,6 @@
 package au.gov.asd.tac.constellation.views.conversationview;
 
 import au.gov.asd.tac.constellation.graph.Graph;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import java.util.Properties;
 import javafx.application.Platform;
@@ -26,7 +24,6 @@ import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -66,7 +63,6 @@ import org.openide.windows.TopComponent;
     "CTL_ConversationViewTopComponent=Conversation View",
     "HINT_ConversationViewTopComponent=Conversation View"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class ConversationViewTopComponent extends JavaFxTopComponent<ConversationBox> {
 
     private final ConversationController controller;
@@ -127,12 +123,7 @@ public final class ConversationViewTopComponent extends JavaFxTopComponent<Conve
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_ConversationViewTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 

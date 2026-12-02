@@ -15,7 +15,6 @@
  */
 package au.gov.asd.tac.constellation.testing.memory;
 
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.memory.MemoryManager;
 import au.gov.asd.tac.constellation.utilities.memory.MemoryManager.ClassStats;
 import au.gov.asd.tac.constellation.utilities.memory.MemoryManagerListener;
@@ -28,7 +27,6 @@ import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -61,7 +59,6 @@ import org.openide.windows.TopComponent;
     "CTL_MemoryManagerTopComponent=Memory Manager",
     "HINT_MemoryManagerTopComponent=Memory Manager"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class MemoryManagerTopComponent extends AbstractTopComponent implements MemoryManagerListener {
 
     public MemoryManagerTopComponent() {
@@ -164,12 +161,7 @@ public final class MemoryManagerTopComponent extends AbstractTopComponent implem
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_MemoryManagerTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "rightSlidingSide";
     }
 }

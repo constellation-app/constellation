@@ -36,7 +36,6 @@ import au.gov.asd.tac.constellation.plugins.parameters.PluginParameters;
 import au.gov.asd.tac.constellation.plugins.templates.PluginTags;
 import au.gov.asd.tac.constellation.plugins.templates.SimpleEditPlugin;
 import au.gov.asd.tac.constellation.utilities.color.ConstellationColor;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.file.FileExtensionConstants;
 import au.gov.asd.tac.constellation.utilities.gui.filechooser.FileChooser;
 import au.gov.asd.tac.constellation.utilities.icon.UserInterfaceIconProvider;
@@ -72,7 +71,6 @@ import org.openide.util.LookupEvent;
 import org.openide.util.LookupListener;
 import org.openide.util.NbBundle.Messages;
 import org.openide.util.Utilities;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -107,7 +105,6 @@ import org.openide.windows.TopComponent;
     "CTL_PlaneManagerTopComponent=Plane Manager",
     "HINT_PlaneManagerTopComponent=Plane Manager"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class PlaneManagerTopComponent extends AbstractTopComponent implements LookupListener, GraphChangeListener {
 
     private static final String TITLE = "Import plane";
@@ -685,12 +682,7 @@ public final class PlaneManagerTopComponent extends AbstractTopComponent impleme
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_PlaneManagerTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 }

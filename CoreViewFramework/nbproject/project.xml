@@ -107,6 +107,7 @@
             </test-dependencies>
             <public-packages>
                 <package>au.gov.asd.tac.constellation.views</package>
+                <package>au.gov.asd.tac.constellation.views.preferences</package>
             </public-packages>
         </data>
     </configuration>

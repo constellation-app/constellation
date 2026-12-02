@@ -15,7 +15,6 @@
  */
 package au.gov.asd.tac.constellation.views;
 
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.Point;
@@ -48,46 +47,33 @@ public class AbstractTopComponentNGTest {
     public void testCreateFloatingSize() {
         System.out.println("createFloatingSize");
 
-        final AbstractTopComponent instance = new TestTopComponent();
+        final AbstractTopComponent sideInstance = new SideTopComponent();
+        final AbstractTopComponent bottomInstance = new BottomTopComponent();
 
-        final Frame landscapeWindowMock = mock(Frame.class);
-        when(landscapeWindowMock.getX()).thenReturn(0);
-        when(landscapeWindowMock.getY()).thenReturn(0);
-        when(landscapeWindowMock.getWidth()).thenReturn(1920);
-        when(landscapeWindowMock.getHeight()).thenReturn(1080);
+        final Frame mainWindowMock = mock(Frame.class);
+        when(mainWindowMock.getX()).thenReturn(0);
+        when(mainWindowMock.getY()).thenReturn(0);
+        when(mainWindowMock.getWidth()).thenReturn(1920);
+        when(mainWindowMock.getHeight()).thenReturn(1080);
 
-        final Frame portraitWindowMock = mock(Frame.class);
-        when(portraitWindowMock.getX()).thenReturn(0);
-        when(portraitWindowMock.getY()).thenReturn(0);
-        when(portraitWindowMock.getWidth()).thenReturn(1080);
-        when(portraitWindowMock.getHeight()).thenReturn(1920);
+        // Test for side opening floating top components.
+        final Dimension sideActual = sideInstance.createFloatingSize(mainWindowMock);
+        final Dimension sideExpected = new Dimension(
+                Math.round(mainWindowMock.getWidth() * 0.3F),
+                Math.round(mainWindowMock.getHeight() * 0.9F)
+        );
+
+        assertEquals(sideActual, sideExpected);
 
         // Test for bottom opening floating top components.
-        final Dimension actual = instance.createFloatingSize(landscapeWindowMock, "output");
-        final Dimension expected = new Dimension(
-                Math.round(landscapeWindowMock.getWidth() * 0.8F),
-                Math.round(landscapeWindowMock.getHeight() * 0.3F)
+        final Dimension bottomActual = bottomInstance.createFloatingSize(mainWindowMock);
+        final Dimension bottomExpected = new Dimension(
+                Math.round(mainWindowMock.getWidth() * 0.9F),
+                Math.round(mainWindowMock.getHeight() * 0.3F)
         );
 
-        assertEquals(actual, expected);
+        assertEquals(bottomActual, bottomExpected);
 
-        // Test for side opening floating top components when the Constellation window is landscape.
-        final Dimension landscapeActual = instance.createFloatingSize(landscapeWindowMock, "");
-        final Dimension landscapeExpected = new Dimension(
-                Math.round(landscapeWindowMock.getWidth() * 0.3F),
-                Math.round(landscapeWindowMock.getHeight() * 0.8F)
-        );
-
-        assertEquals(landscapeActual, landscapeExpected);
-
-        // Test for side opening floating top components when the Constellation window is portait.
-        final Dimension portraitActual = instance.createFloatingSize(portraitWindowMock, "");
-        final Dimension portraitExpected = new Dimension(
-                Math.round(portraitWindowMock.getWidth() * 0.3F),
-                Math.round(portraitWindowMock.getHeight() * 0.8F)
-        );
-
-        assertEquals(portraitActual, portraitExpected);
     }
 
     /**
@@ -97,13 +83,13 @@ public class AbstractTopComponentNGTest {
     public void testCreateFloatingLocation() {
         System.out.println("createFloatingLocation");
 
-        final AbstractTopComponent instance = new TestTopComponent();
+        final AbstractTopComponent instance = new SideTopComponent();
 
-        final AbstractTopComponent instance1 = new TestTopComponent();
-        final AbstractTopComponent instance2 = new TestTopComponent();
-        final AbstractTopComponent instance3 = new TestTopComponent();
-        final AbstractTopComponent instance4 = new TestTopComponent();
-        final AbstractTopComponent instance5 = new TestTopComponent();
+        final AbstractTopComponent instance1 = new SideTopComponent();
+        final AbstractTopComponent instance2 = new SideTopComponent();
+        final AbstractTopComponent instance3 = new SideTopComponent();
+        final AbstractTopComponent instance4 = new SideTopComponent();
+        final AbstractTopComponent instance5 = new SideTopComponent();
 
         final Frame mainWindowMock = mock(Frame.class);
         when(mainWindowMock.getX()).thenReturn(0);
@@ -192,7 +178,7 @@ public class AbstractTopComponentNGTest {
     /**
      * Implementation of AbstractTopComponent for testing.
      */
-    public class TestTopComponent extends AbstractTopComponent {
+    public class SideTopComponent extends AbstractTopComponent {
 
         @Override
         public void initContent() {
@@ -205,13 +191,29 @@ public class AbstractTopComponentNGTest {
         }
 
         @Override
-        public Tuple<String, Boolean> getDefaultFloatingInfo() {
+        public String getDefaultModeName() {
+            return "";
+        }
+    }
+
+    /**
+     * Implementation of AbstractTopComponent for testing.
+     */
+    public class BottomTopComponent extends AbstractTopComponent {
+
+        @Override
+        public void initContent() {
+            // Intentionally left blank.
+        }
+
+        @Override
+        public Object createContent() {
             return null;
         }
 
         @Override
-        public String getModeName() {
-            return "";
+        public String getDefaultModeName() {
+            return "output";
         }
     }
 }

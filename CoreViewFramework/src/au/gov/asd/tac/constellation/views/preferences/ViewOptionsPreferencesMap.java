@@ -15,7 +15,6 @@
  */
 package au.gov.asd.tac.constellation.views.preferences;
 
-import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import java.util.Collections;
 import java.util.Map;
 import java.util.TreeMap;
@@ -41,11 +40,10 @@ public class ViewOptionsPreferencesMap extends ViewOptionsProvider {
     public Map<String, Boolean> getDefaultFloatingPreferences() {
 
         if (dfpInfo.isEmpty()) {
-            dfpInfo.put("Data Access View", Boolean.FALSE); // Remove when Data Access View lookup issue is fixed.
-            Lookup.getDefault().lookupAll(AbstractTopComponent.class).forEach(
+            Lookup.getDefault().lookupAll(FloatingPreference.class).forEach(
                     lookup -> dfpInfo.put(
-                            (String) lookup.getDefaultFloatingInfo().getFirst(),
-                            (Boolean) lookup.getDefaultFloatingInfo().getSecond()
+                            lookup.getDefaultFloatingPreference().getFirst(),
+                            lookup.getDefaultFloatingPreference().getSecond()
                     )
             );
         }

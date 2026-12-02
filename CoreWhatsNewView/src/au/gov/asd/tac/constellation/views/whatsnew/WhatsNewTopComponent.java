@@ -15,7 +15,6 @@
  */
 package au.gov.asd.tac.constellation.views.whatsnew;
 
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
@@ -164,12 +163,7 @@ public final class WhatsNewTopComponent extends JavaFxTopComponent<WhatsNewViewP
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_TutorialTopComponentTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "editor";
     }
 }

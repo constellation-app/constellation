@@ -38,7 +38,6 @@ import au.gov.asd.tac.constellation.plugins.parameters.types.ElementTypeParamete
 import au.gov.asd.tac.constellation.plugins.templates.PluginTags;
 import au.gov.asd.tac.constellation.plugins.templates.SimpleEditPlugin;
 import au.gov.asd.tac.constellation.plugins.templates.SimpleReadPlugin;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.views.AbstractTopComponent;
 import au.gov.asd.tac.constellation.views.histogram.formats.BinFormatter;
 import java.awt.BorderLayout;
@@ -54,7 +53,6 @@ import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.awt.UndoRedo;
 import org.openide.util.NbBundle.Messages;
-import org.openide.util.lookup.ServiceProvider;
 import org.openide.windows.TopComponent;
 
 /**
@@ -92,7 +90,6 @@ import org.openide.windows.TopComponent;
     "CTL_HistogramTopComponent=Histogram",
     "HINT_HistogramTopComponent=The histogram view will display attribute values as a bar chart"
 })
-@ServiceProvider(service = AbstractTopComponent.class)
 public final class HistogramTopComponent extends AbstractTopComponent implements GraphManagerListener, GraphChangeListener, UndoRedo.Provider {
 
     private static final int MIN_WIDTH = 425;
@@ -800,12 +797,7 @@ public final class HistogramTopComponent extends AbstractTopComponent implements
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_HistogramTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 }

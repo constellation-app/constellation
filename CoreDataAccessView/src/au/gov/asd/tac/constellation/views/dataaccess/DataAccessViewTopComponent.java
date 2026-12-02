@@ -19,7 +19,6 @@ import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.manager.GraphManager;
 import au.gov.asd.tac.constellation.graph.monitor.GraphChangeEvent;
 import au.gov.asd.tac.constellation.security.proxy.ProxyUtilities;
-import au.gov.asd.tac.constellation.utilities.datastructure.Tuple;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.threadpool.ConstellationGlobalThreadPool;
 import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
@@ -71,7 +70,6 @@ import org.openide.windows.TopComponent;
     "CTL_DataAccessViewTopComponent=Data Access View",
     "HINT_DataAccessViewTopComponent=Data Access View"
 })
-//@ServiceProvider(service = AbstractTopComponent.class) // Uncomment when Data Access View lookup issue is fixed.
 public final class DataAccessViewTopComponent extends JavaFxTopComponent<DataAccessPane> {
 
     private static final String DATA_ACCESS_VIEW_GRAPH_CHANGED_THREAD_NAME = "Data Access View Graph Changed Updater";
@@ -245,12 +243,7 @@ public final class DataAccessViewTopComponent extends JavaFxTopComponent<DataAcc
     }
 
     @Override
-    public Tuple<String, Boolean> getDefaultFloatingInfo() {
-        return Tuple.create(Bundle.CTL_DataAccessViewTopComponent(), Boolean.FALSE);
-    }
-
-    @Override
-    protected String getModeName() {
+    protected String getDefaultModeName() {
         return "explorer";
     }
 
