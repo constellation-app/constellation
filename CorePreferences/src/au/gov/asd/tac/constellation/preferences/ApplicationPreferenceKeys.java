@@ -205,6 +205,68 @@ public final class ApplicationPreferenceKeys {
     public static final String COLORBLIND_MODE_DEFAULT = "None";
     public static final String COLORBLIND_MODE = "colorblindMode";
 
+    /**
+     * Announcements banner.
+     * <p>
+     * Announcements are disabled by default. A build or administrator can force them on for all users by setting the
+     * system property {@value #ANNOUNCEMENTS_ENABLED_PROPERTY} to {@code true} in the application .conf file (e.g.
+     * {@code -J-Dconstellation.announcements.enabled=true}). When forced on, users cannot turn announcements off or
+     * change the URL. The default URL can be changed with the system property {@value #ANNOUNCEMENTS_URL_PROPERTY}.
+     */
+    public static final String ANNOUNCEMENTS_ENABLED = "announcementsEnabled";
+    public static final boolean ANNOUNCEMENTS_ENABLED_DEFAULT = false;
+    public static final String ANNOUNCEMENTS_URL = "announcementsUrl";
+    public static final String ANNOUNCEMENTS_URL_DEFAULT = "https://raw.githubusercontent.com/constellation-app/constellation/master/announcements.json";
+    public static final String ANNOUNCEMENTS_ENABLED_PROPERTY = "constellation.announcements.enabled";
+    public static final String ANNOUNCEMENTS_URL_PROPERTY = "constellation.announcements.url";
+
+    /**
+     * Whether announcements have been forced on by the build/administrator configuration.
+     *
+     * @return true if the system property {@value #ANNOUNCEMENTS_ENABLED_PROPERTY} is set to true.
+     */
+    public static boolean isAnnouncementsEnforced() {
+        final String value = System.getProperty(ANNOUNCEMENTS_ENABLED_PROPERTY);
+        return value != null && Boolean.parseBoolean(value.trim());
+    }
+
+    /**
+     * The default announcements URL: the configured {@value #ANNOUNCEMENTS_URL_PROPERTY} if set, otherwise
+     * {@link #ANNOUNCEMENTS_URL_DEFAULT}.
+     *
+     * @return The default announcements URL.
+     */
+    public static String getDefaultAnnouncementsUrl() {
+        final String value = System.getProperty(ANNOUNCEMENTS_URL_PROPERTY);
+        return value == null || value.isBlank() ? ANNOUNCEMENTS_URL_DEFAULT : value.trim();
+    }
+
+    /**
+     * Whether announcements should be shown, taking the build/administrator configuration into account.
+     *
+     * @param prefs Application preferences.
+     * @return true if announcements are forced on by configuration or enabled by the user.
+     */
+    public static boolean isAnnouncementsEnabled(final Preferences prefs) {
+        return isAnnouncementsEnforced() || prefs.getBoolean(ANNOUNCEMENTS_ENABLED, ANNOUNCEMENTS_ENABLED_DEFAULT);
+    }
+
+    /**
+     * The announcements URL to use, taking the build/administrator configuration into account.
+     *
+     * @param prefs Application preferences.
+     * @return The configured default URL when announcements are forced on or the user has not set a URL, otherwise
+     * the user's URL.
+     */
+    public static String getAnnouncementsUrl(final Preferences prefs) {
+        final String defaultUrl = getDefaultAnnouncementsUrl();
+        if (isAnnouncementsEnforced()) {
+            return defaultUrl;
+        }
+        final String userUrl = prefs.get(ANNOUNCEMENTS_URL, null);
+        return userUrl == null || userUrl.isBlank() ? defaultUrl : userUrl.trim();
+    }
+
     private ApplicationPreferenceKeys() {
     }
 }

@@ -1,10 +1,14 @@
 # Constellation Changes
 
 ## Changes in December 2026
--   Added `AnnouncementBanner`, a 16px announcement banner across the top of the main window, below the title/menu bar. It is configured with the
-    system properties `constellation.announcement.text`, `constellation.announcement.background` and
-    `constellation.announcement.foreground` (e.g. `-J-Dconstellation.announcement.text="..."` in `constellation.conf`).
-    The banner is hidden when the text is blank or not set.
+-   Added an announcements banner below the main window's title/menu bar. Announcements are read from a JSON file
+    (by default `announcements.json` at the root of the Constellation repository on GitHub) and show up to 3
+    messages, each with its own colours. Important messages cannot be dismissed. The banner is off by default and can
+    be turned on, and its URL changed, in Setup > Options > Constellation > Application > Announcements. Builds can
+    force it on for all users with `-J-Dconstellation.announcements.enabled=true` and change the default URL with
+    `-J-Dconstellation.announcements.url=...` in `constellation.conf`.
+-   Added `BannerProvider` and `BannerMessage` in `au.gov.asd.tac.constellation.utilities.banner` so other modules can
+    show banner messages by registering a `BannerProvider` with `@ServiceProvider`.
 
 ## Changes in October 2026
 -   Fixed a ConcurrentModificationException in `PluginReport.addChildReport` when a listener was added or removed on another thread.

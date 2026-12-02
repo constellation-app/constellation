@@ -172,6 +172,7 @@
             </test-dependencies>
             <public-packages>
                 <package>au.gov.asd.tac.constellation.utilities</package>
+                <package>au.gov.asd.tac.constellation.utilities.banner</package>
                 <package>au.gov.asd.tac.constellation.utilities.camera</package>
                 <package>au.gov.asd.tac.constellation.utilities.clipboard</package>
                 <package>au.gov.asd.tac.constellation.utilities.color</package>
