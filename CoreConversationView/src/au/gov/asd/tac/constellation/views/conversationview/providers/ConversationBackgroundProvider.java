@@ -13,27 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
-import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TimeZoneUtilities;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoField;
-import java.util.List;
 
 /**
- * The DefaultConversationBackgroundProvider updates the background color behind
- * the bubbles to alternating colors so that bubbles that occur on the same day
- * are the same color.
+ * The ConversationBackgroundProvider updates the background area on which a
+ * bubble sits to provide more information about the bubble. The provider updates 
+ * the background color behind the bubbles to alternating colors so that bubbles 
+ * that occur on the same day are the same color.
  *
  * @author sirius
  */
-public class DefaultConversationBackgroundProvider implements ConversationBackgroundProvider {
-
-    @Override
-    public void updateMessageBackgrounds(final GraphReadMethods graph, final List<ConversationMessage> messages) {
-
+public class ConversationBackgroundProvider {
+    
+    public void updateMessageBackgrounds(final Iterable<ConversationMessage> messages) {
         final String[] colors = new String[]{"transparent", JavafxStyleManager.isDarkTheme() ? "rgb(60, 60, 60)" : "rgb(200, 200, 200)"};
         int currentColor = 1;
         int currentDay = -1;

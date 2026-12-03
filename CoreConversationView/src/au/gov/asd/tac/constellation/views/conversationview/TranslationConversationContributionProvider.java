@@ -15,6 +15,8 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.EnhancedTextArea;
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.GraphWriteMethods;
@@ -31,6 +33,7 @@ import au.gov.asd.tac.constellation.plugins.templates.SimpleEditPlugin;
 import au.gov.asd.tac.constellation.utilities.text.SpellCheckingTextArea;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipUtilities;
+import java.util.Objects;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.layout.ColumnConstraints;
@@ -71,7 +74,25 @@ public class TranslationConversationContributionProvider extends ConversationCon
         return new TranslationContribution(graph.getId(), message, text);
     }
 
-    private class TranslationContribution extends ConversationContribution {
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), this.contentAttribute);
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        
+        final TranslationConversationContributionProvider other = (TranslationConversationContributionProvider) obj;
+        return this.contentAttribute == other.contentAttribute;
+    }
+    
+    protected class TranslationContribution extends ConversationContribution {
 
         private final String graphId;
         private final int transactionId;
@@ -100,7 +121,6 @@ public class TranslationConversationContributionProvider extends ConversationCon
 
         @Override
         protected Region createContent(final TooltipPane tips) {
-
             final GridPane content = new GridPane();
             content.setStyle("-fx-background-insets: 0 0 0 0;");
             content.setHgap(2);
@@ -162,8 +182,7 @@ public class TranslationConversationContributionProvider extends ConversationCon
             saveButton.setOnAction(event -> {
                 content.getChildren().removeAll(editTranslationTextArea, saveButton, cancelButton);
 
-                Graph graph = GraphNode.getGraph(graphId);
-
+                final Graph graph = GraphNode.getGraph(graphId);
                 if (graph != null) {
                     text = editTranslationTextArea.getText();
                     PluginExecution.withPlugin(new SetTranslationPlugin(transactionId, text)).executeLater(graph);
@@ -200,6 +219,30 @@ public class TranslationConversationContributionProvider extends ConversationCon
             return content;
         }
 
+        @Override
+        public int hashCode() {
+            int hash = 3;
+            hash = 53 * hash + Objects.hashCode(this.graphId);
+            hash = 53 * hash + this.transactionId;
+            hash = 53 * hash + Objects.hashCode(this.text);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final TranslationContribution other = (TranslationContribution) obj;
+            return this.transactionId == other.transactionId
+                    && Objects.equals(this.graphId, other.graphId)
+                    && Objects.equals(this.text, other.text);
+        }
+        
         @Override
         public String toString() {
             return "Translation Contribution";

@@ -15,6 +15,8 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationBox;
+
 /**
  * Controller class for the Conversation View 
  * 
@@ -27,6 +29,10 @@ public class ConversationController {
     
     private final Conversation conversation = new Conversation();
     private final ConversationBox conversationBox = new ConversationBox(conversation);
+    
+    private ConversationController() {
+        // Nothing to do here. We just only want people using the singleton instance.
+    }
     
     /**
      * Singleton instance retrieval

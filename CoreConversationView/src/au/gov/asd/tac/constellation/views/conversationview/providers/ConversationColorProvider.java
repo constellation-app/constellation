@@ -13,34 +13,35 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
 import static au.gov.asd.tac.constellation.views.conversationview.ConversationSide.LEFT;
 import static au.gov.asd.tac.constellation.views.conversationview.ConversationSide.RIGHT;
-import java.util.List;
+import java.util.Collection;
 import javafx.scene.paint.Color;
 import javax.swing.SwingUtilities;
 
 /**
- * The DefaultConversationColorProvider colors bubbles so that bubbles from the
- * single participant on the left side are all colored the same while bubbles on
- * the right are colored by the sender of the message (each distinct sender gets
- * its own color).
+ * The ConversationColorProvider updates the background colors of bubbles
+ * depending on their content and position within the conversation. The provider 
+ * colors bubbles so that bubbles from the single participant on the left side 
+ * are all colored the same while bubbles on the right are colored by the sender 
+ * of the message (each distinct sender gets its own color).
  *
  * @author sirius
  */
-public class DefaultConversationColorProvider implements ConversationColorProvider {
-
-    @Override
-    public void updateMessageColors(final GraphReadMethods graph, final List<ConversationMessage> messages) {
+public class ConversationColorProvider {
+    
+    public void updateMessageColors(final GraphReadMethods graph, final Collection<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
 
         if (graph == null || messages.isEmpty()) {
             return; // Nothing to do.
         }
 
-        final DefaultConversationColor color = new DefaultConversationColor(0.3F, 0.8F);
+        final ConversationColor color = new ConversationColor(0.3F, 0.8F);
 
         // The position in the vertexColors array of each vertex (by position)
         // Each value is 1 greater than the true value to allow 0 to indicate no value.
@@ -58,14 +59,11 @@ public class DefaultConversationColorProvider implements ConversationColorProvid
             final int colorPosition = colorPositions[senderPosition];
             if (colorPosition == 0) {
                 switch (message.getConversationSide()) {
-                    case LEFT:
-                        colorPositions[senderPosition] = ++leftVertexCount;
-                        break;
-                    case RIGHT:
-                        colorPositions[senderPosition] = rightVertexCount--;
-                        break;
-                    default:
-                        break;
+                    case LEFT -> colorPositions[senderPosition] = ++leftVertexCount;
+                    case RIGHT -> colorPositions[senderPosition] = rightVertexCount--;
+                    default -> {
+                        // do nothing
+                    }
                 }
             }
         }
@@ -92,7 +90,7 @@ public class DefaultConversationColorProvider implements ConversationColorProvid
         }
     }
 
-    private class DefaultConversationColor implements ConversationColor {
+    private class ConversationColor {
 
         private final float saturation;
         private final float brightness;
@@ -100,12 +98,11 @@ public class DefaultConversationColorProvider implements ConversationColorProvid
         private int hue = 0;
         private int total = 1;
 
-        public DefaultConversationColor(final float saturation, final float brightness) {
+        public ConversationColor(final float saturation, final float brightness) {
             this.saturation = saturation;
             this.brightness = brightness;
         }
-
-        @Override
+        
         public Color createColor() {
             final Color color = Color.hsb(365.0 * hue / total, saturation, brightness);
             hue += 2;
