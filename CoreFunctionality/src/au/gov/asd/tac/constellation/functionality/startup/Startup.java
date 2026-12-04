@@ -57,6 +57,9 @@ public class Startup implements Runnable {
 
     @Override
     public void run() {
+        // make the version available to other modules (e.g. version specific announcements)
+        BrandingUtilities.setApplicationVersion(VERSION);
+
         CompletableFuture.runAsync(() -> {
             // Setup the logging format
             if (LOGGER.getUseParentHandlers()) {
@@ -97,6 +100,9 @@ public class Startup implements Runnable {
                 final JFrame frame = (JFrame) WindowManager.getDefault().getMainWindow();
                 final String title = String.format("%s - %s", name, VERSION);
                 frame.setTitle(title);
+
+                // show banner messages (e.g. announcements) above the application content
+                BannerManager.install(frame);
             });
         }
 

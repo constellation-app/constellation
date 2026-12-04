@@ -148,6 +148,8 @@ public class ApplicationOptionsPanelControllerNGTest {
                     when(mockInstance.getFontEditorSize()).thenReturn(prefs.get(ApplicationPreferenceKeys.FONT_SIZE, ApplicationPreferenceKeys.FONT_SIZE_DEFAULT));
                     when(mockInstance.getColorModeSelection()).thenReturn(prefs.get(ApplicationPreferenceKeys.COLORBLIND_MODE, ApplicationPreferenceKeys.COLORBLIND_MODE_DEFAULT));
                     when(mockInstance.isEnableSpellCheckingSelected()).thenReturn(prefs.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT));
+                    when(mockInstance.isAnnouncementsEnabled()).thenReturn(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
+                    when(mockInstance.getAnnouncementsUrl()).thenReturn(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs));
                 }); MockedConstruction<PropertyChangeSupport> mockPCS = mockConstruction(PropertyChangeSupport.class)) {
 
             ApplicationOptionsPanelController instance = new ApplicationOptionsPanelController();
@@ -178,6 +180,8 @@ public class ApplicationOptionsPanelControllerNGTest {
             verify(constructedAP.get(0), times(2)).getFontEditorSize();
             verify(constructedAP.get(0), times(2)).getColorModeSelection();
             verify(constructedAP.get(0), times(1)).isEnableSpellCheckingSelected();
+            verify(constructedAP.get(0), times(1)).isAnnouncementsEnabled();
+            verify(constructedAP.get(0), times(1)).getAnnouncementsUrl();
         }
     }
 
@@ -385,6 +389,8 @@ public class ApplicationOptionsPanelControllerNGTest {
                     when(mockInstance.getFontEditorSize()).thenReturn(prefs.get(ApplicationPreferenceKeys.FONT_SIZE, ApplicationPreferenceKeys.FONT_SIZE_DEFAULT));
                     when(mockInstance.getColorModeSelection()).thenReturn(prefs.get(ApplicationPreferenceKeys.COLORBLIND_MODE, ApplicationPreferenceKeys.COLORBLIND_MODE_DEFAULT));
                     when(mockInstance.isEnableSpellCheckingSelected()).thenReturn(prefs.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT));
+                    when(mockInstance.isAnnouncementsEnabled()).thenReturn(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
+                    when(mockInstance.getAnnouncementsUrl()).thenReturn(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs));
                 })) {
 
             boolean result = instance.isChanged();
@@ -408,6 +414,8 @@ public class ApplicationOptionsPanelControllerNGTest {
             verify(constructed.get(0), times(1)).getFontSize();
             verify(constructed.get(0), times(1)).getColorModeSelection();
             verify(constructed.get(0), times(1)).isEnableSpellCheckingSelected();
+            verify(constructed.get(0), times(1)).isAnnouncementsEnabled();
+            verify(constructed.get(0), times(1)).getAnnouncementsUrl();
         }
     }
 
@@ -423,11 +431,11 @@ public class ApplicationOptionsPanelControllerNGTest {
 
         final Preferences prefs = NbPreferences.forModule(ApplicationPreferenceKeys.class);
 
-        for (int i = 0; i <= 16; i++) {
+        for (int i = 0; i <= 18; i++) {
             // To use value of i in lambda, it needs to be final
             final int index = i;
             // Expected result should be true for all but the final iteration
-            boolean expResult = (i != 16);
+            boolean expResult = (i != 18);
 
             try (MockedConstruction<ApplicationOptionsPanel> mock = mockConstruction(ApplicationOptionsPanel.class,
                     (mockInstance, context) -> {
@@ -450,6 +458,8 @@ public class ApplicationOptionsPanelControllerNGTest {
                         when(mockInstance.getFontEditorSize()).thenReturn((index > 13) ? prefs.get(ApplicationPreferenceKeys.FONT_SIZE, ApplicationPreferenceKeys.FONT_SIZE_DEFAULT) : "");
                         when(mockInstance.getColorModeSelection()).thenReturn((index > 14) ? prefs.get(ApplicationPreferenceKeys.COLORBLIND_MODE, ApplicationPreferenceKeys.COLORBLIND_MODE_DEFAULT) : "");
                         when(mockInstance.isEnableSpellCheckingSelected()).thenReturn((index > 15) ? prefs.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT) : !prefs.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT));
+                        when(mockInstance.isAnnouncementsEnabled()).thenReturn((index > 16) ? ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs) : !ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
+                        when(mockInstance.getAnnouncementsUrl()).thenReturn((index > 17) ? ApplicationPreferenceKeys.getAnnouncementsUrl(prefs) : "https://other.example/announcements.json");
                     })) {
 
                 ApplicationOptionsPanelController instance = new ApplicationOptionsPanelController();
@@ -477,6 +487,8 @@ public class ApplicationOptionsPanelControllerNGTest {
                 verify(constructed.get(0), times((index > 12) ? 1 : 0)).getFontEditorSize();
                 verify(constructed.get(0), times((index > 13) ? 1 : 0)).getColorModeSelection();
                 verify(constructed.get(0), times((index > 14) ? 1 : 0)).isEnableSpellCheckingSelected();
+                verify(constructed.get(0), times((index > 15) ? 1 : 0)).isAnnouncementsEnabled();
+                verify(constructed.get(0), times((index > 15) ? 1 : 0)).getAnnouncementsUrl();
             }
         }
     }
