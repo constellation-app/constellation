@@ -196,27 +196,24 @@ final class ApplicationOptionsPanel extends JPanel {
         announcementsUrlText.setText(announcementsUrl);
     }
 
-    public boolean isAnnouncementsEnforced() {
-        return announcementsEnforcedLabel.isVisible();
+    public boolean isAdminAnnouncementsConfigured() {
+        return announcementsAdminLabel.isVisible();
     }
 
     /**
-     * When announcements are forced on by the build/administrator configuration, the user cannot turn them off or
-     * change the URL.
+     * Show a note that the administrator provides announcements, which are always shown whatever the general
+     * announcement settings.
      *
-     * @param announcementsEnforced true if announcements are forced on.
+     * @param adminAnnouncementsConfigured true if admin announcements are configured.
      */
-    public void setAnnouncementsEnforced(final boolean announcementsEnforced) {
-        announcementsEnforcedLabel.setVisible(announcementsEnforced);
-        updateAnnouncementsControls();
+    public void setAdminAnnouncementsConfigured(final boolean adminAnnouncementsConfigured) {
+        announcementsAdminLabel.setVisible(adminAnnouncementsConfigured);
     }
 
     private void updateAnnouncementsControls() {
-        final boolean enforced = announcementsEnforcedLabel.isVisible();
-        final boolean editable = !enforced && announcementsEnabledCheckBox.isSelected();
-        announcementsEnabledCheckBox.setEnabled(!enforced);
-        announcementsUrlText.setEnabled(editable);
-        announcementsResetButton.setEnabled(editable);
+        final boolean enabled = announcementsEnabledCheckBox.isSelected();
+        announcementsUrlText.setEnabled(enabled);
+        announcementsResetButton.setEnabled(enabled);
     }
 
     /**
@@ -268,8 +265,8 @@ final class ApplicationOptionsPanel extends JPanel {
         announcementsUrlLabel = new JLabel();
         announcementsUrlText = new JTextField();
         announcementsResetButton = new JButton();
-        announcementsEnforcedLabel = new JLabel();
-        announcementsEnforcedLabel.setVisible(false);
+        announcementsAdminLabel = new JLabel();
+        announcementsAdminLabel.setVisible(false);
 
         Mnemonics.setLocalizedText(userDirectoryLabel, NbBundle.getMessage(ApplicationOptionsPanel.class, "ApplicationOptionsPanel.userDirectoryLabel.text")); // NOI18N
 
@@ -583,6 +580,7 @@ final class ApplicationOptionsPanel extends JPanel {
 
         announcementsPanel.setBorder(BorderFactory.createTitledBorder(NbBundle.getMessage(ApplicationOptionsPanel.class, "ApplicationOptionsPanel.announcementsPanel.border.title"))); // NOI18N
 
+        announcementsEnabledCheckBox.setSelected(true);
         Mnemonics.setLocalizedText(announcementsEnabledCheckBox, NbBundle.getMessage(ApplicationOptionsPanel.class, "ApplicationOptionsPanel.announcementsEnabledCheckBox.text")); // NOI18N
         announcementsEnabledCheckBox.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent evt) {
@@ -599,8 +597,8 @@ final class ApplicationOptionsPanel extends JPanel {
             }
         });
 
-        announcementsEnforcedLabel.setIcon(new ImageIcon(getClass().getResource("/au/gov/asd/tac/constellation/preferences/resources/warning.png"))); // NOI18N
-        Mnemonics.setLocalizedText(announcementsEnforcedLabel, NbBundle.getMessage(ApplicationOptionsPanel.class, "ApplicationOptionsPanel.announcementsEnforcedLabel.text")); // NOI18N
+        announcementsAdminLabel.setIcon(new ImageIcon(getClass().getResource("/au/gov/asd/tac/constellation/preferences/resources/warning.png"))); // NOI18N
+        Mnemonics.setLocalizedText(announcementsAdminLabel, NbBundle.getMessage(ApplicationOptionsPanel.class, "ApplicationOptionsPanel.announcementsAdminLabel.text")); // NOI18N
 
         GroupLayout announcementsPanelLayout = new GroupLayout(announcementsPanel);
         announcementsPanel.setLayout(announcementsPanelLayout);
@@ -615,7 +613,7 @@ final class ApplicationOptionsPanel extends JPanel {
                         .addComponent(announcementsUrlText)
                         .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(announcementsResetButton))
-                    .addComponent(announcementsEnforcedLabel))
+                    .addComponent(announcementsAdminLabel))
                 .addContainerGap())
         );
         announcementsPanelLayout.setVerticalGroup(announcementsPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
@@ -628,7 +626,7 @@ final class ApplicationOptionsPanel extends JPanel {
                     .addComponent(announcementsUrlText, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                     .addComponent(announcementsResetButton))
                 .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(announcementsEnforcedLabel)
+                .addComponent(announcementsAdminLabel)
                 .addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -757,7 +755,7 @@ final class ApplicationOptionsPanel extends JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private JCheckBox announcementsEnabledCheckBox;
-    private JLabel announcementsEnforcedLabel;
+    private JLabel announcementsAdminLabel;
     private JPanel announcementsPanel;
     private JButton announcementsResetButton;
     private JLabel announcementsUrlLabel;

@@ -57,6 +57,9 @@ public class Startup implements Runnable {
 
     @Override
     public void run() {
+        // make the version available to other modules (e.g. version specific announcements)
+        BrandingUtilities.setApplicationVersion(VERSION);
+
         CompletableFuture.runAsync(() -> {
             // Setup the logging format
             if (LOGGER.getUseParentHandlers()) {

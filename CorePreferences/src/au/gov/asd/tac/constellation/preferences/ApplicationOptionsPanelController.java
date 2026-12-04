@@ -83,7 +83,7 @@ public final class ApplicationOptionsPanelController extends OptionsPanelControl
         applicationOptionsPanel.setFontSize(prefs.get(ApplicationPreferenceKeys.FONT_SIZE, ApplicationPreferenceKeys.FONT_SIZE_DEFAULT));
         applicationOptionsPanel.setEnableSpellChecking(prefs.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT));
         applicationOptionsPanel.setColorModeSelection(prefs.get(ApplicationPreferenceKeys.COLORBLIND_MODE, ApplicationPreferenceKeys.COLORBLIND_MODE_DEFAULT));
-        applicationOptionsPanel.setAnnouncementsEnforced(ApplicationPreferenceKeys.isAnnouncementsEnforced());
+        applicationOptionsPanel.setAdminAnnouncementsConfigured(ApplicationPreferenceKeys.getAdminAnnouncementsUrl() != null);
         applicationOptionsPanel.setAnnouncementsEnabled(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
         applicationOptionsPanel.setAnnouncementsUrl(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs));
     }
@@ -112,16 +112,13 @@ public final class ApplicationOptionsPanelController extends OptionsPanelControl
                 prefs.put(ApplicationPreferenceKeys.FONT_SIZE, applicationOptionsPanel.getFontSize());
                 prefs.putBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, applicationOptionsPanel.isEnableSpellCheckingSelected());
                 prefs.put(ApplicationPreferenceKeys.COLORBLIND_MODE, applicationOptionsPanel.getColorModeSelection());
-                // announcements forced on by the build/administrator configuration cannot be changed by the user
-                if (!ApplicationPreferenceKeys.isAnnouncementsEnforced()) {
-                    prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, applicationOptionsPanel.isAnnouncementsEnabled());
-                    final String url = applicationOptionsPanel.getAnnouncementsUrl();
-                    if (url == null || url.isBlank() || url.equals(ApplicationPreferenceKeys.getDefaultAnnouncementsUrl())) {
-                        // keep following the default (which an administrator may change) rather than storing a copy of it
-                        prefs.remove(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL);
-                    } else {
-                        prefs.put(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL, url);
-                    }
+                prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, applicationOptionsPanel.isAnnouncementsEnabled());
+                final String url = applicationOptionsPanel.getAnnouncementsUrl();
+                if (url == null || url.isBlank() || url.equals(ApplicationPreferenceKeys.getDefaultAnnouncementsUrl())) {
+                    // keep following the default (which the .conf file may change) rather than storing a copy of it
+                    prefs.remove(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL);
+                } else {
+                    prefs.put(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL, url);
                 }
             }
         }
@@ -174,13 +171,9 @@ public final class ApplicationOptionsPanelController extends OptionsPanelControl
     }
 
     /**
-     * Whether the announcement settings in the panel differ from the saved settings. Announcements forced on by the
-     * build/administrator configuration cannot be changed, so are never reported as changed.
+     * Whether the general announcement settings in the panel differ from the saved settings.
      */
     static boolean isAnnouncementsChanged(final ApplicationOptionsPanel applicationOptionsPanel, final Preferences prefs) {
-        if (ApplicationPreferenceKeys.isAnnouncementsEnforced()) {
-            return false;
-        }
         final String panelUrl = applicationOptionsPanel.getAnnouncementsUrl();
         final String effectivePanelUrl = panelUrl == null || panelUrl.isBlank() ? ApplicationPreferenceKeys.getDefaultAnnouncementsUrl() : panelUrl;
         return applicationOptionsPanel.isAnnouncementsEnabled() != ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs)

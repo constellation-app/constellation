@@ -21,14 +21,19 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Cursor;
+import java.awt.Desktop;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.LayoutManager;
 import java.awt.LayoutManager2;
 import java.awt.Rectangle;
+import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.net.MalformedURLException;
+import java.awt.font.TextAttribute;
+import java.io.IOException;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -45,15 +50,15 @@ import java.util.stream.Collectors;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
-import javax.swing.SwingConstants;
+import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.plaf.basic.BasicHTML;
-import org.openide.awt.HtmlBrowser;
 import org.openide.util.Lookup;
 import org.openide.util.NbPreferences;
 
@@ -61,9 +66,10 @@ import org.openide.util.NbPreferences;
  * Shows banner messages from every registered {@link BannerProvider} as 16px rows across the top of the main window,
  * directly below the title bar and menu bar and above the toolbars and application content.
  * <p>
- * At most {@value #MAX_ROWS} rows are shown: important messages first, then in provider and message order.
- * Non-important messages have a dismiss button, and dismissals are remembered between sessions. When there are no
- * messages to show, the banner takes up no space.
+ * Messages are shown in priority order (1 first). Up to {@value #MAX_ROWS} rows are shown; when there are more
+ * messages, the last row ends with an ellipsis that opens a window listing the rest. Messages other than priority 1
+ * have a dismiss button, and dismissals are remembered between sessions. When there are no messages, the banner takes
+ * up no space.
  *
  * @author daceiankelly
  */
@@ -78,10 +84,16 @@ public final class BannerManager {
     static final int MAX_REMEMBERED_DISMISSALS = 100;
     static final String ROW_NAME_PREFIX = "bannerRow:";
     static final String DISMISS_NAME = "bannerDismiss";
+    static final String MORE_NAME = "bannerMore";
+    static final String LINK_NAME = "bannerLink";
+    static final String ELLIPSIS = "…";
+    static final String OVERFLOW_TITLE = "More Announcements";
 
     private final List<? extends BannerProvider> providers;
     private final Preferences prefs;
     private final JPanel panel;
+    private List<BannerMessage> overflow = List.of();
+    private JDialog overflowWindow = null;
 
     BannerManager(final Collection<? extends BannerProvider> providers, final Preferences prefs) {
         this.providers = List.copyOf(providers);
@@ -141,6 +153,20 @@ public final class BannerManager {
     }
 
     /**
+     * @return The messages not shown in the banner, listed in the overflow window.
+     */
+    List<BannerMessage> getOverflow() {
+        return overflow;
+    }
+
+    /**
+     * @return The overflow window if it is open, otherwise null.
+     */
+    JDialog getOverflowWindow() {
+        return overflowWindow;
+    }
+
+    /**
      * @return The height the banner currently takes up.
      */
     int getBannerHeight() {
@@ -148,7 +174,8 @@ public final class BannerManager {
     }
 
     /**
-     * Rebuild the banner rows from the providers' current messages. Must be called on the Event Dispatch Thread.
+     * Rebuild the banner rows (and the overflow window, if open) from the providers' current messages. Must be called
+     * on the Event Dispatch Thread.
      */
     void refresh() {
         final List<BannerMessage> all = new ArrayList<>();
@@ -163,12 +190,17 @@ public final class BannerManager {
             }
         }
 
-        final List<BannerMessage> shown = select(all, getDismissedIds());
+        final List<BannerMessage> sorted = select(all, getDismissedIds());
+        final List<BannerMessage> shown = sorted.subList(0, Math.min(MAX_ROWS, sorted.size()));
+        overflow = List.copyOf(sorted.subList(shown.size(), sorted.size()));
+
         panel.removeAll();
-        for (final BannerMessage message : shown) {
-            panel.add(createRow(message));
+        for (int i = 0; i < shown.size(); i++) {
+            final boolean last = i == shown.size() - 1;
+            panel.add(createRow(shown.get(i), last && !overflow.isEmpty()));
         }
         panel.setVisible(!shown.isEmpty());
+        updateOverflowWindow();
 
         final JRootPane rootPane = SwingUtilities.getRootPane(panel);
         if (rootPane != null) {
@@ -178,28 +210,27 @@ public final class BannerManager {
     }
 
     /**
-     * Choose the messages to show: drop dismissed non-important messages and duplicate ids, put important messages
-     * first (otherwise keeping the given order), and keep at most {@value #MAX_ROWS}.
+     * Choose the messages to show: drop dismissed messages (other than priority 1) and duplicate ids, then sort by
+     * priority, keeping the given order for messages with the same priority.
      *
      * @param messages All messages, in provider order.
      * @param dismissed The ids of messages the user has dismissed.
-     * @return The messages to show, in display order.
+     * @return The messages to show, in display order. The first {@value #MAX_ROWS} are shown in the banner.
      */
     static List<BannerMessage> select(final List<BannerMessage> messages, final Set<String> dismissed) {
         final Map<String, BannerMessage> unique = new LinkedHashMap<>();
         for (final BannerMessage message : messages) {
-            if (message != null && (message.isImportant() || !dismissed.contains(message.getId()))) {
+            if (message != null && (!message.isDismissible() || !dismissed.contains(message.getId()))) {
                 unique.putIfAbsent(message.getId(), message);
             }
         }
         return unique.values().stream()
-                .sorted(Comparator.comparing(message -> !message.isImportant())) // stable sort: important first
-                .limit(MAX_ROWS)
+                .sorted(Comparator.comparingInt(BannerMessage::getPriority)) // stable sort keeps provider order
                 .collect(Collectors.toUnmodifiableList());
     }
 
     /**
-     * Dismiss a message so it is no longer shown, now or in later sessions. Important messages cannot be dismissed.
+     * Dismiss a message so it is no longer shown, now or in later sessions. Priority 1 messages cannot be dismissed.
      *
      * @param id The id of the message.
      */
@@ -221,7 +252,54 @@ public final class BannerManager {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
-    private JPanel createRow(final BannerMessage message) {
+    /**
+     * Open (or bring to the front) the window listing the messages that do not fit in the banner.
+     */
+    void showOverflowWindow() {
+        if (overflow.isEmpty()) {
+            return;
+        }
+        if (overflowWindow == null) {
+            final Window owner = SwingUtilities.getWindowAncestor(panel);
+            overflowWindow = new JDialog(owner, OVERFLOW_TITLE);
+            overflowWindow.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            overflowWindow.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(final java.awt.event.WindowEvent e) {
+                    overflowWindow = null;
+                }
+            });
+            updateOverflowWindow();
+            overflowWindow.setSize(Math.max(500, owner == null ? 600 : owner.getWidth() / 2),
+                    Math.min(400, overflow.size() * ROW_HEIGHT + 60));
+            overflowWindow.setLocationRelativeTo(owner);
+        }
+        overflowWindow.setVisible(true);
+        overflowWindow.toFront();
+    }
+
+    private void updateOverflowWindow() {
+        if (overflowWindow == null) {
+            return;
+        }
+        if (overflow.isEmpty()) {
+            overflowWindow.dispose();
+            overflowWindow = null;
+            return;
+        }
+        final JPanel rows = new JPanel();
+        rows.setLayout(new BoxLayout(rows, BoxLayout.Y_AXIS));
+        for (final BannerMessage message : overflow) {
+            rows.add(createRow(message, false));
+        }
+        final JPanel holder = new JPanel(new BorderLayout());
+        holder.add(rows, BorderLayout.NORTH);
+        overflowWindow.setContentPane(new JScrollPane(holder));
+        overflowWindow.revalidate();
+        overflowWindow.repaint();
+    }
+
+    private JPanel createRow(final BannerMessage message, final boolean showMore) {
         final JPanel row = new JPanel(new BorderLayout());
         row.setName(ROW_NAME_PREFIX + message.getId());
         row.setOpaque(true);
@@ -230,32 +308,39 @@ public final class BannerManager {
         row.setMinimumSize(new Dimension(0, ROW_HEIGHT));
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, ROW_HEIGHT));
 
-        final JLabel label = new JLabel("", SwingConstants.CENTER);
-        // announcement text may come from a remote file, so never render it as HTML
-        // (this must be set before the text)
-        label.putClientProperty("html.disable", Boolean.TRUE);
-        label.setText(message.getText());
-        label.setForeground(message.getForeground());
-        label.setFont(label.getFont().deriveFont(Font.BOLD, 11F));
-        if (!BasicHTML.isHTMLString(message.getText())) {
-            label.setToolTipText(message.getLink() == null ? message.getText() : message.getText() + " (" + message.getLink() + ")");
-        }
+        // the message, with only the link text underlined and clickable
+        final JPanel text = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        text.setOpaque(false);
+        text.add(createLabel(message.getTextBeforeLink(), message, Font.BOLD, 11F));
         if (message.getLink() != null) {
-            label.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            label.addMouseListener(new MouseAdapter() {
+            text.add(createLinkLabel(message));
+            text.add(createLabel(message.getTextAfterLink(), message, Font.BOLD, 11F));
+        }
+        if (!BasicHTML.isHTMLString(message.getText())) {
+            text.setToolTipText(message.getLink() == null ? message.getText() : message.getText() + " - " + message.getLink());
+        }
+        row.add(text, BorderLayout.CENTER);
+
+        // ellipsis (more messages) and dismiss button on the right
+        final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        buttons.setOpaque(false);
+        if (showMore) {
+            final JLabel more = createLabel(ELLIPSIS, message, Font.BOLD, 12F);
+            more.setName(MORE_NAME);
+            more.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
+            more.setToolTipText(overflow.size() + " more announcement" + (overflow.size() == 1 ? "" : "s"));
+            more.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            more.addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(final MouseEvent e) {
-                    openLink(message);
+                    showOverflowWindow();
                 }
             });
+            buttons.add(more);
         }
-        row.add(label, BorderLayout.CENTER);
-
-        if (!message.isImportant()) {
-            final JLabel dismiss = new JLabel("×");
+        if (message.isDismissible()) {
+            final JLabel dismiss = createLabel("×", message, Font.BOLD, 12F);
             dismiss.setName(DISMISS_NAME);
-            dismiss.setForeground(message.getForeground());
-            dismiss.setFont(dismiss.getFont().deriveFont(Font.BOLD, 12F));
             dismiss.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
             dismiss.setToolTipText("Dismiss");
             dismiss.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -265,19 +350,63 @@ public final class BannerManager {
                     dismiss(message.getId());
                 }
             });
-            row.add(dismiss, BorderLayout.EAST);
-            // balance the dismiss button so the text stays centered across the window
-            row.add(Box.createHorizontalStrut(dismiss.getPreferredSize().width), BorderLayout.WEST);
+            buttons.add(dismiss);
+        }
+        if (buttons.getComponentCount() > 0) {
+            row.add(buttons, BorderLayout.EAST);
+            // balance the buttons so the text stays centered across the window
+            row.add(Box.createHorizontalStrut(buttons.getPreferredSize().width), BorderLayout.WEST);
         }
         return row;
     }
 
-    private static void openLink(final BannerMessage message) {
-        try {
-            HtmlBrowser.URLDisplayer.getDefault().showURL(message.getLink().toURL());
-        } catch (final MalformedURLException | IllegalArgumentException ex) {
-            LOGGER.log(Level.WARNING, "Unable to open banner link " + message.getLink(), ex);
+    private static JLabel createLabel(final String text, final BannerMessage message, final int style, final float size) {
+        final JLabel label = new JLabel();
+        // announcement text may come from a remote file, so never render it as HTML (must be set before the text)
+        label.putClientProperty("html.disable", Boolean.TRUE);
+        label.setText(text);
+        label.setForeground(message.getForeground());
+        label.setFont(label.getFont().deriveFont(style, size));
+        return label;
+    }
+
+    private static JLabel createLinkLabel(final BannerMessage message) {
+        final JLabel link = createLabel(message.getLinkText(), message, Font.BOLD, 11F);
+        link.setName(LINK_NAME);
+        final Map<TextAttribute, Object> attributes = new LinkedHashMap<>();
+        attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+        link.setFont(link.getFont().deriveFont(attributes));
+        link.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        link.setToolTipText(message.getLink().toString());
+        link.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(final MouseEvent e) {
+                openInBrowser(message.getLink());
+            }
+        });
+        return link;
+    }
+
+    /**
+     * Open a link in the user's default web browser (not inside Constellation).
+     *
+     * @param link The link to open.
+     */
+    static void openInBrowser(final URI link) {
+        if (!Desktop.isDesktopSupported() || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+            LOGGER.log(Level.WARNING, "Unable to open {0}: no default web browser is available", link);
+            return;
         }
+        // opening the browser can be slow, so keep it off the Event Dispatch Thread
+        final Thread thread = new Thread(() -> {
+            try {
+                Desktop.getDesktop().browse(link);
+            } catch (final IOException | RuntimeException ex) {
+                LOGGER.log(Level.WARNING, "Unable to open " + link + " in the web browser", ex);
+            }
+        }, "Banner Link Opener");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     /**

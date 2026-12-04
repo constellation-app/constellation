@@ -20,109 +20,89 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertNull;
 import static org.testng.Assert.assertTrue;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 /**
- * Tests for how the announcement settings combine the build/administrator configuration (system properties) with
- * the user's settings.
+ * Tests for how the announcement settings combine the .conf file (system properties) with the user's settings.
  *
  * @author daceiankelly
  */
 public class ApplicationPreferenceKeysAnnouncementsNGTest {
 
-    private static final String CONFIG_URL = "https://intranet.example/announcements.json";
+    private static final String CONF_DEFAULT_URL = "https://intranet.example/announcements.json";
+    private static final String ADMIN_URL = "\\\\server\\share\\admin-announcements.json";
     private static final String USER_URL = "file:///C:/announcements.json";
 
     private Preferences prefs;
 
+    private static void clearProperties() {
+        System.clearProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY);
+    }
+
     @BeforeMethod
     public void setUpMethod() {
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY);
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY);
+        clearProperties();
         prefs = Preferences.userRoot().node("constellation-test-announcements-" + UUID.randomUUID());
     }
 
     @AfterMethod
     public void tearDownMethod() throws BackingStoreException {
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY);
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY);
+        clearProperties();
         prefs.removeNode();
     }
 
-    @Test
-    public void offByDefault() {
-        assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnforced());
-        assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
-    }
+    // ---- general announcements on/off ----
 
     @Test
-    public void userSettingOn() {
-        prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, true);
-        assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnforced());
+    public void generalOnByDefault() {
+        assertTrue(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_DEFAULT);
         assertTrue(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
     }
 
     @Test
-    public void userSettingOff() {
+    public void userCanTurnGeneralOff() {
         prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, false);
         assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
     }
 
     @Test
-    public void configOnCannotBeTurnedOffByUser() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, "true");
+    public void userCanTurnGeneralBackOn() {
         prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, false);
-        assertTrue(ApplicationPreferenceKeys.isAnnouncementsEnforced());
-        assertTrue(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
-    }
-
-    @Test
-    public void configOnIsCaseAndWhitespaceTolerant() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, " TRUE ");
-        assertTrue(ApplicationPreferenceKeys.isAnnouncementsEnforced());
-    }
-
-    @Test
-    public void configOffLeavesItToTheUser() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, "false");
-        assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnforced());
-        assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
         prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, true);
         assertTrue(ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs));
     }
 
-    @Test
-    public void configInvalidValueIsNotEnforced() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, "yes please");
-        assertFalse(ApplicationPreferenceKeys.isAnnouncementsEnforced());
-    }
+    // ---- general announcements URL ----
 
     @Test
     public void defaultUrlIsGithub() {
-        assertEquals(ApplicationPreferenceKeys.getDefaultAnnouncementsUrl(), ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
-        assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs),
+        assertEquals(ApplicationPreferenceKeys.getDefaultAnnouncementsUrl(),
                 "https://raw.githubusercontent.com/constellation-app/constellation/master/announcements.json");
-    }
-
-    @Test
-    public void configUrlChangesTheDefault() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY, " " + CONFIG_URL + " ");
-        assertEquals(ApplicationPreferenceKeys.getDefaultAnnouncementsUrl(), CONFIG_URL);
-        assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), CONFIG_URL);
-    }
-
-    @Test
-    public void blankConfigUrlUsesGithub() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY, "  ");
         assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
     }
 
     @Test
-    public void userUrlOverridesDefaultWhenNotEnforced() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY, CONFIG_URL);
+    public void confChangesTheDefaultUrl() {
+        System.setProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY, " " + CONF_DEFAULT_URL + " ");
+        assertEquals(ApplicationPreferenceKeys.getDefaultAnnouncementsUrl(), CONF_DEFAULT_URL);
+        assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), CONF_DEFAULT_URL);
+    }
+
+    @Test
+    public void blankConfDefaultUrlUsesGithub() {
+        System.setProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY, "  ");
+        assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
+    }
+
+    @Test
+    public void userUrlOverridesDefault() {
+        System.setProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY, CONF_DEFAULT_URL);
         prefs.put(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL, USER_URL);
         assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), USER_URL);
     }
@@ -133,18 +113,55 @@ public class ApplicationPreferenceKeysAnnouncementsNGTest {
         assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
     }
 
+    // ---- admin announcements ----
+
     @Test
-    public void userUrlIgnoredWhenEnforced() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, "true");
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY, CONFIG_URL);
-        prefs.put(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL, USER_URL);
-        assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), CONFIG_URL);
+    public void noAdminAnnouncementsByDefault() {
+        assertNull(ApplicationPreferenceKeys.getAdminAnnouncementsUrl());
     }
 
     @Test
-    public void userUrlIgnoredWhenEnforcedWithoutConfigUrl() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, "true");
-        prefs.put(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL, USER_URL);
+    public void adminUrlFromConf() {
+        System.setProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY, " " + ADMIN_URL + " ");
+        assertEquals(ApplicationPreferenceKeys.getAdminAnnouncementsUrl(), ADMIN_URL);
+    }
+
+    @Test
+    public void blankAdminUrlMeansNoAdminAnnouncements() {
+        System.setProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY, "   ");
+        assertNull(ApplicationPreferenceKeys.getAdminAnnouncementsUrl());
+    }
+
+    @Test
+    public void adminUrlDoesNotChangeGeneralUrl() {
+        System.setProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY, ADMIN_URL);
         assertEquals(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs), ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
+    }
+
+    // ---- combining ----
+
+    @Test
+    public void combinedByDefault() {
+        assertTrue(ApplicationPreferenceKeys.isCombinedAnnouncements());
+    }
+
+    @Test
+    public void combinedTurnedOff() {
+        System.setProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY, "false");
+        assertFalse(ApplicationPreferenceKeys.isCombinedAnnouncements());
+    }
+
+    @Test
+    public void combinedTurnedOffIgnoresCaseAndWhitespace() {
+        System.setProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY, " FALSE ");
+        assertFalse(ApplicationPreferenceKeys.isCombinedAnnouncements());
+    }
+
+    @Test
+    public void combinedStaysOnForOtherValues() {
+        System.setProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY, "true");
+        assertTrue(ApplicationPreferenceKeys.isCombinedAnnouncements());
+        System.setProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY, "no thanks");
+        assertTrue(ApplicationPreferenceKeys.isCombinedAnnouncements());
     }
 }

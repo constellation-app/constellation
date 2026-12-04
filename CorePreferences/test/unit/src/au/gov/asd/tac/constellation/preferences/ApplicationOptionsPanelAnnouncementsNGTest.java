@@ -38,25 +38,30 @@ public class ApplicationOptionsPanelAnnouncementsNGTest {
 
     @BeforeMethod
     public void setUpMethod() {
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY);
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY);
         prefs = Preferences.userRoot().node("constellation-test-announcements-panel-" + UUID.randomUUID());
     }
 
     @AfterMethod
     public void tearDownMethod() throws BackingStoreException {
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY);
-        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY);
         prefs.removeNode();
+    }
+
+    @Test
+    public void panelGeneralAnnouncementsTickedByDefault() {
+        assertTrue(new ApplicationOptionsPanel().isAnnouncementsEnabled());
     }
 
     @Test
     public void panelSetGetAnnouncementsEnabled() {
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnabled(true);
-        assertTrue(panel.isAnnouncementsEnabled());
         panel.setAnnouncementsEnabled(false);
         assertFalse(panel.isAnnouncementsEnabled());
+        panel.setAnnouncementsEnabled(true);
+        assertTrue(panel.isAnnouncementsEnabled());
     }
 
     @Test
@@ -67,24 +72,23 @@ public class ApplicationOptionsPanelAnnouncementsNGTest {
     }
 
     @Test
-    public void panelNotEnforcedByDefault() {
-        final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        assertFalse(panel.isAnnouncementsEnforced());
+    public void panelAdminNoteHiddenByDefault() {
+        assertFalse(new ApplicationOptionsPanel().isAdminAnnouncementsConfigured());
     }
 
     @Test
-    public void panelSetGetAnnouncementsEnforced() {
+    public void panelSetGetAdminAnnouncementsConfigured() {
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnforced(true);
-        assertTrue(panel.isAnnouncementsEnforced());
-        panel.setAnnouncementsEnforced(false);
-        assertFalse(panel.isAnnouncementsEnforced());
+        panel.setAdminAnnouncementsConfigured(true);
+        assertTrue(panel.isAdminAnnouncementsConfigured());
+        panel.setAdminAnnouncementsConfigured(false);
+        assertFalse(panel.isAdminAnnouncementsConfigured());
     }
 
     @Test
     public void notChangedWhenPanelMatchesDefaults() {
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnabled(false);
+        panel.setAnnouncementsEnabled(true);
         panel.setAnnouncementsUrl(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
         assertFalse(ApplicationOptionsPanelController.isAnnouncementsChanged(panel, prefs));
     }
@@ -92,13 +96,22 @@ public class ApplicationOptionsPanelAnnouncementsNGTest {
     @Test
     public void blankPanelUrlMeansDefault() {
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnabled(false);
+        panel.setAnnouncementsEnabled(true);
         panel.setAnnouncementsUrl("");
         assertFalse(ApplicationOptionsPanelController.isAnnouncementsChanged(panel, prefs));
     }
 
     @Test
-    public void changedWhenUserTurnsOn() {
+    public void changedWhenUserTurnsOff() {
+        final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
+        panel.setAnnouncementsEnabled(false);
+        panel.setAnnouncementsUrl(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
+        assertTrue(ApplicationOptionsPanelController.isAnnouncementsChanged(panel, prefs));
+    }
+
+    @Test
+    public void changedWhenUserTurnsBackOn() {
+        prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, false);
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
         panel.setAnnouncementsEnabled(true);
         panel.setAnnouncementsUrl(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
@@ -106,27 +119,18 @@ public class ApplicationOptionsPanelAnnouncementsNGTest {
     }
 
     @Test
-    public void changedWhenUserTurnsOff() {
-        prefs.putBoolean(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED, true);
-        final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnabled(false);
-        panel.setAnnouncementsUrl(ApplicationPreferenceKeys.ANNOUNCEMENTS_URL_DEFAULT);
-        assertTrue(ApplicationOptionsPanelController.isAnnouncementsChanged(panel, prefs));
-    }
-
-    @Test
     public void changedWhenUserChangesUrl() {
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnabled(false);
+        panel.setAnnouncementsEnabled(true);
         panel.setAnnouncementsUrl(OTHER_URL);
         assertTrue(ApplicationOptionsPanelController.isAnnouncementsChanged(panel, prefs));
     }
 
     @Test
-    public void neverChangedWhenEnforcedByConfig() {
-        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_ENABLED_PROPERTY, "true");
+    public void confDefaultUrlIsNotAChange() {
+        System.setProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY, OTHER_URL);
         final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
-        panel.setAnnouncementsEnabled(false);
+        panel.setAnnouncementsEnabled(true);
         panel.setAnnouncementsUrl(OTHER_URL);
         assertFalse(ApplicationOptionsPanelController.isAnnouncementsChanged(panel, prefs));
     }

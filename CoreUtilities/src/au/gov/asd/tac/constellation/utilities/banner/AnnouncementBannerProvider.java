@@ -16,6 +16,7 @@
 package au.gov.asd.tac.constellation.utilities.banner;
 
 import au.gov.asd.tac.constellation.preferences.ApplicationPreferenceKeys;
+import au.gov.asd.tac.constellation.utilities.BrandingUtilities;
 import au.gov.asd.tac.constellation.utilities.color.ConstellationColor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,6 +28,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -40,18 +43,27 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.Preferences;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.openide.util.NbPreferences;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
- * Provides announcement messages read from a JSON file at a configurable URL (by default a file at the root of the
- * Constellation repository on GitHub).
+ * Provides announcements read from JSON files.
  * <p>
- * Announcements are off unless enabled by the user in Setup, or forced on by the build/administrator configuration.
- * See {@link ApplicationPreferenceKeys#isAnnouncementsEnabled(Preferences)}. The file is read in the background, so
- * it never delays startup, and it is read again whenever the announcement settings change.
+ * There are two sets of announcements (see {@link ApplicationPreferenceKeys}):
+ * <ul>
+ * <li>General announcements, by default from {@code announcements.json} at the root of the Constellation repository
+ * on GitHub. On by default; the user can turn them off or change the URL in the options.</li>
+ * <li>Admin announcements, from the URL or file path set with {@code -J-Dconstellation.admin.announcements.url}.
+ * Always shown when configured.</li>
+ * </ul>
+ * Both sets are shown together (admin first when priorities are equal), unless
+ * {@code -J-Dconstellation.combined.announcements=false}, in which case only the admin announcements are shown when
+ * there are any. The files are read in the background, so they never delay startup, and are read again whenever the
+ * announcement settings change.
  * <p>
  * File format:
  * <pre>
@@ -59,19 +71,35 @@ import org.openide.util.lookup.ServiceProvider;
  *   "announcements": [
  *     {
  *       "id": "2026-12-maintenance",
- *       "message": "System maintenance scheduled for 12 December, 6pm.",
+ *       "message": "System maintenance scheduled for 12 December, 6pm. See details",
  *       "background": "#B00020",
  *       "foreground": "#FFFFFF",
- *       "important": true,
+ *       "priority": 1,
  *       "link": "https://github.com/constellation-app/constellation/issues/1",
- *       "expires": "2026-12-13"
+ *       "linkText": "details",
+ *       "startDate": "2026-12-01",
+ *       "endDate": "2026-12-12",
+ *       "startVersion": "3.5",
+ *       "endVersion": "3.8"
  *     }
  *   ]
  * }
  * </pre>
- * Only {@code message} is required. {@code id} defaults to the message text, colors default to amber/black,
- * {@code important} defaults to false, and an entry is no longer shown after its {@code expires} date. Only http and
- * https links are used.
+ * Only {@code message} is required:
+ * <ul>
+ * <li>{@code id} defaults to the message text, and is used to remember dismissals.</li>
+ * <li>Colors are hex ({@code #RRGGBB}) or Constellation color names, and default to amber/black.</li>
+ * <li>{@code priority} is 1 (highest, cannot be dismissed) or more, and defaults to
+ * {@value BannerMessage#DEFAULT_PRIORITY}.</li>
+ * <li>{@code link} (http or https only) is opened in the web browser when the link text is clicked. If
+ * {@code linkText} is part of the message, only that part is the link; otherwise it is added to the end of the
+ * message ({@value BannerMessage#DEFAULT_LINK_TEXT} if not given).</li>
+ * <li>{@code startDate} and {@code endDate} (yyyy-mm-dd, inclusive) limit when the announcement is shown.</li>
+ * <li>{@code startVersion} and {@code endVersion} (inclusive) limit which versions show the announcement. Versions
+ * are compared using the parts given, so an {@code endVersion} of 3.8 includes 3.8.2. Development builds show every
+ * announcement.</li>
+ * </ul>
+ * An announcement with an invalid date or version is not shown.
  *
  * @author daceiankelly
  */
@@ -84,6 +112,8 @@ public class AnnouncementBannerProvider implements BannerProvider {
     static final int MAX_FILE_BYTES = 64 * 1024;
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final Pattern VERSION_PATTERN = Pattern.compile("^[vV]?(\\d+(?:\\.\\d+)*)");
+    private static final Pattern WINDOWS_DRIVE_PATTERN = Pattern.compile("^[a-zA-Z]:[\\\\/].*");
 
     /**
      * Reads the content at a URL.
@@ -98,6 +128,7 @@ public class AnnouncementBannerProvider implements BannerProvider {
     private final Fetcher fetcher;
     private final Executor executor;
     private final Supplier<LocalDate> today;
+    private final Supplier<String> version;
     private final List<ChangeListener> listeners = new CopyOnWriteArrayList<>();
     private volatile List<BannerMessage> messages = Collections.emptyList();
     private boolean started = false;
@@ -108,14 +139,16 @@ public class AnnouncementBannerProvider implements BannerProvider {
                     final Thread t = new Thread(r, "Announcement Banner Loader");
                     t.setDaemon(true);
                     return t;
-                }), LocalDate::now);
+                }), LocalDate::now, BrandingUtilities::getApplicationVersion);
     }
 
-    AnnouncementBannerProvider(final Preferences prefs, final Fetcher fetcher, final Executor executor, final Supplier<LocalDate> today) {
+    AnnouncementBannerProvider(final Preferences prefs, final Fetcher fetcher, final Executor executor,
+            final Supplier<LocalDate> today, final Supplier<String> version) {
         this.prefs = prefs;
         this.fetcher = fetcher;
         this.executor = executor;
         this.today = today;
+        this.version = version;
     }
 
     @Override
@@ -169,15 +202,28 @@ public class AnnouncementBannerProvider implements BannerProvider {
     /**
      * Load the announcements now, on the calling thread.
      *
-     * @return The announcements to show, or an empty list if announcements are disabled or cannot be read.
+     * @return The admin announcements followed by the general announcements, or only the admin announcements if
+     * combining is turned off and there are any. Empty if there are none or they cannot be read.
      */
     List<BannerMessage> load() {
-        if (!ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs)) {
-            return Collections.emptyList();
+        final String adminUrl = ApplicationPreferenceKeys.getAdminAnnouncementsUrl();
+        final List<BannerMessage> admin = adminUrl == null ? Collections.emptyList() : loadFrom(adminUrl);
+        if (!admin.isEmpty() && !ApplicationPreferenceKeys.isCombinedAnnouncements()) {
+            return admin;
         }
-        final String url = ApplicationPreferenceKeys.getAnnouncementsUrl(prefs);
+
+        final List<BannerMessage> general = ApplicationPreferenceKeys.isAnnouncementsEnabled(prefs)
+                ? loadFrom(ApplicationPreferenceKeys.getAnnouncementsUrl(prefs))
+                : Collections.emptyList();
+
+        final List<BannerMessage> all = new ArrayList<>(admin);
+        all.addAll(general);
+        return Collections.unmodifiableList(all);
+    }
+
+    private List<BannerMessage> loadFrom(final String url) {
         try {
-            return parse(fetcher.fetch(url), today.get());
+            return parse(fetcher.fetch(url), today.get(), version.get());
         } catch (final IOException | RuntimeException ex) {
             LOGGER.log(Level.INFO, "Unable to load announcements from {0}: {1}", new Object[]{url, ex.getMessage()});
             return Collections.emptyList();
@@ -185,18 +231,42 @@ public class AnnouncementBannerProvider implements BannerProvider {
     }
 
     /**
-     * Read the content at a URL (http, https or file), with timeouts and a size limit.
+     * Turn a URL or a file path into a URI.
      *
-     * @param url The URL to read.
+     * @param location An http, https or file URL, or a file path (e.g. C:\announcements.json or
+     * \\server\share\announcements.json).
+     * @return The URI.
+     * @throws IOException if the location is not valid.
+     */
+    static URI toUri(final String location) throws IOException {
+        final String trimmed = location.trim();
+        try {
+            if (WINDOWS_DRIVE_PATTERN.matcher(trimmed).matches() || trimmed.startsWith("\\\\") || trimmed.startsWith("/")) {
+                return Path.of(trimmed).toUri();
+            }
+            final URI uri = new URI(trimmed);
+            if (uri.getScheme() == null) {
+                return Path.of(trimmed).toUri();
+            }
+            return uri;
+        } catch (final URISyntaxException | InvalidPathException ex) {
+            throw new IOException("Invalid announcements location: " + location, ex);
+        }
+    }
+
+    /**
+     * Read the content at a URL or file path, with timeouts and a size limit.
+     *
+     * @param location The URL (http, https or file) or file path to read.
      * @return The content as UTF-8 text.
      * @throws IOException if the content cannot be read.
      */
-    static String read(final String url) throws IOException {
+    static String read(final String location) throws IOException {
         final URLConnection connection;
         try {
-            connection = new URI(url.trim()).toURL().openConnection();
-        } catch (final URISyntaxException | IllegalArgumentException ex) {
-            throw new IOException("Invalid announcements URL: " + url, ex);
+            connection = toUri(location).toURL().openConnection();
+        } catch (final IllegalArgumentException ex) {
+            throw new IOException("Invalid announcements location: " + location, ex);
         }
         connection.setConnectTimeout(TIMEOUT_MILLIS);
         connection.setReadTimeout(TIMEOUT_MILLIS);
@@ -219,14 +289,15 @@ public class AnnouncementBannerProvider implements BannerProvider {
     }
 
     /**
-     * Parse an announcements file. Invalid entries are skipped.
+     * Parse an announcements file. Invalid entries, and entries outside their dates or versions, are skipped.
      *
      * @param json The file content: an object with an "announcements" array, or just the array.
-     * @param today Today's date, used to skip expired announcements.
-     * @return The valid, unexpired announcements in file order.
+     * @param today Today's date.
+     * @param currentVersion The running application version, or null if unknown (shows every version).
+     * @return The announcements to show, in file order.
      * @throws IOException if the content is not valid JSON.
      */
-    static List<BannerMessage> parse(final String json, final LocalDate today) throws IOException {
+    static List<BannerMessage> parse(final String json, final LocalDate today, final String currentVersion) throws IOException {
         final JsonNode root = MAPPER.readTree(json);
         if (root == null) {
             return Collections.emptyList();
@@ -238,7 +309,7 @@ public class AnnouncementBannerProvider implements BannerProvider {
 
         final List<BannerMessage> result = new ArrayList<>();
         for (final JsonNode entry : entries) {
-            final BannerMessage message = parseEntry(entry, today);
+            final BannerMessage message = parseEntry(entry, today, currentVersion);
             if (message != null) {
                 result.add(message);
             }
@@ -246,7 +317,7 @@ public class AnnouncementBannerProvider implements BannerProvider {
         return Collections.unmodifiableList(result);
     }
 
-    private static BannerMessage parseEntry(final JsonNode entry, final LocalDate today) {
+    private static BannerMessage parseEntry(final JsonNode entry, final LocalDate today, final String currentVersion) {
         if (!entry.isObject()) {
             return null;
         }
@@ -254,16 +325,9 @@ public class AnnouncementBannerProvider implements BannerProvider {
         if (text == null) {
             return null;
         }
-
-        final String expires = text(entry, "expires");
-        if (expires != null) {
-            try {
-                if (today.isAfter(LocalDate.parse(expires))) {
-                    return null;
-                }
-            } catch (final DateTimeParseException ex) {
-                LOGGER.log(Level.WARNING, "Ignoring invalid announcement expiry date ''{0}''", expires);
-            }
+        if (!isWithinDates(text(entry, "startDate"), text(entry, "endDate"), today)
+                || !isWithinVersions(text(entry, "startVersion"), text(entry, "endVersion"), currentVersion)) {
+            return null;
         }
 
         return new BannerMessage(
@@ -272,8 +336,9 @@ public class AnnouncementBannerProvider implements BannerProvider {
                 text.replaceAll("\\s+", " "),
                 parseColor(text(entry, "background"), BannerMessage.DEFAULT_BACKGROUND),
                 parseColor(text(entry, "foreground"), BannerMessage.DEFAULT_FOREGROUND),
-                entry.path("important").asBoolean(false),
-                parseLink(text(entry, "link")));
+                parsePriority(entry.get("priority")),
+                parseLink(text(entry, "link")),
+                text(entry, "linkText"));
     }
 
     private static String text(final JsonNode entry, final String field) {
@@ -283,6 +348,115 @@ public class AnnouncementBannerProvider implements BannerProvider {
         }
         final String value = node.asText().trim();
         return value.isEmpty() ? null : value;
+    }
+
+    /**
+     * Whether today is within the (inclusive) start and end dates.
+     *
+     * @param startDate The first date to show the announcement (yyyy-mm-dd), or null for no start.
+     * @param endDate The last date to show the announcement (yyyy-mm-dd), or null for no end.
+     * @param today Today's date.
+     * @return true if the announcement should be shown today; false if not, or if a date is invalid.
+     */
+    static boolean isWithinDates(final String startDate, final String endDate, final LocalDate today) {
+        try {
+            return (startDate == null || !today.isBefore(LocalDate.parse(startDate)))
+                    && (endDate == null || !today.isAfter(LocalDate.parse(endDate)));
+        } catch (final DateTimeParseException ex) {
+            LOGGER.log(Level.WARNING, "Skipping announcement with an invalid date: {0}", ex.getParsedString());
+            return false;
+        }
+    }
+
+    /**
+     * Whether the running version is within the (inclusive) start and end versions. Versions are compared using the
+     * parts given in the start or end version, so an end version of 3.8 includes 3.8.2.
+     *
+     * @param startVersion The first version to show the announcement on, or null for no start.
+     * @param endVersion The last version to show the announcement on, or null for no end.
+     * @param currentVersion The running version (e.g. v3.5.0-rc1), or null if unknown.
+     * @return true if the announcement should be shown; always true for development builds (no release version);
+     * false if a start or end version is invalid.
+     */
+    static boolean isWithinVersions(final String startVersion, final String endVersion, final String currentVersion) {
+        if (startVersion == null && endVersion == null) {
+            return true;
+        }
+        final int[] start = startVersion == null ? null : parseVersion(startVersion);
+        final int[] end = endVersion == null ? null : parseVersion(endVersion);
+        if ((startVersion != null && start == null) || (endVersion != null && end == null)) {
+            LOGGER.log(Level.WARNING, "Skipping announcement with an invalid version: {0} - {1}", new Object[]{startVersion, endVersion});
+            return false;
+        }
+        final int[] current = currentVersion == null ? null : parseVersion(currentVersion);
+        if (current == null) {
+            // development builds have no release version, so show everything
+            return true;
+        }
+        return (start == null || compareVersions(current, start) >= 0)
+                && (end == null || compareVersions(current, end) <= 0);
+    }
+
+    /**
+     * Parse the numbers from a version such as 3.5, v3.5.0 or v3.5.0-rc1.
+     *
+     * @param version The version.
+     * @return The version numbers, or null if it does not start with a version number.
+     */
+    static int[] parseVersion(final String version) {
+        final Matcher matcher = VERSION_PATTERN.matcher(version.trim());
+        if (!matcher.find()) {
+            return null;
+        }
+        final String[] parts = matcher.group(1).split("\\.");
+        final int[] numbers = new int[parts.length];
+        try {
+            for (int i = 0; i < parts.length; i++) {
+                numbers[i] = Integer.parseInt(parts[i]);
+            }
+        } catch (final NumberFormatException ex) {
+            return null;
+        }
+        return numbers;
+    }
+
+    /**
+     * Compare a version with a limit, using only as many parts as the limit has.
+     *
+     * @return negative, zero or positive as the version is before, within or after the limit.
+     */
+    private static int compareVersions(final int[] version, final int[] limit) {
+        for (int i = 0; i < limit.length; i++) {
+            final int part = i < version.length ? version[i] : 0;
+            if (part != limit[i]) {
+                return Integer.compare(part, limit[i]);
+            }
+        }
+        return 0;
+    }
+
+    /**
+     * Parse a priority, given as a number or a numeric string.
+     *
+     * @param node The priority value.
+     * @return The priority (at least 1), or {@link BannerMessage#DEFAULT_PRIORITY} if missing or invalid.
+     */
+    static int parsePriority(final JsonNode node) {
+        if (node == null || node.isNull()) {
+            return BannerMessage.DEFAULT_PRIORITY;
+        }
+        if (node.canConvertToInt() && node.isIntegralNumber()) {
+            return Math.max(BannerMessage.HIGHEST_PRIORITY, node.asInt());
+        }
+        if (node.isTextual()) {
+            try {
+                return Math.max(BannerMessage.HIGHEST_PRIORITY, Integer.parseInt(node.asText().trim()));
+            } catch (final NumberFormatException ex) {
+                // fall through to the warning below
+            }
+        }
+        LOGGER.log(Level.WARNING, "Invalid announcement priority ''{0}'', using {1}", new Object[]{node, BannerMessage.DEFAULT_PRIORITY});
+        return BannerMessage.DEFAULT_PRIORITY;
     }
 
     /**

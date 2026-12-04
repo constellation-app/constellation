@@ -22,8 +22,9 @@ import javax.swing.event.ChangeListener;
  * A source of messages for the banner displayed at the top of the main window.
  * <p>
  * Implementations are registered with {@code @ServiceProvider(service = BannerProvider.class)} and found with
- * {@link org.openide.util.Lookup}. The banner shows at most 3 messages across all providers: important messages
- * first, then in provider order ({@code position}) and the order each provider returns them.
+ * {@link org.openide.util.Lookup}. Messages from all providers are shown in priority order (1 first); messages with
+ * the same priority keep provider order ({@code position}) and the order each provider returns them. The banner shows
+ * 3 rows, and any further messages are listed in a pop-out window opened from the third row.
  *
  * @author daceiankelly
  */
