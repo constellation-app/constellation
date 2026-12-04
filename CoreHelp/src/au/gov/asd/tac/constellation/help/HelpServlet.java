@@ -119,8 +119,7 @@ public class HelpServlet extends HttpServlet {
      */
     private void tryResponseRedirect(final URL fileUrl, final HttpServletResponse response) {
         try {
-            // Note: base dir may have spaces, so replace
-            response.sendRedirect("/" + fileUrl.toString().replace("%20", " "));
+            response.sendRedirect("/" + fileUrl.toString());
         } catch (final IOException ex) {
             LOGGER.log(Level.WARNING, ex, () -> "Failed to send redirect while navigating to {0}" + fileUrl.toString());
         }
