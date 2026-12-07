@@ -321,7 +321,7 @@ public class FastNewman {
             } else if (deltaQ < o.deltaQ) {
                 return 1;
             } else {
-                return hashCode() - o.hashCode();
+                return Integer.compare(hashCode(), o.hashCode());
             }
         }
     }

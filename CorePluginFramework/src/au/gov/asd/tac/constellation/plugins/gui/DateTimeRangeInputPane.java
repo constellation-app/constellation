@@ -657,7 +657,7 @@ public final class DateTimeRangeInputPane extends Pane {
             final int off1 = z1.getOffset().getTotalSeconds();
             final int off2 = z2.getOffset().getTotalSeconds();
             if (off1 != off2) {
-                return off1 - off2;
+                return Integer.compare(off1, off2);
             }
 
             return zi1.getId().compareTo(zi2.getId());

@@ -102,7 +102,7 @@ public class TreeArranger {
 
         @Override
         public int compareTo(final VxInfo o) {
-            return nChildren - o.nChildren;
+            return Integer.compare(nChildren, o.nChildren);
         }
 
         @Override

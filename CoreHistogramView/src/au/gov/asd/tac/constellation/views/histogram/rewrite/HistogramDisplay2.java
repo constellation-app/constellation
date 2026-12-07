@@ -120,7 +120,7 @@ public class HistogramDisplay2 extends BorderPane {
     private int barHeightBase = DEFAULT_BAR_HEIGHT;
     private int barHeight = (barHeightBase * FontUtilities.getApplicationFontSize()) / DEFAULT_FONT_SIZE;   // the vertical thickness of the bars
 
-    private float minHeaderTextHeight = barHeight / 2;
+    private float minHeaderTextHeight = barHeight / 2F;
     private float maxHeaderTextHeight = barHeight * 1.5F;
 
     private BinCollection binCollection = null;
@@ -745,7 +745,7 @@ public class HistogramDisplay2 extends BorderPane {
         barHeight = (barHeightBase * FontUtilities.getApplicationFontSize()) / DEFAULT_FONT_SIZE;
 
         final int defaultAdjustedBarHeight = DEFAULT_BAR_HEIGHT * FontUtilities.getApplicationFontSize() / DEFAULT_FONT_SIZE;
-        minHeaderTextHeight = defaultAdjustedBarHeight / 2;
+        minHeaderTextHeight = defaultAdjustedBarHeight / 2F;
         maxHeaderTextHeight = defaultAdjustedBarHeight * 1.5F;
 
         tableView.setStyle(FONT_SIZE_CSS_PROPERTY + barHeight * FONT_SCALE_FACTOR);

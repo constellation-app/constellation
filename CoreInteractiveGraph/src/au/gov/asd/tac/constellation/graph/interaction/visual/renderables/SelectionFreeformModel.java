@@ -27,7 +27,7 @@ import java.util.List;
  */
 public class SelectionFreeformModel {
 
-    private List<Point> points = null;
+    private List<Point> points;
 
     private static final int BIG_NUMBER = 1000000;
     private static final int BIG_NEGATIVE_NUMBER = -BIG_NUMBER;
@@ -108,12 +108,8 @@ public class SelectionFreeformModel {
     }
 
     public int getNumPoints() {
-        if (this.points == null) {
-            return 0;
-        }
-
-        for (int i = 0; i < this.points.size(); i++) {
-            if (this.points.get(i) == null) {
+        for (int i = 0; i < points.size(); i++) {
+            if (points.get(i) == null) {
                 return 0;
             }
         }
@@ -230,7 +226,7 @@ public class SelectionFreeformModel {
             vertices.add(y);
         }
 
-        return vertices.toArray(new Float[0]);
+        return vertices.toArray(Float[]::new);
     }
 
     public void setWindowBoxToCameraBox(final float[] boxCameraCoordinates) {

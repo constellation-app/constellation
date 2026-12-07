@@ -129,6 +129,8 @@ public class NebulaDataObject extends MultiDataObject implements OpenCookie {
      * Filename extension for nebula files.
      */
     public static final String FILE_EXTENSION = FileExtensionConstants.NEBULA;
+    
+    private final SecureRandom rand = new SecureRandom();
 
     // Remember nebula colors.
     private static final Map<String, Color> NEBULA_COLOR = new HashMap<>();
@@ -174,7 +176,7 @@ public class NebulaDataObject extends MultiDataObject implements OpenCookie {
 
         // Otherwise, create a random color for this nebula.
         if (c == null) {
-            final float h = new SecureRandom().nextFloat();
+            final float h = rand.nextFloat();
             c = Color.getHSBColor(h, 0.5F, 0.95F);
             NEBULA_COLOR.put(getPrimaryFile().getPath(), c);
         }

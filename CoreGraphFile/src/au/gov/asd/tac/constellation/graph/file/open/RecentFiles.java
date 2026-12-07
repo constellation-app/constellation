@@ -412,7 +412,7 @@ public final class RecentFiles {
 
         @Override
         public int compareTo(final HistoryItem o) {
-            return this.id - o.id;
+            return Integer.compare(this.id, o.id);
         }
 
         @Override

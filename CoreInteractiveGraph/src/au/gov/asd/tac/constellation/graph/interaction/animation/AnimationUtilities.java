@@ -110,7 +110,8 @@ public class AnimationUtilities {
      * @return 
      */
     public static boolean isAnimating(final String name, final String graphId) {
-        return getGraphAnimationManager(graphId).isAnimating(name);
+        final AnimationManager am = getGraphAnimationManager(graphId);
+        return am != null && am.isAnimating(name);
     }
     
     /**
@@ -136,7 +137,10 @@ public class AnimationUtilities {
      * @param graphId
      */
     public static final synchronized void interruptAllAnimations(final String graphId) {
-        getGraphAnimationManager(graphId).interruptAllAnimations();
+        final AnimationManager am = getGraphAnimationManager(graphId);
+        if (am != null) {
+            am.interruptAllAnimations();
+        }
     }
 
     /**

@@ -445,7 +445,7 @@ public final class GlyphManagerBI implements GlyphManager {
 
                 // Sort them by x position.
                 //
-                Collections.sort(boxes, (Rectangle r0, Rectangle r1) -> r0.x - r1.x);
+                Collections.sort(boxes, (Rectangle r0, Rectangle r1) -> Integer.compare(r0.x, r1.x));
 
                 final List<Rectangle> merged = mergeBoxes(boxes);
 

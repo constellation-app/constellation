@@ -176,7 +176,7 @@ public class DateTimePicker {
      * @param convertTo - id of zone to convert to
      */
     public void convertCurrentDateTime(final ZoneId convertTo) {
-        if (convertTo != null || zone != convertTo) {
+        if (convertTo != null || zone.equals(convertTo)) {
             zone = convertTo;
 
             final ZonedDateTime currentTime = getCurrentDateTime().withZoneSameInstant(convertTo);

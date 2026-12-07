@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.openide.awt.StatusDisplayer;
+import org.openide.util.Exceptions;
 
 /**
  * A web service which makes up part of the Constellation REST API.
@@ -46,21 +47,25 @@ public class ConstellationApiServlet extends ConstellationHttpServlet {
     private static final Logger LOGGER = Logger.getLogger(ConstellationApiServlet.class.getName());
 
     @Override
-    protected final void doGet(final HttpServletRequest request, final HttpServletResponse response) throws ServletException, IOException {
-        if (ConstellationHttpServlet.checkSecret(request, response)) {
-            displayStatus(request.getMethod(), request.getServletPath(), request.getPathInfo());
-
-            try {
-                get(request, response);
-            } catch (final RestServiceException ex) {
-                response.reset();
-                response.sendError(ex.getHttpCode(), ex.getMessage());
-                LOGGER.log(Level.INFO, "in doGet", ex);
-            } catch (final IOException | ServletException ex) {
-                response.reset();
-                response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, ex.getMessage());
-                LOGGER.log(Level.INFO, "in doGet", ex);
+    protected final void doGet(final HttpServletRequest request, final HttpServletResponse response) {
+        try {
+            if (ConstellationHttpServlet.checkSecret(request, response)) {
+                displayStatus(request.getMethod(), request.getServletPath(), request.getPathInfo());
+                
+                try {
+                    get(request, response);
+                } catch (final RestServiceException ex) {
+                    response.reset();
+                    response.sendError(ex.getHttpCode(), ex.getMessage());
+                    LOGGER.log(Level.INFO, "in doGet", ex);
+                } catch (final IOException | ServletException ex) {
+                    response.reset();
+                    response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, ex.getMessage());
+                    LOGGER.log(Level.INFO, "in doGet", ex);
+                }
             }
+        } catch (final ServletException | IOException ex) {
+            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
         }
     }
 
@@ -69,20 +74,24 @@ public class ConstellationApiServlet extends ConstellationHttpServlet {
     }
 
     @Override
-    protected final void doPost(final HttpServletRequest request, final HttpServletResponse response) throws ServletException, IOException {
-        if (ConstellationHttpServlet.checkSecret(request, response)) {
-            displayStatus(request.getMethod(), request.getServletPath(), request.getPathInfo());
-
-            try {
-                post(request, response);
-            } catch (final RestServiceException ex) {
-                response.reset();
-                response.sendError(ex.getHttpCode(), ex.getMessage());
-            } catch (final IOException | ServletException ex) {
-                response.reset();
-                response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, ex.getMessage());
-                LOGGER.log(Level.INFO, "in doPost", ex);
+    protected final void doPost(final HttpServletRequest request, final HttpServletResponse response) {
+        try {
+            if (ConstellationHttpServlet.checkSecret(request, response)) {
+                displayStatus(request.getMethod(), request.getServletPath(), request.getPathInfo());
+                
+                try {
+                    post(request, response);
+                } catch (final RestServiceException ex) {
+                    response.reset();
+                    response.sendError(ex.getHttpCode(), ex.getMessage());
+                } catch (final IOException | ServletException ex) {
+                    response.reset();
+                    response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, ex.getMessage());
+                    LOGGER.log(Level.INFO, "in doPost", ex);
+                }
             }
+        } catch (final ServletException | IOException ex) {
+            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
         }
     }
 
@@ -91,20 +100,24 @@ public class ConstellationApiServlet extends ConstellationHttpServlet {
     }
 
     @Override
-    protected final void doPut(final HttpServletRequest request, final HttpServletResponse response) throws ServletException, IOException {
-        if (ConstellationHttpServlet.checkSecret(request, response)) {
-            displayStatus(request.getMethod(), request.getServletPath(), request.getPathInfo());
-
-            try {
-                put(request, response);
-            } catch (final RestServiceException ex) {
-                response.reset();
-                response.sendError(ex.getHttpCode(), ex.getMessage());
-            } catch (final IOException | ServletException ex) {
-                response.reset();
-                response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, ex.getMessage());
-                LOGGER.log(Level.INFO, "in doPut", ex);
+    protected final void doPut(final HttpServletRequest request, final HttpServletResponse response) {
+        try {
+            if (ConstellationHttpServlet.checkSecret(request, response)) {
+                displayStatus(request.getMethod(), request.getServletPath(), request.getPathInfo());
+                
+                try {
+                    put(request, response);
+                } catch (final RestServiceException ex) {
+                    response.reset();
+                    response.sendError(ex.getHttpCode(), ex.getMessage());
+                } catch (final IOException | ServletException ex) {
+                    response.reset();
+                    response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, ex.getMessage());
+                    LOGGER.log(Level.INFO, "in doPut", ex);
+                }
             }
+        } catch (final ServletException | IOException ex) {
+            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
         }
     }
 
