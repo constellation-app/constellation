@@ -48,31 +48,6 @@ and open the template in the editor.
 .text-area .content {
     -fx-background-color: -text-area-background;
 }
-/*
-
-.titled-pane-heading .title, .titled-pane-heading > .title {
-    -fx-background-color: linear-gradient(to bottom, derive(#cd853f,100%), derive(#cd853f,0%) 5%, derive(#cd853f,-25%) 95%, derive(#cd853f,50%) 100%);
-    -fx-text-fill: white;
-    -fx-padding: 3;
-}
-
-.titled-pane > .title {
-    -fx-base: #333333;
-}
-.titled-pane-selected > .title {
-    -fx-background-color: linear-gradient(to bottom, derive(#5E9656,100%), derive(#5E9656,0%) 5%, derive(#5E9656,-25%) 95%, derive(#5E9656,50%) 100%);
-}
-
-.titled-pane-matched > .title {
-    -fx-background-color: linear-gradient(to bottom, derive(#5E96EE,100%), derive(#5E96EE,0%) 5%, derive(#5E96EE,-25%) 95%, derive(#5E96EE,50%) 100%);
-}
-
-.titled-pane-heading > .title {
-    -fx-background-insets: 0, 1, 2;
-    -fx-background-radius: 5 5 0 0, 4 4 0 0, 3 3 0 0;
-    -fx-padding: 0.166667em 0.833333em 0.25em 0.833333em; 
-}
-*/
 
 .check-box > .box {
     -fx-border-color: #555555;
@@ -81,7 +56,7 @@ and open the template in the editor.
 .button {
     -fx-background-insets: 0,0,0,0;
     -fx-background-radius: 1px, 1px, 1px, 1px;
-    -fx-padding: 4,0,4,0
+    -fx-padding: 4 0 4 0
 }
 
 .titled-pane-heading .title, .titled-pane-heading > .title {

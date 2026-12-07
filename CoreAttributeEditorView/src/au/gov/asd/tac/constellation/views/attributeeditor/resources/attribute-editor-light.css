@@ -34,6 +34,6 @@
 #options-menu {
     -fx-padding: 3;
     -fx-color: white;
-    -fx-border-color: none;
+    -fx-border-color: null;
 }
 

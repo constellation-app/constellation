@@ -1,5 +1,8 @@
 # Constellation Changes
 
+## Changes in December 2026
+-   Removed `editor-dark.css`, `find-view.css`, and `constellation.css` which were unused.
+
 ## Changes in October 2026
 -   Fixed a ConcurrentModificationException in `PluginReport.addChildReport` when a listener was added or removed on another thread.
 
