@@ -159,4 +159,9 @@ public final class PluginReporterTopComponent extends JavaFxTopComponent<PluginR
     protected PluginReporterPane createContent() {
         return reporterPane;
     }
+
+    @Override
+    protected String getDefaultModeName() {
+        return "rightSlidingSide";
+    }
 }

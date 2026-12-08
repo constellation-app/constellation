@@ -23,13 +23,12 @@ import au.gov.asd.tac.constellation.views.JavaFxTopComponent;
 import au.gov.asd.tac.constellation.views.find.components.FindViewPane;
 import au.gov.asd.tac.constellation.views.find.components.advanced.AdvancedCriteriaBorderPane;
 import java.awt.Dimension;
-import java.awt.Window;
+import java.awt.Frame;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
 import org.openide.util.NbBundle;
 import org.openide.windows.TopComponent;
-import org.openide.windows.WindowManager;
 
 /**
  * Find View Top Component.
@@ -42,7 +41,7 @@ import org.openide.windows.WindowManager;
         persistenceType = TopComponent.PERSISTENCE_ALWAYS
 )
 @TopComponent.Registration(
-        mode = "properties",
+        mode = "output",
         openAtStartup = false
 )
 @ActionID(
@@ -62,7 +61,6 @@ import org.openide.windows.WindowManager;
     "CTL_FindViewTopComponent=Find and Replace",
     "HINT_FindViewTopComponent=Find and Replace"
 })
-
 public final class FindViewTopComponent extends JavaFxTopComponent<FindViewPane> {
 
     private final FindViewPane pane;
@@ -80,10 +78,7 @@ public final class FindViewTopComponent extends JavaFxTopComponent<FindViewPane>
         this.pane = new FindViewPane(this);
         initContent();
 
-        // Set the findView window to float
-        WindowManager.getDefault().setTopComponentFloating(this, true);
-
-        // View will be disable if no graphs are opened, enabled if otherwise
+        // View will be disabled if no graphs are opened, enabled if otherwise.
         disableFindView();
 
         /**
@@ -142,20 +137,6 @@ public final class FindViewTopComponent extends JavaFxTopComponent<FindViewPane>
         UpdateUI();
         disableFindView();
         focusFindTextField();
-        WindowManager.getDefault().setTopComponentFloating(this, true);
-
-        this.setRequestFocusEnabled(true);
-
-        /**
-         * This loops through all the current windows and compares this top components top level ancestor with the
-         * windows parent. If they match the window is the find view so we set the size of the window.
-         */
-        for (final Window window : Window.getWindows()) {
-            if (this.getTopLevelAncestor() != null && this.getTopLevelAncestor().getName().equals(window.getName())) {
-                window.setMinimumSize(new Dimension(600, 350));
-                window.setSize(new Dimension(600, 350));
-            }
-        }
     }
 
     /**
@@ -245,7 +226,16 @@ public final class FindViewTopComponent extends JavaFxTopComponent<FindViewPane>
             // functionality for the change criteriapane function
             criteriaPane.setUpdateUI(false);
         }
+    }
 
+    @Override
+    protected Dimension createFloatingSize(final Frame window) {
+        return new Dimension(600, 350);
+    }
+
+    @Override
+    protected String getDefaultModeName() {
+        return "output";
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -262,7 +252,6 @@ public final class FindViewTopComponent extends JavaFxTopComponent<FindViewPane>
             .addGap(0, 300, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables

@@ -106,10 +106,15 @@ public final class QualityControlViewTopComponent extends JavaFxTopComponent<Qua
     protected void componentActivated() {
         setVisible(true);
     }
-            
+
     @Override
     protected void handleGraphClosed(final Graph graph) {
         qualityControlViewPane.refreshQualityControlView(null);
+    }
+
+    @Override
+    protected String getDefaultModeName() {
+        return "explorer";
     }
 
     /**

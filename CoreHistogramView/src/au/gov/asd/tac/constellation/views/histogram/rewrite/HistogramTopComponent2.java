@@ -96,7 +96,6 @@ import org.openide.windows.TopComponent;
     "CTL_HistogramTopComponent2=New Histogram",
     "HINT_HistogramTopComponent2=The histogram view will display attribute values as a bar chart"
 })
-
 public final class HistogramTopComponent2 extends JavaFxTopComponent<HistogramPane> {
 
     private static final int MIN_WIDTH = 425;
@@ -876,5 +875,10 @@ public final class HistogramTopComponent2 extends JavaFxTopComponent<HistogramPa
             }
             histogramPane.updateDisplay();
         }
+    }
+
+    @Override
+    protected String getDefaultModeName() {
+        return "explorer";
     }
 }
