@@ -205,6 +205,98 @@ public final class ApplicationPreferenceKeys {
     public static final String COLORBLIND_MODE_DEFAULT = "None";
     public static final String COLORBLIND_MODE = "colorblindMode";
 
+    /**
+     * Announcements banner.
+     * <p>
+     * There are two sets of announcements:
+     * <ul>
+     * <li>General announcements, read from {@link #getAnnouncementsUrl(Preferences)}. These are on by default and the
+     * user can turn them off, or change the URL, in the options. The default URL points to GitHub, and can be changed
+     * with {@code -J-D}{@value #DEFAULT_ANNOUNCEMENTS_URL_PROPERTY}{@code =...} in the application .conf file.</li>
+     * <li>Admin announcements, read from {@code -J-D}{@value #ADMIN_ANNOUNCEMENTS_URL_PROPERTY}{@code =...}. These are
+     * always shown when configured, and the user cannot turn them off.</li>
+     * </ul>
+     * Both sets are shown together by default. With {@code -J-D}{@value #COMBINED_ANNOUNCEMENTS_PROPERTY}{@code =false},
+     * only the admin announcements are shown when there are any.
+     * <p>
+     * Development builds show announcements for every version. For testing,
+     * {@code -J-D}{@value #ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY}{@code =3.6.1} makes a development build show the
+     * announcements that version would see.
+     */
+    public static final String ANNOUNCEMENTS_ENABLED = "announcementsEnabled";
+    public static final boolean ANNOUNCEMENTS_ENABLED_DEFAULT = true;
+    public static final String ANNOUNCEMENTS_URL = "announcementsUrl";
+    public static final String ANNOUNCEMENTS_URL_DEFAULT = "https://raw.githubusercontent.com/constellation-app/constellation/master/announcements.json";
+    public static final String DEFAULT_ANNOUNCEMENTS_URL_PROPERTY = "constellation.default.announcements.url";
+    public static final String ADMIN_ANNOUNCEMENTS_URL_PROPERTY = "constellation.admin.announcements.url";
+    public static final String COMBINED_ANNOUNCEMENTS_PROPERTY = "constellation.combined.announcements";
+    public static final String ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY = "constellation.announcements.devTestVersion";
+
+    /**
+     * The default URL for general announcements: {@value #DEFAULT_ANNOUNCEMENTS_URL_PROPERTY} if set, otherwise
+     * {@link #ANNOUNCEMENTS_URL_DEFAULT}.
+     *
+     * @return The default general announcements URL.
+     */
+    public static String getDefaultAnnouncementsUrl() {
+        final String value = System.getProperty(DEFAULT_ANNOUNCEMENTS_URL_PROPERTY);
+        return value == null || value.isBlank() ? ANNOUNCEMENTS_URL_DEFAULT : value.trim();
+    }
+
+    /**
+     * Whether the user wants general announcements (on by default).
+     *
+     * @param prefs Application preferences.
+     * @return true if general announcements should be shown.
+     */
+    public static boolean isAnnouncementsEnabled(final Preferences prefs) {
+        return prefs.getBoolean(ANNOUNCEMENTS_ENABLED, ANNOUNCEMENTS_ENABLED_DEFAULT);
+    }
+
+    /**
+     * The URL to read general announcements from: the user's URL if set, otherwise the default.
+     *
+     * @param prefs Application preferences.
+     * @return The general announcements URL.
+     */
+    public static String getAnnouncementsUrl(final Preferences prefs) {
+        final String userUrl = prefs.get(ANNOUNCEMENTS_URL, null);
+        return userUrl == null || userUrl.isBlank() ? getDefaultAnnouncementsUrl() : userUrl.trim();
+    }
+
+    /**
+     * The URL or path to read admin announcements from, set with {@value #ADMIN_ANNOUNCEMENTS_URL_PROPERTY}.
+     *
+     * @return The admin announcements URL or path, or null if there are no admin announcements.
+     */
+    public static String getAdminAnnouncementsUrl() {
+        final String value = System.getProperty(ADMIN_ANNOUNCEMENTS_URL_PROPERTY);
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    /**
+     * Whether admin and general announcements are shown together (the default). Only an explicit
+     * {@value #COMBINED_ANNOUNCEMENTS_PROPERTY}=false turns this off.
+     *
+     * @return false if combining has been turned off, otherwise true.
+     */
+    public static boolean isCombinedAnnouncements() {
+        final String value = System.getProperty(COMBINED_ANNOUNCEMENTS_PROPERTY);
+        return value == null || !"false".equalsIgnoreCase(value.trim());
+    }
+
+    /**
+     * The version a development build should be treated as when choosing announcements, set with
+     * {@value #ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY}. Only used by development builds; release builds always use
+     * their own version.
+     *
+     * @return The version to test with, or null if not set.
+     */
+    public static String getAnnouncementsDevTestVersion() {
+        final String value = System.getProperty(ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY);
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+
     private ApplicationPreferenceKeys() {
     }
 }

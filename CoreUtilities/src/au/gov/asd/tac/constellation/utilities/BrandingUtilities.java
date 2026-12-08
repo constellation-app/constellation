@@ -23,6 +23,27 @@ package au.gov.asd.tac.constellation.utilities;
 public class BrandingUtilities {
 
     public static final String APPLICATION_NAME = "Constellation";
+
+    private static volatile String applicationVersion = null;
+
+    /**
+     * Get the version of the running application, as set at startup (e.g. "v3.5.0"), or null if it has not been set.
+     * Development builds report "(under development)".
+     *
+     * @return The application version, or null.
+     */
+    public static String getApplicationVersion() {
+        return applicationVersion;
+    }
+
+    /**
+     * Set the version of the running application. Called once at startup.
+     *
+     * @param version The application version.
+     */
+    public static void setApplicationVersion(final String version) {
+        applicationVersion = version;
+    }
     
     private BrandingUtilities() {
         throw new IllegalStateException("Utility class");
