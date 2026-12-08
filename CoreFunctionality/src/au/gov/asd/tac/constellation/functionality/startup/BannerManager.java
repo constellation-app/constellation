@@ -58,13 +58,18 @@ import javax.swing.JPanel;
 import javax.swing.JRootPane;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import javax.swing.plaf.basic.BasicHTML;
 import org.openide.util.Lookup;
 import org.openide.util.NbPreferences;
 
 /**
- * Shows banner messages from every registered {@link BannerProvider} as 16px rows across the top of the main window,
+ * Shows banner messages from every registered {@link BannerProvider} as rows across the top of the main window,
  * directly below the title bar and menu bar and above the toolbars and application content.
+ * <p>
+ * The banner text is {@value #BASE_FONT_SIZE}pt and each row is {@value #ROW_PADDING}px taller than the text (16px).
+ * When the application is run with a larger font size (e.g. {@code --fontsize 16}), the banner text grows by 1pt for
+ * every 2pt of increase (so 14pt text in 18px rows for {@code --fontsize 16}).
  * <p>
  * Messages are shown in priority order (1 first). Up to {@value #MAX_ROWS} rows are shown; when there are more
  * messages, the last row ends with an ellipsis that opens a window listing the rest. Messages other than priority 1
@@ -77,7 +82,18 @@ public final class BannerManager {
 
     private static final Logger LOGGER = Logger.getLogger(BannerManager.class.getName());
 
-    public static final int ROW_HEIGHT = 16;
+    /**
+     * The system font size the banner sizes are based on, used when no {@code --fontsize} is given.
+     */
+    public static final int BASE_SYSTEM_FONT_SIZE = 12;
+    /**
+     * The banner font size at the base system font size.
+     */
+    public static final int BASE_FONT_SIZE = 12;
+    /**
+     * How much taller each row is than the banner font size.
+     */
+    public static final int ROW_PADDING = 4;
     public static final int MAX_ROWS = 3;
 
     static final String DISMISSED_KEY = "bannerDismissedIds";
@@ -92,12 +108,20 @@ public final class BannerManager {
     private final List<? extends BannerProvider> providers;
     private final Preferences prefs;
     private final JPanel panel;
+    private final int fontSize;
+    private final int rowHeight;
     private List<BannerMessage> overflow = List.of();
     private JDialog overflowWindow = null;
 
     BannerManager(final Collection<? extends BannerProvider> providers, final Preferences prefs) {
+        this(providers, prefs, getSystemFontSize());
+    }
+
+    BannerManager(final Collection<? extends BannerProvider> providers, final Preferences prefs, final int systemFontSize) {
         this.providers = List.copyOf(providers);
         this.prefs = prefs;
+        this.fontSize = getBannerFontSize(systemFontSize);
+        this.rowHeight = getRowHeight(fontSize);
         this.panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setOpaque(false);
@@ -146,6 +170,52 @@ public final class BannerManager {
     }
 
     /**
+     * The font size the application was started with: the {@code --fontsize} option if given, otherwise
+     * {@value #BASE_SYSTEM_FONT_SIZE}.
+     *
+     * @return The system font size.
+     */
+    static int getSystemFontSize() {
+        // NetBeans stores the --fontsize option here
+        return UIManager.get("customFontSize") instanceof Integer size && size > 0 ? size : BASE_SYSTEM_FONT_SIZE;
+    }
+
+    /**
+     * The banner font size for a system font size: {@value #BASE_FONT_SIZE}, plus 1 for every 2 the system font size is
+     * above {@value #BASE_SYSTEM_FONT_SIZE} (or minus 1 for every 2 below it).
+     *
+     * @param systemFontSize The system font size.
+     * @return The banner font size.
+     */
+    static int getBannerFontSize(final int systemFontSize) {
+        return Math.max(1, BASE_FONT_SIZE + (systemFontSize - BASE_SYSTEM_FONT_SIZE) / 2);
+    }
+
+    /**
+     * The height of a banner row for a banner font size: {@value #ROW_PADDING} more than the font size.
+     *
+     * @param bannerFontSize The banner font size.
+     * @return The row height.
+     */
+    static int getRowHeight(final int bannerFontSize) {
+        return bannerFontSize + ROW_PADDING;
+    }
+
+    /**
+     * @return The font size of the banner text.
+     */
+    int getFontSize() {
+        return fontSize;
+    }
+
+    /**
+     * @return The height of each banner row.
+     */
+    int getRowHeight() {
+        return rowHeight;
+    }
+
+    /**
      * @return The panel holding the banner rows.
      */
     JPanel getPanel() {
@@ -170,7 +240,7 @@ public final class BannerManager {
      * @return The height the banner currently takes up.
      */
     int getBannerHeight() {
-        return panel.isVisible() ? panel.getComponentCount() * ROW_HEIGHT : 0;
+        return panel.isVisible() ? panel.getComponentCount() * rowHeight : 0;
     }
 
     /**
@@ -271,7 +341,7 @@ public final class BannerManager {
             });
             updateOverflowWindow();
             overflowWindow.setSize(Math.max(500, owner == null ? 600 : owner.getWidth() / 2),
-                    Math.min(400, overflow.size() * ROW_HEIGHT + 60));
+                    Math.min(400, overflow.size() * rowHeight + 60));
             overflowWindow.setLocationRelativeTo(owner);
         }
         overflowWindow.setVisible(true);
@@ -304,17 +374,17 @@ public final class BannerManager {
         row.setName(ROW_NAME_PREFIX + message.getId());
         row.setOpaque(true);
         row.setBackground(message.getBackground());
-        row.setPreferredSize(new Dimension(0, ROW_HEIGHT));
-        row.setMinimumSize(new Dimension(0, ROW_HEIGHT));
-        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, ROW_HEIGHT));
+        row.setPreferredSize(new Dimension(0, rowHeight));
+        row.setMinimumSize(new Dimension(0, rowHeight));
+        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, rowHeight));
 
         // the message, with only the link text underlined and clickable
         final JPanel text = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
         text.setOpaque(false);
-        text.add(createLabel(message.getTextBeforeLink(), message, Font.BOLD, 11F));
+        text.add(createLabel(message.getTextBeforeLink(), message, Font.BOLD, fontSize));
         if (message.getLink() != null) {
             text.add(createLinkLabel(message));
-            text.add(createLabel(message.getTextAfterLink(), message, Font.BOLD, 11F));
+            text.add(createLabel(message.getTextAfterLink(), message, Font.BOLD, fontSize));
         }
         if (!BasicHTML.isHTMLString(message.getText())) {
             text.setToolTipText(message.getLink() == null ? message.getText() : message.getText() + " - " + message.getLink());
@@ -325,7 +395,7 @@ public final class BannerManager {
         final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         buttons.setOpaque(false);
         if (showMore) {
-            final JLabel more = createLabel(ELLIPSIS, message, Font.BOLD, 12F);
+            final JLabel more = createLabel(ELLIPSIS, message, Font.BOLD, fontSize);
             more.setName(MORE_NAME);
             more.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
             more.setToolTipText(overflow.size() + " more announcement" + (overflow.size() == 1 ? "" : "s"));
@@ -339,7 +409,7 @@ public final class BannerManager {
             buttons.add(more);
         }
         if (message.isDismissible()) {
-            final JLabel dismiss = createLabel("×", message, Font.BOLD, 12F);
+            final JLabel dismiss = createLabel("×", message, Font.BOLD, fontSize);
             dismiss.setName(DISMISS_NAME);
             dismiss.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
             dismiss.setToolTipText("Dismiss");
@@ -360,18 +430,18 @@ public final class BannerManager {
         return row;
     }
 
-    private static JLabel createLabel(final String text, final BannerMessage message, final int style, final float size) {
+    private static JLabel createLabel(final String text, final BannerMessage message, final int style, final int size) {
         final JLabel label = new JLabel();
         // announcement text may come from a remote file, so never render it as HTML (must be set before the text)
         label.putClientProperty("html.disable", Boolean.TRUE);
         label.setText(text);
         label.setForeground(message.getForeground());
-        label.setFont(label.getFont().deriveFont(style, size));
+        label.setFont(label.getFont().deriveFont(style, (float) size));
         return label;
     }
 
-    private static JLabel createLinkLabel(final BannerMessage message) {
-        final JLabel link = createLabel(message.getLinkText(), message, Font.BOLD, 11F);
+    private JLabel createLinkLabel(final BannerMessage message) {
+        final JLabel link = createLabel(message.getLinkText(), message, Font.BOLD, fontSize);
         link.setName(LINK_NAME);
         final Map<TextAttribute, Object> attributes = new LinkedHashMap<>();
         attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);

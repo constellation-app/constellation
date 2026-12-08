@@ -36,6 +36,7 @@ import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertNotEquals;
@@ -88,7 +89,11 @@ public class BannerManagerNGTest {
     }
 
     private BannerManager manager(final BannerProvider... providers) {
-        return new BannerManager(List.of(providers), prefs);
+        return new BannerManager(List.of(providers), prefs, BannerManager.BASE_SYSTEM_FONT_SIZE);
+    }
+
+    private BannerManager managerWithFontSize(final int systemFontSize, final BannerProvider... providers) {
+        return new BannerManager(List.of(providers), prefs, systemFontSize);
     }
 
     private static List<String> rowIds(final Container rows) {
@@ -137,6 +142,78 @@ public class BannerManagerNGTest {
 
     private static Container row(final BannerManager manager, final int index) {
         return (Container) manager.getPanel().getComponent(index);
+    }
+
+    // ---- font size and row height ----
+
+    @Test
+    public void defaultFontSizeAndRowHeight() {
+        assertEquals(BannerManager.getBannerFontSize(12), 12);
+        assertEquals(BannerManager.getRowHeight(12), 16);
+        final BannerManager manager = manager();
+        assertEquals(manager.getFontSize(), 12);
+        assertEquals(manager.getRowHeight(), 16);
+    }
+
+    @Test
+    public void fontSize16GivesBannerFont14AndRows18() {
+        assertEquals(BannerManager.getBannerFontSize(16), 14);
+        assertEquals(BannerManager.getRowHeight(14), 18);
+        final BannerManager manager = managerWithFontSize(16);
+        assertEquals(manager.getFontSize(), 14);
+        assertEquals(manager.getRowHeight(), 18);
+    }
+
+    @Test
+    public void bannerFontGrowsOnePointForEveryTwoPoints() {
+        assertEquals(BannerManager.getBannerFontSize(13), 12);
+        assertEquals(BannerManager.getBannerFontSize(14), 13);
+        assertEquals(BannerManager.getBannerFontSize(15), 13);
+        assertEquals(BannerManager.getBannerFontSize(18), 15);
+        assertEquals(BannerManager.getBannerFontSize(20), 16);
+        assertEquals(BannerManager.getBannerFontSize(24), 18);
+    }
+
+    @Test
+    public void bannerFontShrinksForSmallerFontSizes() {
+        assertEquals(BannerManager.getBannerFontSize(11), 12);
+        assertEquals(BannerManager.getBannerFontSize(10), 11);
+        assertEquals(BannerManager.getBannerFontSize(8), 10);
+        assertTrue(BannerManager.getBannerFontSize(-100) >= 1);
+    }
+
+    @Test
+    public void systemFontSizeComesFromFontsizeOption() {
+        final Object original = UIManager.get("customFontSize");
+        try {
+            UIManager.put("customFontSize", null);
+            assertEquals(BannerManager.getSystemFontSize(), BannerManager.BASE_SYSTEM_FONT_SIZE);
+            UIManager.put("customFontSize", 16);
+            assertEquals(BannerManager.getSystemFontSize(), 16);
+            assertEquals(new BannerManager(List.of(), prefs).getRowHeight(), 18, "the --fontsize option is used by default");
+            UIManager.put("customFontSize", "not a number");
+            assertEquals(BannerManager.getSystemFontSize(), BannerManager.BASE_SYSTEM_FONT_SIZE);
+        } finally {
+            UIManager.put("customFontSize", original);
+        }
+    }
+
+    @Test
+    public void rowsAndTextUseScaledSizes() {
+        final BannerManager manager = managerWithFontSize(16, provider(List.of(new BannerMessage("l", "Issue found, see details", null, null, 5,
+                URI.create("https://example.com/issue"), "details"), message("b", 5), message("c", 5), message("d", 5))));
+        manager.refresh();
+        assertEquals(manager.getBannerHeight(), 54, "three rows of 18px");
+        for (int i = 0; i < 3; i++) {
+            assertEquals(row(manager, i).getPreferredSize().height, 18);
+        }
+        for (final String name : List.of(BannerManager.LINK_NAME, BannerManager.DISMISS_NAME)) {
+            assertEquals(find(row(manager, 0), name).getFont().getSize(), 14, name);
+        }
+        assertEquals(find(row(manager, 2), BannerManager.MORE_NAME).getFont().getSize(), 14);
+        for (final Component c : ((Container) row(manager, 1).getComponent(0)).getComponents()) {
+            assertEquals(c.getFont().getSize(), 14, "message text");
+        }
     }
 
     // ---- choosing and ordering ----
@@ -492,9 +569,18 @@ public class BannerManagerNGTest {
 
     @Test
     public void bannerSitsBelowMenuBarAboveContent() throws Exception {
+        checkLayout(BannerManager.BASE_SYSTEM_FONT_SIZE, 16);
+    }
+
+    @Test
+    public void bannerLayoutWithLargerFontSize() throws Exception {
+        checkLayout(16, 18);
+    }
+
+    private void checkLayout(final int systemFontSize, final int rowHeight) throws Exception {
         requireDisplay();
         final List<BannerMessage> current = new ArrayList<>(messages(3));
-        final BannerManager manager = manager(() -> List.copyOf(current));
+        final BannerManager manager = managerWithFontSize(systemFontSize, () -> List.copyOf(current));
         runOnEdt(() -> {
             final JFrame frame = createFrame(manager);
             try {
@@ -502,15 +588,15 @@ public class BannerManagerNGTest {
                 final int menuHeight = frame.getJMenuBar().getHeight();
                 assertEquals(frame.getJMenuBar().getY(), 0, "menu bar is left where it was");
                 assertEquals(manager.getPanel().getY(), menuHeight, "banner sits directly below the menu bar");
-                assertEquals(manager.getPanel().getHeight(), 48, "three rows of 16px");
+                assertEquals(manager.getPanel().getHeight(), 3 * rowHeight, "three rows");
                 assertEquals(manager.getPanel().getWidth(), frame.getRootPane().getWidth(), "banner is the full width");
-                assertEquals(frame.getContentPane().getY(), menuHeight + 48, "content starts below the banner");
+                assertEquals(frame.getContentPane().getY(), menuHeight + 3 * rowHeight, "content starts below the banner");
                 assertEquals(frame.getContentPane().getY() + frame.getContentPane().getHeight(), frame.getRootPane().getHeight());
 
                 // rows are stacked one under the other
                 for (int i = 0; i < 3; i++) {
-                    assertEquals(manager.getPanel().getComponent(i).getY(), i * BannerManager.ROW_HEIGHT);
-                    assertEquals(manager.getPanel().getComponent(i).getHeight(), BannerManager.ROW_HEIGHT);
+                    assertEquals(manager.getPanel().getComponent(i).getY(), i * rowHeight);
+                    assertEquals(manager.getPanel().getComponent(i).getHeight(), rowHeight);
                 }
 
                 current.clear();

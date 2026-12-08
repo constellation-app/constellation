@@ -218,6 +218,10 @@ public final class ApplicationPreferenceKeys {
      * </ul>
      * Both sets are shown together by default. With {@code -J-D}{@value #COMBINED_ANNOUNCEMENTS_PROPERTY}{@code =false},
      * only the admin announcements are shown when there are any.
+     * <p>
+     * Development builds show announcements for every version. For testing,
+     * {@code -J-D}{@value #ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY}{@code =3.6.1} makes a development build show the
+     * announcements that version would see.
      */
     public static final String ANNOUNCEMENTS_ENABLED = "announcementsEnabled";
     public static final boolean ANNOUNCEMENTS_ENABLED_DEFAULT = true;
@@ -226,6 +230,7 @@ public final class ApplicationPreferenceKeys {
     public static final String DEFAULT_ANNOUNCEMENTS_URL_PROPERTY = "constellation.default.announcements.url";
     public static final String ADMIN_ANNOUNCEMENTS_URL_PROPERTY = "constellation.admin.announcements.url";
     public static final String COMBINED_ANNOUNCEMENTS_PROPERTY = "constellation.combined.announcements";
+    public static final String ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY = "constellation.announcements.devTestVersion";
 
     /**
      * The default URL for general announcements: {@value #DEFAULT_ANNOUNCEMENTS_URL_PROPERTY} if set, otherwise
@@ -278,6 +283,18 @@ public final class ApplicationPreferenceKeys {
     public static boolean isCombinedAnnouncements() {
         final String value = System.getProperty(COMBINED_ANNOUNCEMENTS_PROPERTY);
         return value == null || !"false".equalsIgnoreCase(value.trim());
+    }
+
+    /**
+     * The version a development build should be treated as when choosing announcements, set with
+     * {@value #ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY}. Only used by development builds; release builds always use
+     * their own version.
+     *
+     * @return The version to test with, or null if not set.
+     */
+    public static String getAnnouncementsDevTestVersion() {
+        final String value = System.getProperty(ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY);
+        return value == null || value.isBlank() ? null : value.trim();
     }
 
     private ApplicationPreferenceKeys() {

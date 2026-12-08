@@ -43,6 +43,7 @@ public class ApplicationPreferenceKeysAnnouncementsNGTest {
         System.clearProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY);
         System.clearProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY);
         System.clearProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY);
     }
 
     @BeforeMethod
@@ -163,5 +164,25 @@ public class ApplicationPreferenceKeysAnnouncementsNGTest {
         assertTrue(ApplicationPreferenceKeys.isCombinedAnnouncements());
         System.setProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY, "no thanks");
         assertTrue(ApplicationPreferenceKeys.isCombinedAnnouncements());
+    }
+
+    // ---- dev test version ----
+
+    @Test
+    public void noDevTestVersionByDefault() {
+        assertNull(ApplicationPreferenceKeys.getAnnouncementsDevTestVersion());
+    }
+
+    @Test
+    public void devTestVersionFromConf() {
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, " 3.6.1 ");
+        assertEquals(ApplicationPreferenceKeys.getAnnouncementsDevTestVersion(), "3.6.1");
+        assertEquals(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, "constellation.announcements.devTestVersion");
+    }
+
+    @Test
+    public void blankDevTestVersionIsIgnored() {
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, "  ");
+        assertNull(ApplicationPreferenceKeys.getAnnouncementsDevTestVersion());
     }
 }

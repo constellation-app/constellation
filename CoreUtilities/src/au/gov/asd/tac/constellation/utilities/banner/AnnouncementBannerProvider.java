@@ -97,7 +97,7 @@ import org.openide.util.lookup.ServiceProvider;
  * <li>{@code startDate} and {@code endDate} (yyyy-mm-dd, inclusive) limit when the announcement is shown.</li>
  * <li>{@code startVersion} and {@code endVersion} (inclusive) limit which versions show the announcement. Versions
  * are compared using the parts given, so an {@code endVersion} of 3.8 includes 3.8.2. Development builds show every
- * announcement.</li>
+ * announcement, unless {@code -J-Dconstellation.announcements.devTestVersion=...} gives a version to test with.</li>
  * </ul>
  * An announcement with an invalid date or version is not shown.
  *
@@ -223,7 +223,8 @@ public class AnnouncementBannerProvider implements BannerProvider {
 
     private List<BannerMessage> loadFrom(final String url) {
         try {
-            return parse(fetcher.fetch(url), today.get(), version.get());
+            return parse(fetcher.fetch(url), today.get(),
+                    getEffectiveVersion(version.get(), ApplicationPreferenceKeys.getAnnouncementsDevTestVersion()));
         } catch (final IOException | RuntimeException ex) {
             LOGGER.log(Level.INFO, "Unable to load announcements from {0}: {1}", new Object[]{url, ex.getMessage()});
             return Collections.emptyList();
@@ -395,6 +396,27 @@ public class AnnouncementBannerProvider implements BannerProvider {
         }
         return (start == null || compareVersions(current, start) >= 0)
                 && (end == null || compareVersions(current, end) <= 0);
+    }
+
+    /**
+     * The version to choose announcements for. Release builds use their own version. Development builds (no release
+     * version) use the dev test version if one is set, so the announcements for that version can be tested; otherwise
+     * they keep no version, which shows every announcement.
+     *
+     * @param applicationVersion The running application version, e.g. v3.5.0, or "(under development)".
+     * @param devTestVersion The version set with {@code constellation.announcements.devTestVersion}, or null.
+     * @return The version to compare announcements with.
+     */
+    static String getEffectiveVersion(final String applicationVersion, final String devTestVersion) {
+        final boolean releaseBuild = applicationVersion != null && parseVersion(applicationVersion) != null;
+        if (releaseBuild || devTestVersion == null || devTestVersion.isBlank()) {
+            return applicationVersion;
+        }
+        if (parseVersion(devTestVersion) == null) {
+            LOGGER.log(Level.WARNING, "Ignoring invalid announcements dev test version: {0}", devTestVersion);
+            return applicationVersion;
+        }
+        return devTestVersion.trim();
     }
 
     /**

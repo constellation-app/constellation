@@ -87,6 +87,7 @@ public class AnnouncementBannerProviderNGTest {
         System.clearProperty(ApplicationPreferenceKeys.DEFAULT_ANNOUNCEMENTS_URL_PROPERTY);
         System.clearProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY);
         System.clearProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY);
+        System.clearProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY);
     }
 
     @BeforeMethod
@@ -400,6 +401,67 @@ public class AnnouncementBannerProviderNGTest {
         assertEquals(ids(provider().load()), List.of("new"));
         version = "v2.9.0";
         assertEquals(ids(provider().load()), List.of("old"));
+    }
+
+    // ---- dev test version ----
+
+    private static final String DEV_BUILD = "(under development)";
+    private static final String VERSIONED_FILE = "[{\"id\": \"old\", \"message\": \"old\", \"endVersion\": \"3.0\"},"
+            + " {\"id\": \"new\", \"message\": \"new\", \"startVersion\": \"3.5\"},"
+            + " {\"id\": \"all\", \"message\": \"all\"}]";
+
+    @Test
+    public void devBuildWithoutTestVersionShowsEverything() {
+        files.put(GENERAL_URL, VERSIONED_FILE);
+        version = DEV_BUILD;
+        assertEquals(ids(provider().load()), List.of("old", "new", "all"));
+    }
+
+    @Test
+    public void devBuildUsesTestVersion() {
+        files.put(GENERAL_URL, VERSIONED_FILE);
+        version = DEV_BUILD;
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, "3.6.1");
+        assertEquals(ids(provider().load()), List.of("new", "all"));
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, " v2.9.0 ");
+        assertEquals(ids(provider().load()), List.of("old", "all"));
+    }
+
+    @Test
+    public void devTestVersionAppliesToAdminAnnouncementsToo() {
+        files.put(ADMIN_URL, VERSIONED_FILE);
+        System.setProperty(ApplicationPreferenceKeys.ADMIN_ANNOUNCEMENTS_URL_PROPERTY, ADMIN_URL);
+        System.setProperty(ApplicationPreferenceKeys.COMBINED_ANNOUNCEMENTS_PROPERTY, "false");
+        version = DEV_BUILD;
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, "3.6.1");
+        assertEquals(ids(provider().load()), List.of("new", "all"));
+    }
+
+    @Test
+    public void releaseBuildIgnoresTestVersion() {
+        files.put(GENERAL_URL, VERSIONED_FILE);
+        version = "v3.6.1";
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, "2.9.0");
+        assertEquals(ids(provider().load()), List.of("new", "all"));
+    }
+
+    @Test
+    public void invalidTestVersionShowsEverything() {
+        files.put(GENERAL_URL, VERSIONED_FILE);
+        version = DEV_BUILD;
+        System.setProperty(ApplicationPreferenceKeys.ANNOUNCEMENTS_DEV_TEST_VERSION_PROPERTY, "latest");
+        assertEquals(ids(provider().load()), List.of("old", "new", "all"));
+    }
+
+    @Test
+    public void effectiveVersion() {
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion("v3.6.1", null), "v3.6.1");
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion("v3.6.1", "2.0"), "v3.6.1", "release builds keep their version");
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion(DEV_BUILD, null), DEV_BUILD);
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion(DEV_BUILD, "  "), DEV_BUILD);
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion(DEV_BUILD, " 3.7.0 "), "3.7.0");
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion(null, "3.7.0"), "3.7.0", "unknown version counts as a dev build");
+        assertEquals(AnnouncementBannerProvider.getEffectiveVersion(DEV_BUILD, "latest"), DEV_BUILD);
     }
 
     // ---- links ----

@@ -2,10 +2,12 @@
 
 ## Changes in December 2026
 -   Added announcement banners below the main window's title/menu bar. Announcements are read from JSON files and
-    shown as 16px rows in priority order (1 at the top), up to 3 rows. When there are more, the third row ends with an
+    shown as rows in priority order (1 at the top), up to 3 rows. When there are more, the third row ends with an
     ellipsis that opens a window listing the rest. Each announcement can set its colours, a priority (priority 1
     cannot be dismissed), `startDate`/`endDate`, `startVersion`/`endVersion`, and a `link` with `linkText` so only
     that part of the message is underlined and opens in the default web browser.
+-   The banner text is 12pt in 16px rows, and grows with the application font size (`--fontsize`): 1pt for every 2pt
+    of increase, with rows 4px taller than the text (e.g. `--fontsize 16` gives 14pt text in 18px rows).
 -   General announcements are read from `announcements.json` at the root of the Constellation repository on GitHub.
     They are on by default and users can turn them off or change the URL in
     Setup > Options > Constellation > Application > Announcements. Builds can change the default URL with
@@ -14,6 +16,8 @@
     announcements are always shown and are combined with the general announcements unless
     `-J-Dconstellation.combined.announcements=false` is set, in which case only the admin announcements are shown
     (falling back to the general announcements if the admin file is empty or cannot be read).
+-   Development builds show announcements for every version. To test what a particular version will see, run a
+    development build with `-J-Dconstellation.announcements.devTestVersion={version}`.
 -   Added `BannerProvider` and `BannerMessage` in `au.gov.asd.tac.constellation.utilities.banner` so other modules can
     show banner messages by registering a `BannerProvider` with `@ServiceProvider`.
 
