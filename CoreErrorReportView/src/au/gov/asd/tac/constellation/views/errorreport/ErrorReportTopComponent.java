@@ -74,11 +74,9 @@ import org.openide.util.NbBundle;
 import org.openide.windows.TopComponent;
 
 /**
+ * The ErrorReportTopComponent provides the UI for the entire error report.
  *
  * @author OrionsGuardian
- */
-/**
- * The ErrorReportTopComponent provides the UI for the entire error report.
  */
 @TopComponent.Description(
         preferredID = "ErrorReportTopComponent",
@@ -167,7 +165,7 @@ public class ErrorReportTopComponent extends JavaFxTopComponent<BorderPane> {
     private boolean iconFlashing = false;
     private boolean alertStateActive = true;
 
-    private AtomicBoolean updateInProgress = new AtomicBoolean(false);
+    private final AtomicBoolean updateInProgress = new AtomicBoolean(false);
 
     private Image alertIcon = null;
     private Image defaultIcon = null;

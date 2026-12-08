@@ -92,7 +92,7 @@ public class NewNotePane {
     private boolean markdownSelected = false;
     private static String userChosenColour;
 
-    private BooleanProperty inEditMode = new SimpleBooleanProperty(false);
+    private final BooleanProperty inEditMode = new SimpleBooleanProperty(false);
 
     private final Button addButton = new Button("Add Note");
     private final Button cancelButton = new Button("Cancel");

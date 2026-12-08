@@ -985,7 +985,7 @@ public class MapViewTileRenderer extends PApplet {
      */
     private static final class Counter {
 
-        private String name;
+        private final String name;
         private int count;
 
         public Counter(final String name) {

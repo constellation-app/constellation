@@ -40,7 +40,7 @@ public class ColorCriteriaPanel extends AdvancedCriteriaBorderPane {
 
     private final ColorPicker colorPicker = new ColorPicker();
     private final Rectangle colorRectangle = new Rectangle();
-    private ComboBox<ConstellationColor> colorComboPicker;
+    private final ComboBox<ConstellationColor> colorComboPicker;
 
     public ColorCriteriaPanel(final AdvancedFindTab parentComponent, final String type, final GraphElementType graphElementType) {
         super(parentComponent, type, graphElementType);

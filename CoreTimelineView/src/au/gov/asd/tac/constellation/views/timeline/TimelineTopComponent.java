@@ -117,7 +117,7 @@ public final class TimelineTopComponent extends AbstractTopComponent implements 
     private GraphNode graphNode = null;
     private final Lookup.Result<GraphNode> result;
     private TimelineState state;
-    private JFXPanel container = new JFXPanel();
+    private final JFXPanel container = new JFXPanel();
     private TimelinePanel timelinePanel;
     private OverviewPanel overviewPanel;
     private SplitPane splitPane;

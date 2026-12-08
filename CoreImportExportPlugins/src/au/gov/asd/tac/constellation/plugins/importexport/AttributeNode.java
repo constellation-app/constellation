@@ -67,7 +67,7 @@ public final class AttributeNode extends Label implements Comparable<AttributeNo
     private final MenuItem deleteMenu = new MenuItem("Delete");
     private final MenuItem setDefaultMenuItem = new MenuItem("Set Default Value...");
 
-    private Map<String, PluginParameters> recentTranslatorParameters = new HashMap<>();
+    private final Map<String, PluginParameters> recentTranslatorParameters = new HashMap<>();
     private AttributeTranslator translator = AttributeTranslator.getTranslators().get(0);
     private ImportTableColumn column;
     private PluginParameters translatorParameters;

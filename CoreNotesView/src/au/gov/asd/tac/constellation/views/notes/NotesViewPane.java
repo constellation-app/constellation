@@ -114,7 +114,7 @@ public class NotesViewPane extends BorderPane {
     private final ObservableList<String> availableFilters;
     private final List<String> selectedFilters;
     private final MultiChoiceInputField<String> filterSelectionMultiChoiceInput;
-    private MultiChoiceInputField<String> autoFilterCheckComboBox;
+    private final MultiChoiceInputField<String> autoFilterCheckComboBox;
     private boolean isSelectedFiltersUpdating = false;
     private boolean isAutoSelectedFiltersUpdating = false;
 

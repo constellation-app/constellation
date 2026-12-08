@@ -41,7 +41,7 @@ public class MarkdownTree {
 
     private boolean markdownEnabled = true;
 
-    private String rawString;
+    private final String rawString;
 
     // The different markdown syntax patterns supported
     private static final Pattern HEADING_PATTERN = Pattern.compile("#{1,6}\\s([^\\n]+)", Pattern.UNICODE_CHARACTER_CLASS);

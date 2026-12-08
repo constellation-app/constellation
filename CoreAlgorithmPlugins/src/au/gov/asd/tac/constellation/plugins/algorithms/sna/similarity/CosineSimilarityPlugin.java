@@ -188,7 +188,7 @@ public class CosineSimilarityPlugin extends SimpleEditPlugin {
 
         private final int vertexId;
         private final MutableIntIntMap neighbourWeightsMap;
-        private BitSet neighbours;
+        private final BitSet neighbours;
         private final boolean selected;
         private float magnitude;
         private boolean recalculateMagnitude = true;

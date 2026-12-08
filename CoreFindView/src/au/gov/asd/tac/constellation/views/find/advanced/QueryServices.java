@@ -58,8 +58,8 @@ public class QueryServices {
     private static final int AVAILABLE_THREADS = Math.max(1, (Runtime.getRuntime().availableProcessors() - 1));
     private static final int MAX_THRESHOLD = 10000; // The maximum number of items to assign each thread (until we don't have enough threads anyway).
     private static final String SELECTED = "selected";
-    private Graph graph;
-    private List<FindResult> findResults = new ArrayList<>();
+    private final Graph graph;
+    private final List<FindResult> findResults = new ArrayList<>();
     
     private static final String THREAD_INTERRUPTED = "Thread was interrupted";
 

@@ -55,7 +55,7 @@ public final class ZonedDateTimeAxis extends Axis<ZonedDateTime> {
     private ZonedDateTime minZonedDateTime;
     private ZonedDateTime maxZonedDateTime;
 
-    private ObjectProperty<ZonedDateTime> lowerBound = new ObjectPropertyBase<ZonedDateTime>() {
+    private final ObjectProperty<ZonedDateTime> lowerBound = new ObjectPropertyBase<ZonedDateTime>() {
         @Override
         protected void invalidated() {
             if (!isAutoRanging()) {
@@ -75,7 +75,7 @@ public final class ZonedDateTimeAxis extends Axis<ZonedDateTime> {
         }
     };
 
-    private ObjectProperty<ZonedDateTime> upperBound = new ObjectPropertyBase<ZonedDateTime>() {
+    private final ObjectProperty<ZonedDateTime> upperBound = new ObjectPropertyBase<ZonedDateTime>() {
         @Override
         protected void invalidated() {
             if (!isAutoRanging()) {

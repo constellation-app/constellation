@@ -67,7 +67,7 @@ public final class WordCloudTopComponent extends JavaFxTopComponent<WordCloudPan
 
     private final JFXPanel panel = new JFXPanel();
     private final WordCloudController controller;
-    private WordCloudPane wordCloudPane;
+    private final WordCloudPane wordCloudPane;
     private static final int PREF_WIDTH = 500;
     private static final int PREF_HEIGHT = 950;
     private Graph graph = null;

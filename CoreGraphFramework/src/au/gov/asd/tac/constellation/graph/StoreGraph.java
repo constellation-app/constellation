@@ -103,9 +103,9 @@ public class StoreGraph extends LockingTarget implements GraphWriteMethods, Seri
     private final ElementKeySet[] primaryKeyIndices;
     private final String id;
     private final Schema schema;
-    private ElementList[] removedFromKeys = new ElementList[GraphElementType.values().length];
+    private final ElementList[] removedFromKeys = new ElementList[GraphElementType.values().length];
     private GraphElementMerger graphElementMerger;
-    private NativeValue oldValue = new NativeValue();
+    private final NativeValue oldValue = new NativeValue();
     private GraphEdit graphEdit;
 
     // For cleaning up object for garbage collection. Replaced finalize

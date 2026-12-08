@@ -94,7 +94,7 @@ public final class RunPane extends BorderPane implements KeyListener {
     private Point2D draggingOffset;
     private AttributeNode draggingAttributeNode;
     private ImportTableColumn mouseOverColumn;
-    private Rectangle columnRectangle = new Rectangle();
+    private final Rectangle columnRectangle = new Rectangle();
     private int attributeCount = 0;
 
     private final TextField filterField;

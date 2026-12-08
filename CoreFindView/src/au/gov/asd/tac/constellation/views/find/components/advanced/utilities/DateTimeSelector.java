@@ -53,7 +53,7 @@ public class DateTimeSelector extends Stage {
     private final HBox spinnerHbox = new HBox();
     private final VBox vbox = new VBox();
 
-    private DatePicker datePicker = new DatePicker();
+    private final DatePicker datePicker = new DatePicker();
     private Spinner<Integer> hourSpinner = new Spinner<>();
     private Spinner<Integer> minSpinner = new Spinner<>();
     private Spinner<Integer> secSpinner = new Spinner<>();

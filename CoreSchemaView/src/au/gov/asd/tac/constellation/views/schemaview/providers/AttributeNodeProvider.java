@@ -79,7 +79,7 @@ public class AttributeNodeProvider implements SchemaViewNodeProvider, GraphManag
     private final Label schemaLabel;
     private final TableView<AttributeEntry> table;
     private final ObservableList<AttributeEntry> attributeInfo;
-    private HBox schemaLabelAndHelp;
+    private final HBox schemaLabelAndHelp;
 
     public AttributeNodeProvider() {
         schemaLabel = new Label(SeparatorConstants.HYPHEN);

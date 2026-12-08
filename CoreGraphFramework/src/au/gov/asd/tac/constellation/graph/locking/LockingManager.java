@@ -207,7 +207,7 @@ public class LockingManager<T extends LockingTarget> implements Serializable {
 
         private List<LockingEdit> followingChildren = null;
 
-        private UndoGraphEdit graphEdit = new UndoGraphEdit();
+        private final UndoGraphEdit graphEdit = new UndoGraphEdit();
 
         private void finished() {
             graphEdit.finish();

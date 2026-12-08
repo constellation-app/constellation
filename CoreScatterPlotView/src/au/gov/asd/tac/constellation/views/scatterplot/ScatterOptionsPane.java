@@ -83,7 +83,7 @@ public class ScatterOptionsPane extends BorderPane {
     private final ToggleButton logarithmicAxisY;
     private final Button helpButton;
 
-    private Callback<ListView<Attribute>, ListCell<Attribute>> cellFactory;
+    private final Callback<ListView<Attribute>, ListCell<Attribute>> cellFactory;
     private boolean isUpdating = false;
 
     public ScatterOptionsPane(final ScatterPlotPane parent) {

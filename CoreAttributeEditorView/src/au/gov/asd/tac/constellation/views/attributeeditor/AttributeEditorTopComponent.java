@@ -102,7 +102,7 @@ public final class AttributeEditorTopComponent extends JavaFxTopComponent<Attrib
     private AttributeReader reader;
     private long latestGraphChangeID = 0;
     private final Preferences prefs = NbPreferences.forModule(AttributePreferenceKey.class);
-    private LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
     private Thread refreshThread;
     private static final boolean DARK_MODE = JavafxStyleManager.isDarkTheme();
 

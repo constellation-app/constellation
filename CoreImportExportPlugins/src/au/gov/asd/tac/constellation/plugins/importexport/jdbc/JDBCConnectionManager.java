@@ -37,9 +37,9 @@ public class JDBCConnectionManager {
 
     static JDBCConnectionManager connectionManager = null;
 
-    private Map<String, JDBCConnection> connectionMap = new HashMap<>();
-    private SQLiteDBManager sql;
-    private File driversDir;
+    private final Map<String, JDBCConnection> connectionMap = new HashMap<>();
+    private final SQLiteDBManager sql;
+    private final File driversDir;
 
     private static final String ACTION_JDBC_IMPORT = "JDBC Import";
 

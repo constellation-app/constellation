@@ -109,7 +109,7 @@ public class SaveAsAction extends AbstractAction implements ContextAwareAction {
      * @since 6.3
      * @author S. Aubrecht
      */
-    private Lookup context;
+    private final Lookup context;
     private Lookup.Result<SaveAsCapable> lkpInfo;
     private boolean isGlobal = false;
     private boolean isDirty = true;

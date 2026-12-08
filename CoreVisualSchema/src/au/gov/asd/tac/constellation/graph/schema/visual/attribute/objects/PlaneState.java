@@ -32,7 +32,7 @@ public final class PlaneState {
      */
     public static final String ATTRIBUTE_NAME = "planes";
 
-    private ArrayList<Plane> planes;
+    private final List<Plane> planes;
     private boolean visibilityUpdate;
 
     public PlaneState() {

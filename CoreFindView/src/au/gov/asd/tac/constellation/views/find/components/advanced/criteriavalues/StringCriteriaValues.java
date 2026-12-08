@@ -29,9 +29,9 @@ import java.util.Objects;
 public class StringCriteriaValues extends FindCriteriaValues {
 
     private String text;
-    private List<String> textList = new ArrayList<>();
-    private boolean ignoreCase;
-    private boolean useList;
+    private final List<String> textList = new ArrayList<>();
+    private final boolean ignoreCase;
+    private final boolean useList;
 
     // first contsructor takes one text value
     public StringCriteriaValues(final String attributeType, final String attribute, final String filter, final String text, final boolean ignoreCase, final boolean useList) {

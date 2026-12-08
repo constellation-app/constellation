@@ -57,7 +57,7 @@ public class HashmodPanel extends javax.swing.JPanel {
     private String hashmodCSVFileStr = "";
     private boolean isChainedHashmods = false;
     private int numChainedHashmods = 0;
-    private Hashmod[] chainedHashmods = new Hashmod[10];
+    private final Hashmod[] chainedHashmods = new Hashmod[10];
 
     /**
      * Creates new form HashmodPanel.

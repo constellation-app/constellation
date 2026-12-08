@@ -73,7 +73,7 @@ public final class AnalyticViewTopComponent extends JavaFxTopComponent<AnalyticV
     private final AnalyticViewController analyticController;
     private boolean suppressed = false;
     private String currentGraphId = StringUtils.EMPTY;
-    private LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
     private Thread refreshThread;
     private final Runnable refreshRunnable;
     private long latestGraphChangeID = 0;

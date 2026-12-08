@@ -70,7 +70,7 @@ public class NotesViewTopComponent extends JavaFxTopComponent<NotesViewPane> imp
     private static final Logger LOGGER = Logger.getLogger(NotesViewTopComponent.class.getName());
     private static final String NOTES_VIEW_GRAPH_CHANGED_THREAD_NAME = "Notes View Graph Changed Updater";
 
-    private LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
     private Thread refreshThread;
     private final Runnable refreshRunnable;
     private long latestGraphChangeID = 0;

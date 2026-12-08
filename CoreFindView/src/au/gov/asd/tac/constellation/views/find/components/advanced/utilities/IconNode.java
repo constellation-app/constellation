@@ -30,8 +30,8 @@ public class IconNode extends BorderPane {
 
     private final ImageView img = new ImageView();
 
-    private ConstellationIcon icon;
-    private String iconName;
+    private final ConstellationIcon icon;
+    private final String iconName;
 
     public IconNode(final ConstellationIcon icon) {
         this.icon = icon;
