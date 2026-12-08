@@ -38,12 +38,6 @@ The root nodes are determined by which node has the greatest sum of neighbours a
 - Split into Trees: The graph will be split into multiple subgraphs, each of which is a tree. If unchecked the whole graph will be treated as one big tree
 - Distance Between Layers: The distance between the different layers of the tree
 
-
-<figure style = "display: inline-block">
-    <img height=400 src="../ext/docs/CoreArrangementPlugins/resources/BeforeNewTreeArrangement with space.png" alt="TEST IAMGE DELETE" />
-    <figcaption>Remember to delete this</figcaption>
-</figure>
-
 **Example New Tree Arrangement:**
 
 <div style="text-align: center">
