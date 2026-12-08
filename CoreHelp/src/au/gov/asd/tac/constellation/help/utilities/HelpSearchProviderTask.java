@@ -54,10 +54,11 @@ public class HelpSearchProviderTask implements Runnable {
 
         // Find the value that matches the name of the quick search item
         for (final Map.Entry<String, String> entry : mappings.entrySet()) {
+            final String pageName = entry.getValue().substring(entry.getValue().lastIndexOf('\\') + 1);
             // Display the help page for that value, if not already found previously
-            if (entry.getValue().contains(helpPageName) && !alreadyOpened.contains(entry.getValue())) {
+            if (pageName.equals(helpPageName) && !alreadyOpened.contains(pageName)) {
                 new HelpCtx(entry.getKey()).display();
-                alreadyOpened.add(entry.getValue());
+                alreadyOpened.add(pageName);
             }
         }
     }

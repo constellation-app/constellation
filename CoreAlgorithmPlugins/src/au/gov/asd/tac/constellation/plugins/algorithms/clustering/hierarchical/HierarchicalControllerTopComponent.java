@@ -91,7 +91,7 @@ public final class HierarchicalControllerTopComponent extends SwingTopComponent<
     private static final String INFO_STRING = "%s clusters";
     private static final String TOGGLE_DISABLED = "Toggle Interactive: Disabled";
     private static final String TOGGLE_ENABLED = "Toggle Interactive: Enabled";
-    
+
     private GraphNode graphNode;
     private Graph graph;
     private HierarchicalState state;
@@ -99,7 +99,7 @@ public final class HierarchicalControllerTopComponent extends SwingTopComponent<
     private boolean interactivityPermitted = true;
 
     private NestedHierarchicalDisplayPanel dp = null;
-    
+
     public HierarchicalControllerTopComponent() {
         initComponents();
         initNestedDisplay();
@@ -143,7 +143,7 @@ public final class HierarchicalControllerTopComponent extends SwingTopComponent<
             }
         });
     }
-    
+
     @Override
     protected NestedHierarchicalDisplayPanel createContent() {
         return dp;
@@ -505,7 +505,7 @@ public final class HierarchicalControllerTopComponent extends SwingTopComponent<
         }
         setNode(null);
     }
-    
+
     @Override
     protected void handleNewGraph(final Graph graph) {
         if (graph != null) {
@@ -611,10 +611,10 @@ public final class HierarchicalControllerTopComponent extends SwingTopComponent<
         if (graph == null) {
             return;
         }
-        
+
         long smc;
         final long mc;
-        
+
         try (final ReadableGraph rg = graph.getReadableGraph()) {
             // Retrieve the COI state attribute, attribute mod counter, and structural mod counter from the graph
             final int stateAttr = ClusteringConcept.MetaAttribute.HIERARCHICAL_CLUSTERING_STATE.get(rg);
@@ -689,6 +689,11 @@ public final class HierarchicalControllerTopComponent extends SwingTopComponent<
         }
 
         setGroups(false);
+    }
+
+    @Override
+    protected String getDefaultModeName() {
+        return "output";
     }
 
     @PluginInfo(pluginType = PluginType.UPDATE, tags = {PluginTags.MODIFY})
