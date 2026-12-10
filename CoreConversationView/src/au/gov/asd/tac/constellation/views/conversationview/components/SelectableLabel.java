@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.components;
 
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
 import java.util.List;
@@ -42,7 +42,7 @@ public class SelectableLabel extends Label {
      * @param contextMenuItems a list of menu items to add to the context menu
      * of the label. This can be null.
      */
-    public SelectableLabel(final String text, boolean wrapText, String style, final TooltipPane tipsPane, final List<MenuItem> contextMenuItems) {
+    public SelectableLabel(final String text, boolean wrapText, final String style, final TooltipPane tipsPane, final List<MenuItem> contextMenuItems) {
         getStyleClass().add("selectable-label");
         setText(StringUtils.defaultString(text));
         setWrapText(wrapText);

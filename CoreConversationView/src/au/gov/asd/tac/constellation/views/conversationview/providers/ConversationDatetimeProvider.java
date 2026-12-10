@@ -13,52 +13,51 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.TemporalConcept;
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TemporalFormatting;
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.SelectableLabel;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
+import java.util.Collection;
+import java.util.Objects;
 import javafx.scene.layout.Region;
 import javax.swing.SwingUtilities;
 
 /**
- * The DefaultConversationDatetimeProvider simply creates a datetime for a
+ * A ConversationDatetimeProvider provides datetimes for a bubble based on the
+ * properties of the message. The Provider simply creates a datetime for a
  * bubble based on the datetime attribute of a transaction.
  *
  * @author sirius
  */
-public class DefaultConversationDatetimeProvider implements ConversationDatetimeProvider {
-
-    @Override
-    public void updateDatetimes(final GraphReadMethods graph, final List<ConversationMessage> messages) {
+public class ConversationDatetimeProvider {
+    
+    public void updateDatetimes(final GraphReadMethods graph, final Collection<ConversationMessage> messages) {
         assert !SwingUtilities.isEventDispatchThread();
         if (messages.isEmpty()) {
             return; // No messages means nothing to do.
         }
         final int datetimeAttribute = TemporalConcept.TransactionAttribute.DATETIME.get(graph);
         if (datetimeAttribute == Graph.NOT_FOUND) {
-            for (ConversationMessage message : messages) {
+            for (final ConversationMessage message : messages) {
                 message.setDatetime(null);
             }
         } else {
             for (final ConversationMessage message : messages) {
                 final ZonedDateTime dateTime = (ZonedDateTime) graph.getObjectValue(datetimeAttribute, message.getTransaction());
-                if (dateTime == null) {
-                    message.setDatetime(null);
-                } else {
-                    message.setDatetime(new DefaultConversationDatetime(dateTime, TemporalFormatting.ZONED_DATE_TIME_FORMATTER));
-                }
+                message.setDatetime(dateTime == null ? null : new DefaultConversationDatetime(dateTime, TemporalFormatting.ZONED_DATE_TIME_FORMATTER));
             }
         }
 
     }
 
-    private static class DefaultConversationDatetime implements ConversationDatetime {
+    protected static class DefaultConversationDatetime implements ConversationDatetime {
 
         private final ZonedDateTime date;
         private final DateTimeFormatter formatter;
@@ -89,5 +88,28 @@ public class DefaultConversationDatetimeProvider implements ConversationDatetime
         public int compareTo(final ConversationDatetime o) {
             return date.compareTo(((DefaultConversationDatetime) o).date);
         }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 13 * hash + Objects.hashCode(this.date);
+            hash = 13 * hash + Objects.hashCode(this.formatter);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final DefaultConversationDatetime other = (DefaultConversationDatetime) obj;
+            return Objects.equals(this.date, other.date)
+                    && Objects.equals(this.formatter, other.formatter);
+        }
+        
     }
 }
