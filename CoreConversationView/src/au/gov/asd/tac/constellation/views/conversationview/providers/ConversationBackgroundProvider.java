@@ -32,7 +32,7 @@ import java.time.temporal.ChronoField;
 public class ConversationBackgroundProvider {
     
     public void updateMessageBackgrounds(final Iterable<ConversationMessage> messages) {
-        final String[] colors = new String[]{"transparent", JavafxStyleManager.isDarkTheme() ? "rgb(60, 60, 60)" : "rgb(200, 200, 200)"};
+        final String[] colors = {"transparent", JavafxStyleManager.isDarkTheme() ? "rgb(60, 60, 60)" : "rgb(200, 200, 200)"};
         int currentColor = 1;
         int currentDay = -1;
 
