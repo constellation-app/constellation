@@ -59,7 +59,6 @@ public class ConversationState {
     }
 
     public ConversationState(final ConversationState original) {
-
         if (original == null) {
             this.hiddenContributionProviders = new HashSet<>();
             this.senderAttributes = new ArrayList<>();
@@ -79,18 +78,15 @@ public class ConversationState {
 
     @Override
     public boolean equals(final Object o) {
-        if (o == null) {
+        if (o == null || getClass() != o.getClass()) {
             return false;
         }
         if (o == this) {
             return true;
         }
-        if (this.getClass() == o.getClass()) {
-            final ConversationState cs = (ConversationState) o;
-            return hiddenContributionProviders.equals(cs.hiddenContributionProviders)
-                    && senderAttributes.equals(cs.senderAttributes);
-        }
-        return false;
+        final ConversationState cs = (ConversationState) o;
+        return hiddenContributionProviders.equals(cs.hiddenContributionProviders)
+                && senderAttributes.equals(cs.senderAttributes);
     }
 
     @Override

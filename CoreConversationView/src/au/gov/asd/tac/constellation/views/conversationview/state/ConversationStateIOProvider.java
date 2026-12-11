@@ -25,7 +25,6 @@ import au.gov.asd.tac.constellation.utilities.datastructure.ImmutableObjectCache
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
-import java.util.Iterator;
 import java.util.Map;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -50,25 +49,23 @@ public class ConversationStateIOProvider extends AbstractGraphIOProvider {
     public void readObject(final int attributeId, final int elementId, final JsonNode jnode, final GraphWriteMethods graph, 
             final Map<Integer, Integer> vertexMap, final Map<Integer, Integer> transactionMap, final GraphByteReader byteReader, 
             final ImmutableObjectCache cache) throws IOException {
-        if (!jnode.isNull()) {
-            final ConversationState state = new ConversationState();
-
-            JsonNode hiddenContributionProvidersArray = jnode.get(HIDDEN_CONTRIBUTION_PROVIDERS_TAG);
-            Iterator<JsonNode> hiddenContributionProviderIterator = hiddenContributionProvidersArray.iterator();
-            while (hiddenContributionProviderIterator.hasNext()) {
-                JsonNode hiddenContributionProvider = hiddenContributionProviderIterator.next();
-                state.getHiddenContributionProviders().add(hiddenContributionProvider.asText());
-            }
-
-            JsonNode senderAttributesArray = jnode.get(SENDER_ATTRIBUTES_TAG);
-            Iterator<JsonNode> senderAttributesIterator = senderAttributesArray.iterator();
-            while (senderAttributesIterator.hasNext()) {
-                JsonNode senderAttribute = senderAttributesIterator.next();
-                state.getSenderAttributes().add(senderAttribute.asText());
-            }
-
-            graph.setObjectValue(attributeId, elementId, state);
+        if (jnode.isNull()) {
+            return;
         }
+        
+        final ConversationState state = new ConversationState();
+
+        final JsonNode hiddenContributionProvidersArray = jnode.get(HIDDEN_CONTRIBUTION_PROVIDERS_TAG);
+        for (final JsonNode hiddenContributionProvider : hiddenContributionProvidersArray) {
+            state.getHiddenContributionProviders().add(hiddenContributionProvider.asText());
+        }
+
+        final JsonNode senderAttributesArray = jnode.get(SENDER_ATTRIBUTES_TAG);
+        for (final JsonNode senderAttribute : senderAttributesArray) {
+            state.getSenderAttributes().add(senderAttribute.asText());
+        }
+
+        graph.setObjectValue(attributeId, elementId, state);
     }
 
     @Override
@@ -82,13 +79,13 @@ public class ConversationStateIOProvider extends AbstractGraphIOProvider {
                 jsonGenerator.writeObjectFieldStart(attribute.getName());
 
                 jsonGenerator.writeArrayFieldStart(HIDDEN_CONTRIBUTION_PROVIDERS_TAG);
-                for (String hiddenContributionProvider : state.getHiddenContributionProviders()) {
+                for (final String hiddenContributionProvider : state.getHiddenContributionProviders()) {
                     jsonGenerator.writeString(hiddenContributionProvider);
                 }
                 jsonGenerator.writeEndArray();
 
                 jsonGenerator.writeArrayFieldStart(SENDER_ATTRIBUTES_TAG);
-                for (String senderAttribute : state.getSenderAttributes()) {
+                for (final String senderAttribute : state.getSenderAttributes()) {
                     jsonGenerator.writeString(senderAttribute);
                 }
                 jsonGenerator.writeEndArray();

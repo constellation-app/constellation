@@ -13,20 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.listeners;
 
-import au.gov.asd.tac.constellation.graph.GraphReadMethods;
-import java.util.List;
+import java.util.Map;
 
 /**
- * The ConversationBackgroundProvider updates the background area on which a
- * bubble sits to provide more information about the bubble. The default
- * provider alternates the background color so that bubbles occurring on the
- * same day appear over the same color.
+ * A listener that is alerted each time the available ContributionProviders
+ * changes.
  *
  * @author sirius
  */
-public interface ConversationBackgroundProvider {
+@FunctionalInterface
+public interface ConversationContributionProviderListener {
 
-    public void updateMessageBackgrounds(final GraphReadMethods graph, final List<ConversationMessage> messages);
+    public void contributorsChanged(final Map<String, Boolean> contributors);
 }

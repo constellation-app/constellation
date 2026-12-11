@@ -1,5 +1,15 @@
 # Constellation Changes
 
+## Changes in November 2026
+-   Removed `SelectableIconLabel` which was unused.
+-   Removed `ConversationBackgroundProvider` interface and renamed `DefaultConversationBackgroundProvider` to `ConversationBackgroundProvider`.
+-   Removed `ConversationColor` interface and renamed `ConversationColorProvider.DefaultConstellationColor` to `ConversationColorProvider.ConstellationColor`.
+-   Removed `ConversationColorProvider` interface and renamed `DefaultConversationColorProvider` to `ConversationColorProvider`.
+-   Removed `ConversationDatetimeProvider` interface and renamed `DefaultConversationDatetimeProvider` to `ConversationDatetimeProvider`.
+-   Removed `ConversationMessageProvider` interface and renamed `DefaultConversationMessageProvider` to `ConversationMessageProvider`.
+-   Removed `ConversationSenderProvider` interface and renamed `DefaultConversationSenderProvider` to `ConversationSenderProvider`.
+-   Moved several classes in `au.gov.asd.tac.constellation.views.conversationview` into sub-packages to better organise the Core Conversation View module.
+
 ## Changes in October 2026
 -   Fixed a ConcurrentModificationException in `PluginReport.addChildReport` when a listener was added or removed on another thread.
 

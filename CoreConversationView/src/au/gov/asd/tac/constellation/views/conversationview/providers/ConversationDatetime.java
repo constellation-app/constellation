@@ -13,18 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
-import au.gov.asd.tac.constellation.graph.GraphReadMethods;
-import java.util.List;
+import java.time.ZonedDateTime;
+import javafx.scene.layout.Region;
 
 /**
- * A ConversationSenderProvider provides sender information for a bubble based
- * on the properties of a message.
+ * A ConversationDatetime displays a datetime value for a bubble in the UI.
  *
  * @author sirius
  */
-public interface ConversationSenderProvider {
+public interface ConversationDatetime extends Comparable<ConversationDatetime> {
 
-    public void updateMessageSenders(final GraphReadMethods graph, final List<ConversationMessage> messages, final List<String> senderAttributes);
+    public ZonedDateTime getDate();
+
+    public Region createContent();
 }
