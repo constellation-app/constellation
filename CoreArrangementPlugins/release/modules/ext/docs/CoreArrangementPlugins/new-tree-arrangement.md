@@ -49,7 +49,7 @@ The root nodes are determined by which node has the greatest sum of neighbours a
         <img height=400 src="../ext/docs/CoreArrangementPlugins/resources/NewTreeArrangement.png" alt="Example Tree Arrangement Split into Trees" />
         <figcaption>After Tree Arrangement (Split into Trees)</figcaption>
     </figure>
-<figure style = "display: inline-block">
+    <figure style = "display: inline-block">
         <img height=400 src="../ext/docs/CoreArrangementPlugins/resources/NewTreeArrangementNoSplit.png" alt="Example Tree Arrangement" />
         <figcaption>After Tree Arrangement</figcaption>
     </figure>

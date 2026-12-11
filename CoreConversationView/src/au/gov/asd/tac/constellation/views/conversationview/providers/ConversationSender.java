@@ -13,19 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.providers;
 
-import java.time.ZonedDateTime;
 import javafx.scene.layout.Region;
 
 /**
- * A ConversationDatetime displays a datetime value for a bubble in the UI.
+ * A ConversationSender displays sender information for a bubble in the UI.
  *
  * @author sirius
  */
-public interface ConversationDatetime extends Comparable<ConversationDatetime> {
-
-    public ZonedDateTime getDate();
+public interface ConversationSender {
 
     public Region createContent();
 }

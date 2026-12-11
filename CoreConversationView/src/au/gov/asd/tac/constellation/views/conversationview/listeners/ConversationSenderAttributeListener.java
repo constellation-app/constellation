@@ -13,20 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package au.gov.asd.tac.constellation.views.conversationview;
+package au.gov.asd.tac.constellation.views.conversationview.listeners;
 
-import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import java.util.List;
 
 /**
- * The ConversationColorProvider updates the background colors of bubbles
- * depending on their content and position within the conversation. The default
- * provider colors all bubbles on the left hand side the same while coloring
- * right hand side bubbles by their sender.
+ * A listener that hears when the user changes the attributes that are displayed
+ * to describe the sender of a message.
  *
  * @author sirius
  */
-public interface ConversationColorProvider {
+@FunctionalInterface
+public interface ConversationSenderAttributeListener {
 
-    public void updateMessageColors(final GraphReadMethods graph, final List<ConversationMessage> messages);
+    public void senderAttributesChanged(final List<String> possibleSenderAttributes, final List<String> senderAttributes);
 }

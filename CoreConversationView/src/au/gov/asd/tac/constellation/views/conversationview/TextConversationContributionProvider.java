@@ -15,11 +15,14 @@
  */
 package au.gov.asd.tac.constellation.views.conversationview;
 
+import au.gov.asd.tac.constellation.views.conversationview.components.ConversationMessage;
+import au.gov.asd.tac.constellation.views.conversationview.components.EnhancedTextArea;
 import au.gov.asd.tac.constellation.graph.Graph;
 import au.gov.asd.tac.constellation.graph.GraphReadMethods;
 import au.gov.asd.tac.constellation.graph.schema.analytic.concept.ContentConcept;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipPane;
 import au.gov.asd.tac.constellation.utilities.tooltip.TooltipUtilities;
+import java.util.Objects;
 import javafx.scene.layout.Region;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -50,11 +53,25 @@ public class TextConversationContributionProvider extends ConversationContributi
     public ConversationContribution createContribution(final GraphReadMethods graph, final ConversationMessage message) {
         final String text = graph.getStringValue(contentAttribute, message.getTransaction());
 
-        if (text != null) {
-            return new TextContribution(message, text);
-        }
+        return text != null ? new TextContribution(message, text): null;
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), this.contentAttribute);
+    }
 
-        return null;
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        
+        final TextConversationContributionProvider other = (TextConversationContributionProvider) obj;
+        return this.contentAttribute == other.contentAttribute;
     }
 
     protected class TextContribution extends ConversationContribution {
@@ -78,6 +95,28 @@ public class TextConversationContributionProvider extends ConversationContributi
             return textArea;
         }
 
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 79 * hash + Objects.hashCode(this.text);
+            hash = 79 * hash + Objects.hashCode(this.getMessage());
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final TextContribution other = (TextContribution) obj;
+            return Objects.equals(this.text, other.text)
+                    && Objects.equals(this.getMessage(), other.getMessage());
+        }
+        
         @Override
         public String toString() {
             return "Text Contribution";
