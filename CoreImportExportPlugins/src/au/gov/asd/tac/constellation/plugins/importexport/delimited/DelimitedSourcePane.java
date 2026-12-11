@@ -24,7 +24,6 @@ import au.gov.asd.tac.constellation.utilities.gui.NotifyDisplayer;
 import au.gov.asd.tac.constellation.utilities.gui.ScreenWindowsHelper;
 import au.gov.asd.tac.constellation.utilities.gui.filechooser.FileChooser;
 import au.gov.asd.tac.constellation.utilities.icon.UserInterfaceIconProvider;
-import java.awt.Point;
 import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
@@ -176,14 +175,14 @@ public class DelimitedSourcePane extends SourcePane {
     }
 
     private void addFile(final DelimitedImportController importController) {
-        final ImportFileParser parser = DelimitedSourcePane.this.importFileParserComboBox.getSelectionModel().getSelectedItem();
+        final ImportFileParser parser = importFileParserComboBox.getSelectionModel().getSelectedItem();
 
         if (parser != null) {
             final FileFilter fileFilter = parser.getFileFilter();
 
             if (fileFilter != null) {
                 FileChooser.openMultiDialog(getDelimitedImportFileChooser().setFileFilter(fileFilter)).thenAccept(optionalFiles -> optionalFiles.ifPresent(newFiles -> Platform.runLater(() -> {
-                    DelimitedSourcePane.this.importFileParserComboBox.setDisable(true);
+                    importFileParserComboBox.setDisable(true);
 
                     final ObservableList<File> files = FXCollections.observableArrayList(fileListView.getItems());
                     final StringBuilder sb = new StringBuilder();
@@ -221,7 +220,7 @@ public class DelimitedSourcePane extends SourcePane {
                         fileListView.requestFocus();
                     }
                     if (files.isEmpty()){
-                        DelimitedSourcePane.this.importFileParserComboBox.setDisable(false);
+                        importFileParserComboBox.setDisable(false);
                     }
 
                     final ObservableList<File> selectedFiles = fileListView.getSelectionModel().getSelectedItems();

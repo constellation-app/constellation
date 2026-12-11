@@ -364,10 +364,10 @@ public class StoreGraph extends LockingTarget implements GraphWriteMethods, Seri
         this.attributeIndices = new GraphIndex[original.attributeIndices.length];
         Arrays.fill(this.attributeIndices, AttributeDescription.NULL_GRAPH_INDEX);
         for (final GraphElementType elementType : GraphElementType.values()) {
-            int attributeCount = StoreGraph.this.getAttributeCount(elementType);
+            int attributeCount = getAttributeCount(elementType);
             for (int i = 0; i < attributeCount; i++) {
-                int attribute = StoreGraph.this.getAttribute(elementType, i);
-                StoreGraph.this.setAttributeIndexType(attribute, original.attributeIndexTypes[attribute]);
+                final int attribute = getAttribute(elementType, i);
+                setAttributeIndexType(attribute, original.attributeIndexTypes[attribute]);
             }
         }
 

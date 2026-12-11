@@ -124,7 +124,7 @@ public final class SimpleGraphTopComponent extends CloneableTopComponent impleme
             graphNode
         });
 
-        graph.addGraphChangeListener(SimpleGraphTopComponent.this);
+        graph.addGraphChangeListener(this);
     }
 
     /**

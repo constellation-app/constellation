@@ -54,7 +54,6 @@ public class DefaultAttributeValueDialog extends Stage {
     private String defaultValue;
 
     public DefaultAttributeValueDialog(final Window owner, final String attributeName, final String initialValue) {
-
         defaultValue = initialValue;
 
         initStyle(StageStyle.UTILITY);
@@ -98,18 +97,18 @@ public class DefaultAttributeValueDialog extends Stage {
         final Button okButton = new Button("OK");
         okButton.setOnAction((ActionEvent event) -> {
             defaultValue = labelText.getText();
-            DefaultAttributeValueDialog.this.hide();
+            hide();
         });
         buttonPane.getChildren().add(okButton);
 
         final Button cancelButton = new Button("Cancel");
-        cancelButton.setOnAction(event -> DefaultAttributeValueDialog.this.hide());
+        cancelButton.setOnAction(event -> hide());
         buttonPane.getChildren().add(cancelButton);
 
         final Button clearButton = new Button("Clear");
         clearButton.setOnAction((ActionEvent event) -> {
             defaultValue = null;
-            DefaultAttributeValueDialog.this.hide();
+            hide();
         });
         buttonPane.getChildren().add(clearButton);
     }

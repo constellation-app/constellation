@@ -113,11 +113,7 @@ public class DataAccessPane extends AnchorPane implements PluginParametersPaneLi
         // Right click anywhere and get the tab's context menu
         setOnContextMenuRequested(contextMenuEvent -> {
             getDataAccessTabPane().getCurrentTab().getContextMenu()
-                    .show(
-                            DataAccessPane.this,
-                            contextMenuEvent.getScreenX(),
-                            contextMenuEvent.getScreenY()
-                    );
+                    .show(this, contextMenuEvent.getScreenX(), contextMenuEvent.getScreenY());
             contextMenuEvent.consume();
         });
         

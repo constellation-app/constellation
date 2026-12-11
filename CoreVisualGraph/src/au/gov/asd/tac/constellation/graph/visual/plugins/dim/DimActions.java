@@ -95,19 +95,19 @@ public final class DimActions extends AbstractAction implements Presenter.Toolba
         final JMenuItem dimSelectedItem = new JMenuItem("Dim Selected");
         dimSelectedItem.setIcon(ImageUtilities.loadImageIcon(DIM_SELECTED_ICON, false));
         dimSelectedItem.setActionCommand(DIM_SELECTED_ACTION);
-        dimSelectedItem.addActionListener(DimActions.this);
+        dimSelectedItem.addActionListener(this);
         menu.add(dimSelectedItem);
 
         final JMenuItem dimUnselectedItem = new JMenuItem("Dim Unselected");
         dimUnselectedItem.setIcon(ImageUtilities.loadImageIcon(DIM_UNSELECTED_ICON, false));
         dimUnselectedItem.setActionCommand(DIM_UNSELECTED_ACTION);
-        dimUnselectedItem.addActionListener(DimActions.this);
+        dimUnselectedItem.addActionListener(this);
         menu.add(dimUnselectedItem);
 
         final JMenuItem dimAllItem = new JMenuItem("Dim All");
         dimAllItem.setIcon(ImageUtilities.loadImageIcon(DIM_ALL_ICON, false));
         dimAllItem.setActionCommand(DIM_ALL_ACTION);
-        dimAllItem.addActionListener(DimActions.this);
+        dimAllItem.addActionListener(this);
         menu.add(dimAllItem);
 
         menu.add(new JSeparator(SwingConstants.HORIZONTAL));
@@ -115,19 +115,19 @@ public final class DimActions extends AbstractAction implements Presenter.Toolba
         final JMenuItem undimSelectedItem = new JMenuItem("Undim Selected");
         undimSelectedItem.setIcon(ImageUtilities.loadImageIcon(UNDIM_SELECTED_ICON, false));
         undimSelectedItem.setActionCommand(UNDIM_SELECTED_ACTION);
-        undimSelectedItem.addActionListener(DimActions.this);
+        undimSelectedItem.addActionListener(this);
         menu.add(undimSelectedItem);
 
         final JMenuItem undimUnselectedItem = new JMenuItem("Undim Unselected");
         undimUnselectedItem.setIcon(ImageUtilities.loadImageIcon(UNDIM_UNSELECTED_ICON, false));
         undimUnselectedItem.setActionCommand(UNDIM_UNSELECTED_ACTION);
-        undimUnselectedItem.addActionListener(DimActions.this);
+        undimUnselectedItem.addActionListener(this);
         menu.add(undimUnselectedItem);
 
         final JMenuItem undimAllItem = new JMenuItem("Undim All");
         undimAllItem.setIcon(ImageUtilities.loadImageIcon(UNDIM_ALL_ICON, false));
         undimAllItem.setActionCommand(UNDIM_ALL_ACTION);
-        undimAllItem.addActionListener(DimActions.this);
+        undimAllItem.addActionListener(this);
         menu.add(undimAllItem);
 
         menu.add(new JSeparator(SwingConstants.HORIZONTAL));
@@ -135,19 +135,19 @@ public final class DimActions extends AbstractAction implements Presenter.Toolba
         final JMenuItem selectDimmed = new JMenuItem("Select Dimmed");
         selectDimmed.setIcon(ImageUtilities.loadImageIcon(SELECT_DIMMED_ICON, false));
         selectDimmed.setActionCommand(SELECT_DIMMED_ACTION);
-        selectDimmed.addActionListener(DimActions.this);
+        selectDimmed.addActionListener(this);
         menu.add(selectDimmed);
 
         final JMenuItem selectUndimmed = new JMenuItem("Select Undimmed");
         selectUndimmed.setIcon(ImageUtilities.loadImageIcon(SELECT_UNDIMMED_ICON, false));
         selectUndimmed.setActionCommand(SELECT_UNDIMMED_ACTION);
-        selectUndimmed.addActionListener(DimActions.this);
+        selectUndimmed.addActionListener(this);
         menu.add(selectUndimmed);
 
         menuBar.add(menu);
         panel.add(menuBar, BorderLayout.CENTER);
 
-        GraphManager.getDefault().addGraphManagerListener(DimActions.this);
+        GraphManager.getDefault().addGraphManagerListener(this);
     }
 
     @Override

@@ -84,19 +84,19 @@ public final class HopActions extends AbstractAction implements Presenter.Toolba
         final JMenuItem hopOutHalfItem = new JMenuItem("Hop Out Half");
         hopOutHalfItem.setIcon(HOP_OUT_HALF_ICON);
         hopOutHalfItem.setActionCommand(HOP_OUT_HALF_ACTION);
-        hopOutHalfItem.addActionListener(HopActions.this);
+        hopOutHalfItem.addActionListener(this);
         menu.add(hopOutHalfItem);
 
         final JMenuItem hopOutOneItem = new JMenuItem("Hop Out One");
         hopOutOneItem.setIcon(HOP_OUT_ONE_ICON);
         hopOutOneItem.setActionCommand(HOP_OUT_ONE_ACTION);
-        hopOutOneItem.addActionListener(HopActions.this);
+        hopOutOneItem.addActionListener(this);
         menu.add(hopOutOneItem);
 
         final JMenuItem hopOutFullItem = new JMenuItem("Hop Out Full");
         hopOutFullItem.setIcon(HOP_OUT_FULL_ICON);
         hopOutFullItem.setActionCommand(HOP_OUT_FULL_ACTION);
-        hopOutFullItem.addActionListener(HopActions.this);
+        hopOutFullItem.addActionListener(this);
         menu.add(hopOutFullItem);
 
         final JPanel directionPanel = new JPanel();
@@ -125,7 +125,7 @@ public final class HopActions extends AbstractAction implements Presenter.Toolba
         menuBar.add(menu);
         panel.add(menuBar, BorderLayout.CENTER);
 
-        GraphManager.getDefault().addGraphManagerListener(HopActions.this);
+        GraphManager.getDefault().addGraphManagerListener(this);
     }
 
     @Override

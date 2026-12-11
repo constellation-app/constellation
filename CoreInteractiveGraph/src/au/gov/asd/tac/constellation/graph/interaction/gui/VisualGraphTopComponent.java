@@ -410,7 +410,7 @@ public final class VisualGraphTopComponent extends CloneableTopComponent impleme
         final Schema schema = graph.getSchema();
         final Image image = getBufferedImageForSchema(schema, false);
 
-        VisualGraphTopComponent.this.setIcon(getNebulaIcon(image));
+        setIcon(getNebulaIcon(image));
 
         final UpdateComponent<GraphReadMethods> visualUpdateComponent = new UpdateComponent<GraphReadMethods>() {
 

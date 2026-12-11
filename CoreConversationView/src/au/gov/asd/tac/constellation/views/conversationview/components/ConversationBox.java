@@ -107,11 +107,11 @@ public final class ConversationBox extends StackPane {
 
     private final Conversation conversation;
 
-    private ListView<ConversationMessage> bubbles;
-    private BorderPane contributionsPane;
+    private final ListView<ConversationMessage> bubbles;
+    private final BorderPane contributionsPane;
 
-    private TooltipPane tipsPane = new TooltipPane();
-    private CheckBox showToolTip = new CheckBox("Hovering translations");
+    private final TooltipPane tipsPane = new TooltipPane();
+    private final CheckBox showToolTip = new CheckBox("Hovering translations");
     private final ToolBar optionsPane = new ToolBar();
 
     // A cache to hold bubble for the listview.
@@ -122,7 +122,7 @@ public final class ConversationBox extends StackPane {
     private final MultiChoiceInputField<String> senderAttributesMultiChoiceInput = new MultiChoiceInputField<>(senderAttributesChoices);
     private final ChoiceBox<Integer> contentPerPageChoiceBox = new ChoiceBox<>();
 
-    private HBox togglesPane;
+    private final HBox togglesPane;
 
     private volatile boolean isAdjustingContributionProviders = false;
     private volatile boolean isAdjustingSenderLabels;

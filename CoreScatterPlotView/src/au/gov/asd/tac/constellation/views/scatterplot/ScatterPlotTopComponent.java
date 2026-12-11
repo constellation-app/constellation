@@ -80,7 +80,7 @@ public final class ScatterPlotTopComponent extends JavaFxTopComponent<ScatterPlo
         initComponents();
 
         currentState = null;
-        scatterPlotPane = new ScatterPlotPane(ScatterPlotTopComponent.this);
+        scatterPlotPane = new ScatterPlotPane(this);
         initContent();
 
         selectionHandler = graph -> {

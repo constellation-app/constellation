@@ -87,7 +87,7 @@ public class WordCloud {
 
         // Form a map of the words sorted by size
         wordListBySize = new TreeMap<>((final String o1, final String o2) -> {
-            int wordSizeCompare = WordCloud.this.wordListWithSizes.get(o2).compareTo(WordCloud.this.wordListWithSizes.get(o1)); // Larger sized words should be earlier in the list
+            int wordSizeCompare = this.wordListWithSizes.get(o2).compareTo(this.wordListWithSizes.get(o1)); // Larger sized words should be earlier in the list
             return wordSizeCompare != 0 ? wordSizeCompare : o1.compareTo(o2); // For words with the same size, sort alphabectically.
         });
         wordListBySize.putAll(wordListWithSizes);

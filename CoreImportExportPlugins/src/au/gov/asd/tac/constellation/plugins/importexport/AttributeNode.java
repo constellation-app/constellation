@@ -120,11 +120,11 @@ public final class AttributeNode extends Label implements Comparable<AttributeNo
             defaultValue = attributeList.importController.showSetDefaultValueDialog(attribute.getName(), defaultValue);
             updateDefaultValue();
             attributeList.getRunPane().setDraggingAttributeNode(this);
-            attributeList.getRunPane().validate(AttributeNode.this.column);
+            attributeList.getRunPane().validate(column);
         });
         menu.getItems().add(setDefaultMenuItem);
 
-        deleteMenu.setOnAction((ActionEvent event) -> attributeList.deleteAttributeNode(AttributeNode.this));
+        deleteMenu.setOnAction(event -> attributeList.deleteAttributeNode(this));
         menu.getItems().add(deleteMenu);
 
         setAttribute(attribute, isKey);
@@ -146,9 +146,9 @@ public final class AttributeNode extends Label implements Comparable<AttributeNo
             translator = at;
             translatorParameters = null;
             recentTranslatorParameters.put(at.getLabel(), null);
-            if (AttributeNode.this.getColumn() != null) {
+            if (getColumn() != null) {
                 attributeList.getRunPane().setDraggingAttributeNode(this);
-                attributeList.getRunPane().validate(AttributeNode.this.column);
+                attributeList.getRunPane().validate(column);
             }
         } else {
             final Window parent = attributeList.importController.getImportPane().getParentWindow();
@@ -161,9 +161,9 @@ public final class AttributeNode extends Label implements Comparable<AttributeNo
                 translator = at;
                 translatorParameters = parameters;
                 recentTranslatorParameters.put(at.getLabel(), parameters);
-                if (AttributeNode.this.getColumn() != null) {
+                if (getColumn() != null) {
                     attributeList.getRunPane().setDraggingAttributeNode(this);
-                    attributeList.getRunPane().validate(AttributeNode.this.column);
+                    attributeList.getRunPane().validate(column);
                 }
             } else {
                 updateTranslatorGroupToggle();
@@ -221,9 +221,9 @@ public final class AttributeNode extends Label implements Comparable<AttributeNo
         this.translator = translator;
         this.translatorParameters = params;
         recentTranslatorParameters.put(translator.getLabel(), params);
-        if (AttributeNode.this.getColumn() != null) {
+        if (getColumn() != null) {
             attributeList.getRunPane().setDraggingAttributeNode(this);
-            attributeList.getRunPane().validate(AttributeNode.this.column);
+            attributeList.getRunPane().validate(column);
         }
 
         updateTranslatorGroupToggle();

@@ -70,7 +70,7 @@ public final class LayersViewTopComponent extends JavaFxTopComponent<LayersViewP
         setToolTipText(Bundle.HINT_LayersViewTopComponent());
         initComponents();
 
-        layersViewController = LayersViewController.getDefault().init(LayersViewTopComponent.this);
+        layersViewController = LayersViewController.getDefault().init(this);
         layersViewPane = new LayersViewPane(getLayersViewController());
         showingFlag = false;
         initContent();

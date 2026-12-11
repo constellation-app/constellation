@@ -275,7 +275,7 @@ public final class RunPane extends BorderPane implements KeyListener {
         columnRectangle.setStyle("-fx-fill: rgba(200, 200, 200, 0.3);");
         columnRectangle.setVisible(false);
         columnRectangle.setManaged(false);
-        RunPane.this.getChildren().add(columnRectangle);
+        this.getChildren().add(columnRectangle);
 
         setOnMouseDragged((final MouseEvent t) -> handleAttributeMoved(t.getSceneX(), t.getSceneY()));
 
@@ -345,16 +345,16 @@ public final class RunPane extends BorderPane implements KeyListener {
             if (x < 0) {
                 x = 0;
             }
-            if (x > RunPane.this.getWidth() - draggingAttributeNode.getWidth()) {
-                x = RunPane.this.getWidth() - draggingAttributeNode.getWidth();
+            if (x > this.getWidth() - draggingAttributeNode.getWidth()) {
+                x = this.getWidth() - draggingAttributeNode.getWidth();
             }
 
             double y = location.getY() - draggingOffset.getY();
             if (y < 0) {
                 y = 0;
             }
-            if (y > RunPane.this.getHeight() - draggingAttributeNode.getHeight()) {
-                y = RunPane.this.getHeight() - draggingAttributeNode.getHeight();
+            if (y > this.getHeight() - draggingAttributeNode.getHeight()) {
+                y = this.getHeight() - draggingAttributeNode.getHeight();
             }
 
             draggingAttributeNode.setLayoutX(x);

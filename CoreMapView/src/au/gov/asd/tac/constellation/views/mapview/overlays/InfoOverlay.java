@@ -65,8 +65,8 @@ public class InfoOverlay extends MapOverlay implements MapEventListener {
         super.initialise(renderer, map, eventDispatcher);
 
         if (eventDispatcher != null) {
-            eventDispatcher.register(InfoOverlay.this, "pan", map.getId());
-            eventDispatcher.register(InfoOverlay.this, "zoom", map.getId());
+            eventDispatcher.register(this, "pan", map.getId());
+            eventDispatcher.register(this, "zoom", map.getId());
         }
     }
 

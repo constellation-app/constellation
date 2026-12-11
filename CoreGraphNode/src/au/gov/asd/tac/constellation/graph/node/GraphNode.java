@@ -173,7 +173,7 @@ public class GraphNode extends AbstractNode {
 
         graph.setUndoManager(undoRedoManager);
 
-        GRAPHS.put(graph.getId(), GraphNode.this);
+        GRAPHS.put(graph.getId(), this);
 
         for (GraphManagerListener listener : LISTENERS) {
             listener.graphOpened(graph);

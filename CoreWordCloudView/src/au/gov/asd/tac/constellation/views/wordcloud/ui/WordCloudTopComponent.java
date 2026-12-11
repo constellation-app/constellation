@@ -81,7 +81,7 @@ public final class WordCloudTopComponent extends JavaFxTopComponent<WordCloudPan
         setLayout(new BorderLayout());
         add(panel, BorderLayout.CENTER);
 
-        controller = WordCloudController.getDefault().init(WordCloudTopComponent.this);
+        controller = WordCloudController.getDefault().init(this);
 
         // Populate the jfx container
         Platform.setImplicitExit(false);

@@ -99,7 +99,7 @@ public class PluginParametersDialog extends Stage {
             okButton.setOnAction(event -> {
                 result = option;
                 parameters.storeRecentValues();
-                PluginParametersDialog.this.hide();
+                hide();
             });
             buttonPane.getChildren().add(okButton);
         }

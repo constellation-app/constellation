@@ -245,8 +245,8 @@ public class ScriptingViewPane extends JPanel {
                                         .addComponent(helpButton))
                                 .addContainerGap())
         );
-        ScriptingViewPane.this.setLayout(layout);
-        ScriptingViewPane.this.setPreferredSize(new Dimension());
+        setLayout(layout);
+        setPreferredSize(new Dimension());
     }
 
     public void setText(final String text) {

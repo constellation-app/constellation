@@ -124,7 +124,7 @@ public final class AttributeEditorTopComponent extends JavaFxTopComponent<Attrib
             }
         };
 
-        GraphManager.getDefault().addGraphManagerListener(AttributeEditorTopComponent.this);
+        GraphManager.getDefault().addGraphManagerListener(this);
         newActiveGraph(GraphManager.getDefault().getActiveGraph());
         initContent();
     }
