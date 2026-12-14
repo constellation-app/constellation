@@ -93,28 +93,25 @@ public final class SpellChecker {
 
         // langToolStatic is used to initialize the JLanguageTool at the loading, because
         // the very first initializing of JLanguageTool is slow but after that it is fast.
-        LANGTOOL_LOAD = CompletableFuture.supplyAsync(new Supplier<Void>() {
-            @Override
-            public Void get() {
-                if (LanguagetoolClassLoader.getMultiThreadedJLanguageTool() == null) {
-                    NotifyDisplayer.display("Error while loading spell checker. Spell checking will not be functioning.", NotifyDescriptor.ERROR_MESSAGE);
-                    return null;
-                }
-
-                try {
-                    final Constructor<?> constructor = LanguagetoolClassLoader.getLanguages().getDeclaredConstructor();
-                    constructor.setAccessible(true);
-                    final Object languages = constructor.newInstance();
-                    language = LanguagetoolClassLoader.getLanguages().getMethod("getLanguageForShortCode", String.class).invoke(languages, "en-AU");
-                    langToolStatic = LanguagetoolClassLoader.getMultiThreadedJLanguageTool().getDeclaredConstructor(LanguagetoolClassLoader.getLanguage()).newInstance(language);
-
-                    //perform a check here to prevent the spell checking being too slow at the first word after loading consty
-                    LanguagetoolClassLoader.getJLanguagetool().getMethod("check", String.class).invoke(langToolStatic, "random text");
-                } catch (final NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException ex) {
-                    logAndDisplayErrorMessage("Error while initializing spell checking. Spell checking may not be functioning.", ex);
-                }
+        LANGTOOL_LOAD = CompletableFuture.supplyAsync(() -> {
+            if (LanguagetoolClassLoader.getMultiThreadedJLanguageTool() == null) {
+                NotifyDisplayer.display("Error while loading spell checker. Spell checking will not be functioning.", NotifyDescriptor.ERROR_MESSAGE);
                 return null;
             }
+
+            try {
+                final Constructor<?> constructor = LanguagetoolClassLoader.getLanguages().getDeclaredConstructor();
+                constructor.setAccessible(true);
+                final Object languages = constructor.newInstance();
+                language = LanguagetoolClassLoader.getLanguages().getMethod("getLanguageForShortCode", String.class).invoke(languages, "en-AU");
+                langToolStatic = LanguagetoolClassLoader.getMultiThreadedJLanguageTool().getDeclaredConstructor(LanguagetoolClassLoader.getLanguage()).newInstance(language);
+
+                //perform a check here to prevent the spell checking being too slow at the first word after loading consty
+                LanguagetoolClassLoader.getJLanguagetool().getMethod("check", String.class).invoke(langToolStatic, "random text");
+            } catch (final NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException ex) {
+                logAndDisplayErrorMessage("Error while initializing spell checking. Spell checking may not be functioning.", ex);
+            }
+            return null;
         }, Executors.newSingleThreadExecutor());
     }
 
@@ -124,7 +121,7 @@ public final class SpellChecker {
         initMethods();
         initContextMenu();
 
-        LANGTOOL_LOAD.thenRun(() -> initializeRules());
+        LANGTOOL_LOAD.thenRun(this::initializeRules);
     }
 
     public void setVisibleIndices(final int first, final int last) {
@@ -152,7 +149,7 @@ public final class SpellChecker {
             langTool = LanguagetoolClassLoader.getMultiThreadedJLanguageTool().getDeclaredConstructor(LanguagetoolClassLoader.getLanguage()).newInstance(language);
             final List<?> rules = (List<?>) LanguagetoolClassLoader.getJLanguagetool().getMethod("getAllRules").invoke(langTool);
             for (final Object rule : rules) {
-                if (LanguagetoolClassLoader.getRule().getMethod("getId").invoke(rule).equals("UPPERCASE_SENTENCE_START")) {
+                if ("UPPERCASE_SENTENCE_START".equals(LanguagetoolClassLoader.getRule().getMethod("getId").invoke(rule))) {
                     LanguagetoolClassLoader.getJLanguagetool().getMethod("disableRule", String.class).invoke(langTool, LanguagetoolClassLoader.getRule().getMethod("getId").invoke(rule));
 
                 } else if (LanguagetoolClassLoader.getSpellingCheckRule().isInstance(rule)) {
@@ -438,7 +435,7 @@ public final class SpellChecker {
         if (suggestionsList.isEmpty()) {
             labelMessage.setText("No matching suggestions available");
         } else {
-            final List<MenuItem> items = new ArrayList();
+            final List<MenuItem> items = new ArrayList<>();
 
             for (int i = 0; i < suggestionsList.size() && i < MAX_SUGGESTIONS; i++) {
                 final MenuItem item = new MenuItem(suggestionsList.get(i));
@@ -449,7 +446,7 @@ public final class SpellChecker {
             contextMenu.getItems().addAll(items);
 
             // Temporary check to remove ignore button on non spelling errors
-            if (specificRuleId.equals("MORFOLOGIK_RULE_EN_AU")) {
+            if ("MORFOLOGIK_RULE_EN_AU".equals(specificRuleId)) {
                 // The button itself will not do anything
                 final Button ignoreButton = new Button("Ignore All");
                 // The menu item that contains the button will handle ignoring words
@@ -547,7 +544,7 @@ public final class SpellChecker {
     }
 
     private static void logAndDisplayErrorMessage(final String message, final Exception ex) {
-        LOGGER.log(Level.SEVERE, String.format("%s: %s", message, ex));
+        LOGGER.log(Level.SEVERE, "{0}: {1}", new Object[]{message, ex});
         NotifyDisplayer.display(message, NotifyDescriptor.ERROR_MESSAGE);
     }
 
@@ -564,14 +561,14 @@ public final class SpellChecker {
         private final int fromPos;
         private final int toPos;
         private final List<String> suggestedReplacements;
-        private final String specificRuleId;
+        private final String matchSpecificRuleId;
         private final String message;
 
         public Match(final int fromPos, final int toPos, final List<String> suggestedReplacements, final String specificRuleId, final String message) {
             this.fromPos = fromPos;
             this.toPos = toPos;
             this.suggestedReplacements = suggestedReplacements;
-            this.specificRuleId = specificRuleId;
+            this.matchSpecificRuleId = specificRuleId;
             this.message = message;
         }
 
@@ -588,7 +585,7 @@ public final class SpellChecker {
         }
 
         public String getSpecificRuleId() {
-            return specificRuleId;
+            return matchSpecificRuleId;
         }
 
         public String getMessage() {

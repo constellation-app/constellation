@@ -71,7 +71,7 @@ public class FileDropper implements GraphDropper {
                 return (graph, dropInfo) -> {
                     @SuppressWarnings("unchecked") //data will be list of files which extends from object type
                     final List<File> files = (List<File>) data;
-                    files.stream().forEach(file -> {
+                    files.forEach(file -> {
                         if (file.isFile()) {
                             PluginExecution.withPlugin(new DragAndDropFilePlugin(file)).executeLater(graph);
                         }

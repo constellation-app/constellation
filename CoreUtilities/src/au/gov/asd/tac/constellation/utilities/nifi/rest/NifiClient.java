@@ -104,7 +104,8 @@ public class NifiClient extends RestClient {
             final String hashString;
             hashString = Files.asByteSource(file).hash(Hashing.sha256()).toString();
             if (SUBMIT_CACHE.containsKey(hashString)) {
-                LOGGER.log(Level.SEVERE, "A file with matching contents has already been submitted (original: {0}).", SUBMIT_CACHE.get(hashString));
+                final String fileString = SUBMIT_CACHE.get(hashString);
+                LOGGER.log(Level.SEVERE, "A file with matching contents has already been submitted (original: {0}).", fileString);
                 return null;
             }
             SUBMIT_CACHE.put(hashString, filePath);

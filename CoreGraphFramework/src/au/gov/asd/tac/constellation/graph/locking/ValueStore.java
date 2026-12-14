@@ -75,34 +75,9 @@ public final class ValueStore implements ParameterWriteAccess, Serializable {
         public void save(final ParameterWriteAccess pwa);
     }
 
-    private final Saver intConverter = new Saver() {
-        @Override
-        public void save(final ParameterWriteAccess access) {
-            access.setInt(i);
-        }
-    };
-    private final Saver longConverter = new Saver() {
-        @Override
-        public void save(final ParameterWriteAccess access) {
-            access.setLong(l);
-        }
-    };
-    private final Saver floatConverter = new Saver() {
-        @Override
-        public void save(final ParameterWriteAccess access) {
-            access.setFloat(f);
-        }
-    };
-    private final Saver doubleConverter = new Saver() {
-        @Override
-        public void save(final ParameterWriteAccess access) {
-            access.setDouble(d);
-        }
-    };
-    private final Saver objectConverter = new Saver() {
-        @Override
-        public void save(final ParameterWriteAccess access) {
-            access.setObject(o);
-        }
-    };
+    private final Saver intConverter = pwa -> pwa.setInt(i);
+    private final Saver longConverter = pwa -> pwa.setLong(l);
+    private final Saver floatConverter = pwa -> pwa.setFloat(f);
+    private final Saver doubleConverter = pwa -> pwa.setDouble(d);
+    private final Saver objectConverter = pwa -> pwa.setObject(o);
 }

@@ -125,12 +125,12 @@ public class ArrangeInScatter3dGeneralPlugin extends SimpleEditPlugin {
             @SuppressWarnings("unchecked") // SCATTER_3D_Y_ATTRIBUTE will always be of type SingleChoiceParameter
             final PluginParameter<SingleChoiceParameterValue> yAttribute = (PluginParameter<SingleChoiceParameterValue>) parameters.getParameters().get(SCATTER_3D_Y_ATTRIBUTE);
             SingleChoiceParameterType.setOptions(yAttribute, keys);
-            SingleChoiceParameterType.setChoice(yAttribute, keys.size() > 1 ? keys.get(1) : keys.get(0));
+            SingleChoiceParameterType.setChoice(yAttribute, keys.get(keys.size() > 1 ? 1 : 0));
             
             @SuppressWarnings("unchecked") // SCATTER_3D_Z_ATTRIBUTE will always be of type SingleChoiceParameter
             final PluginParameter<SingleChoiceParameterValue> zAttribute = (PluginParameter<SingleChoiceParameterValue>) parameters.getParameters().get(SCATTER_3D_Z_ATTRIBUTE);
             SingleChoiceParameterType.setOptions(zAttribute, keys);
-            SingleChoiceParameterType.setChoice(zAttribute, keys.size() > 2 ? keys.get(2) : keys.get(0));
+            SingleChoiceParameterType.setChoice(zAttribute, keys.get(keys.size() > 2 ? 2 : 0));
         }
     }
     

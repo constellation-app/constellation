@@ -345,26 +345,34 @@ public class DefaultInteractionEventHandler implements InteractionEventHandler {
             queue.add(wg -> {
                 if (wg != null) {
                     final Camera camera = new Camera(VisualGraphUtilities.getCamera(wg));
-                    if (keyCode == KeyEvent.VK_PAGE_UP) {
-                        CameraUtilities.changeMixRatio(camera, true, isCtrl);
-                        eventState.addEventName(MIX_ACTION_NAME);
-                    } else if (keyCode == KeyEvent.VK_PAGE_DOWN) {
-                        CameraUtilities.changeMixRatio(camera, false, isCtrl);
-                        eventState.addEventName(MIX_ACTION_NAME);
-                    } else if (keyCode == KeyEvent.VK_A) {
-                        CameraUtilities.pan(camera, -0.5F * (isShift ? 10 : 1), 0);
-                        eventState.addEventName(PAN_ACTION_NAME);
-                    } else if (keyCode == KeyEvent.VK_D) {
-                        CameraUtilities.pan(camera, 0.5F * (isShift ? 10 : 1), 0);
-                        eventState.addEventName(PAN_ACTION_NAME);
-                    } else if (keyCode == KeyEvent.VK_S) {
-                        CameraUtilities.pan(camera, 0, -0.5F * (isShift ? 10 : 1));
-                        eventState.addEventName(PAN_ACTION_NAME);
-                    } else if (keyCode == KeyEvent.VK_W) {
-                        CameraUtilities.pan(camera, 0, 0.5F * (isShift ? 10 : 1));
-                        eventState.addEventName(PAN_ACTION_NAME);
-                    } else {
-                        // Do nothing
+                    switch (keyCode) {
+                        case KeyEvent.VK_PAGE_UP -> {
+                            CameraUtilities.changeMixRatio(camera, true, isCtrl);
+                            eventState.addEventName(MIX_ACTION_NAME);
+                        }
+                        case KeyEvent.VK_PAGE_DOWN -> {
+                            CameraUtilities.changeMixRatio(camera, false, isCtrl);
+                            eventState.addEventName(MIX_ACTION_NAME);
+                        }
+                        case KeyEvent.VK_A -> {
+                            CameraUtilities.pan(camera, -0.5F * (isShift ? 10 : 1), 0);
+                            eventState.addEventName(PAN_ACTION_NAME);
+                        }
+                        case KeyEvent.VK_D -> {
+                            CameraUtilities.pan(camera, 0.5F * (isShift ? 10 : 1), 0);
+                            eventState.addEventName(PAN_ACTION_NAME);
+                        }
+                        case KeyEvent.VK_S -> {
+                            CameraUtilities.pan(camera, 0, -0.5F * (isShift ? 10 : 1));
+                            eventState.addEventName(PAN_ACTION_NAME);
+                        }
+                        case KeyEvent.VK_W -> {
+                            CameraUtilities.pan(camera, 0, 0.5F * (isShift ? 10 : 1));
+                            eventState.addEventName(PAN_ACTION_NAME);
+                        }
+                        default -> {
+                            // Do nothing
+                        }
                     }
                     VisualGraphUtilities.setCamera(wg, camera);
                     scheduleCameraChangeOperation();

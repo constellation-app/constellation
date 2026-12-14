@@ -130,7 +130,7 @@ public class PluginsNodeProvider implements SchemaViewNodeProvider {
         });
 
         final Accordion pluginList = new Accordion();
-        pluginNames.entrySet().stream().forEach(entry -> {
+        pluginNames.entrySet().forEach(entry -> {
             final String pluginName = entry.getKey();
             final String pluginClassName = entry.getValue();
 

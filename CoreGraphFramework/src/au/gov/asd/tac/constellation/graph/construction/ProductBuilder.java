@@ -195,14 +195,14 @@ public class ProductBuilder extends GraphBuilder {
         if (!g1Counts) {
             g1Uphill = 1;
         } else {
-            g1Uphill = g1Reverse ? g1.getLinkTransactionCount(g1Link, Graph.DOWNHILL) : g1.getLinkTransactionCount(g1Link, Graph.UPHILL);
+            g1Uphill = g1.getLinkTransactionCount(g1Link, g1Reverse ? Graph.DOWNHILL : Graph.UPHILL);
         }
 
         final int g1Downhill;
         if (!g1Counts) {
             g1Downhill = 1;
         } else {
-            g1Downhill = g1Reverse ? g1.getLinkTransactionCount(g1Link, Graph.UPHILL) : g1.getLinkTransactionCount(g1Link, Graph.DOWNHILL);
+            g1Downhill = g1.getLinkTransactionCount(g1Link, g1Reverse ? Graph.UPHILL : Graph.DOWNHILL);
         }
 
         final int g2Flat = !g2Counts ? 1 : g2.getLinkTransactionCount(g2Link, Graph.FLAT);
@@ -211,14 +211,14 @@ public class ProductBuilder extends GraphBuilder {
         if (!g2Counts) {
             g2Uphill = 1;
         } else {
-            g2Uphill = g2Reverse ? g2.getLinkTransactionCount(g2Link, Graph.DOWNHILL) : g2.getLinkTransactionCount(g2Link, Graph.UPHILL);
+            g2Uphill = g2.getLinkTransactionCount(g2Link, g2Reverse ? Graph.DOWNHILL : Graph.UPHILL);
         }
 
         final int g2Downhill;
         if (!g2Counts) {
             g2Downhill = 1;
         } else {
-            g2Downhill = g2Reverse ? g2.getLinkTransactionCount(g2Link, Graph.UPHILL) : g2.getLinkTransactionCount(g2Link, Graph.DOWNHILL);
+            g2Downhill = g2.getLinkTransactionCount(g2Link, g2Reverse ? Graph.UPHILL : Graph.DOWNHILL);
         }
 
         final int flat = g1Flat * g2Flat;

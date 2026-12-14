@@ -474,7 +474,7 @@ public class FindViewController {
     public void deleteResults(final FindResultsList foundResults, final int graphsSearched) {
         // Show user deletion dialog box
         final String message = String.format("%s results found across %s graph(s). Delete now?", foundResults.size(), graphsSearched);
-        final Object[] options = new Object[]{DELETE, CANCEL};
+        final Object[] options = {DELETE, CANCEL};
 
         final NotifyDescriptor dialog = new NotifyDescriptor(message, "Delete Results", NotifyDescriptor.YES_NO_CANCEL_OPTION, NotifyDescriptor.QUESTION_MESSAGE, options, DELETE);
 

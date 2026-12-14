@@ -206,7 +206,7 @@ public class AxesRenderable implements GLRenderable {
     @Override
     public void reshape(final int x, final int y, final int width, final int height) {
         // Whenever the drawable shape changes, recalculate the place where the axes are drawn.
-        final int[] viewport = new int[]{x, y, width, height};
+        final int[] viewport = {x, y, width, height};
         final int dx = width / 2 - AXES_OFFSET;
         final int dy = -height / 2 + AXES_OFFSET;
 

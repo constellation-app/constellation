@@ -664,7 +664,7 @@ public final class DateTimeRangeInputPane extends Pane {
         });
 
         final ObservableList<String> zones = FXCollections.observableArrayList();
-        zoned.stream().forEach(zi -> {
+        zoned.forEach(zi -> {
             final ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, zi);
             zones.add(String.format("%s %s [%s]", zdt.format(zf), zi.getId(), zi.getDisplayName(TextStyle.FULL, Locale.getDefault())));
         });

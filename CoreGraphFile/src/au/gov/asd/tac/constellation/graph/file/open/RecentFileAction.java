@@ -299,7 +299,7 @@ public class RecentFileAction extends AbstractAction
      */
     private class UpdatingMenu extends JMenu implements DynamicMenuContent {
 
-        private final JComponent[] content = new JComponent[]{this};
+        private final JComponent[] content = {this};
 
         public UpdatingMenu(final Action action) {
             super(action);

@@ -106,7 +106,7 @@ public abstract class GlobalParameters {
                     .map(PositionalPluginParameter::getParameter)
                     .forEach(parameter -> globalParameters.addParameter(parameter));
 
-            globalParametersObjects.stream().forEach(globalParametersObject -> 
+            globalParametersObjects.forEach(globalParametersObject -> 
                 globalParametersObject.postProcess(globalParameters)
             );
             

@@ -264,45 +264,45 @@ public class SingleChoiceInput<C extends Object> extends ChoiceInputField<C, C> 
         }
         
         final List<MenuItem> suggestions = new ArrayList<>();
-            // Get suggestions based on the text showing 
-            this.getOptions().stream().map(value -> value)
-                    .filter(value -> value.toString().toUpperCase().contains(getText().toUpperCase()))
-                    .forEach(value -> {
+        // Get suggestions based on the text showing 
+        getOptions().stream().map(value -> value)
+                .filter(value -> value.toString().toUpperCase().contains(getText().toUpperCase()))
+                .forEach(value -> {
+                    final int index = this.getOptions().indexOf(value);
+                    final MenuItem item = new MenuItem(value.toString());
+                    if (!icons.isEmpty()) {
+                        item.setGraphic(icons.get(index));
+                    }
+                    item.setOnAction(event -> {
+                        showDropDown = false;
+                        setChoice(value);
+                        setMenuShown(false);
+                    });
+                    suggestions.add(item);
+                });
+
+        // If the text matches a suggestion, show all suggestions 
+        // The currently selected option will show at the top of the suggestions list 
+        if (!suggestions.isEmpty()) {
+            final String match = suggestions.get(0).getText();
+            if (suggestions.size() == 1 && match.toUpperCase().equals(getText().toUpperCase())) {
+                getOptions().stream().map(value -> value).forEach(value -> {
+                    if (!match.equals(value.toString())) {
                         final int index = this.getOptions().indexOf(value);
                         final MenuItem item = new MenuItem(value.toString());
-                        if (!this.icons.isEmpty()) {
-                            item.setGraphic(this.icons.get(index));
+                        if (!icons.isEmpty()) {
+                            item.setGraphic(icons.get(index));
                         }
                         item.setOnAction(event -> {
                             showDropDown = false;
-                            this.setChoice(value);
-                            this.setMenuShown(false);
+                            setChoice(value);
+                            setMenuShown(false);
                         });
                         suggestions.add(item);
-                    });
-
-            // If the text matches a suggestion, show all suggestions 
-            // The currently selected option will show at the top of the suggestions list 
-            if (!suggestions.isEmpty()) {
-                final String match = suggestions.get(0).getText();
-                if (suggestions.size() == 1 && match.toUpperCase().equals(getText().toUpperCase())) {
-                    this.getOptions().stream().map(value -> value).forEach(value -> {
-                        if (!match.equals(value.toString())) {
-                            final int index = this.getOptions().indexOf(value);
-                            final MenuItem item = new MenuItem(value.toString());
-                            if (!this.icons.isEmpty()) {
-                                item.setGraphic(this.icons.get(index));
-                            }
-                            item.setOnAction(event -> {
-                                showDropDown = false;
-                                this.setChoice(value);
-                                this.setMenuShown(false);
-                            });
-                            suggestions.add(item);
-                        }
-                    });
-                }
+                    }
+                });
             }
+        }
         return suggestions;
     }
 

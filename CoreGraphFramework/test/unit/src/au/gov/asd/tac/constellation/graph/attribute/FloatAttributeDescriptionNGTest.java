@@ -103,7 +103,7 @@ public class FloatAttributeDescriptionNGTest {
     public void testGetDefault() {
         System.out.println("getDefault");
         
-        Object expResult = (float) 0.0;
+        Object expResult = 0F;
         Object result = instance.getDefault();
         assertEquals(result, expResult);
     }
@@ -411,7 +411,7 @@ public class FloatAttributeDescriptionNGTest {
         System.out.println("getObject");
         
         int id = 0;
-        Object expResult = (float) 0.0;
+        Object expResult = 0F;
         Object result = instance.getObject(id);
         assertEquals(result, expResult);
     }

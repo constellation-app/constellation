@@ -146,7 +146,7 @@ public final class ArrangementUtilities {
      * @return the mean of the x,y,z coordinates of the vertices of a graph.
      */
     public static float[] getXyzMean(final GraphReadMethods rg) {
-        final double[] mean = new double[]{0, 0, 0};
+        final double[] mean = {0, 0, 0};
 
         final int vxCount = rg.getVertexCount();
         if (vxCount != 0) {
@@ -209,7 +209,7 @@ public final class ArrangementUtilities {
 
     @Deprecated(forRemoval = true)
     public static float[] getSubsetMean(final GraphWriteMethods graph, final BitSet vertices) {
-        final double[] mean = new double[]{0, 0, 0};
+        final double[] mean = {0, 0, 0};
 
         final double n = vertices.cardinality();
         if (n != 0) {

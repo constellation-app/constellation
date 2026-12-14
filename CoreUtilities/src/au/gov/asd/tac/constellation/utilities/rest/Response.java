@@ -188,9 +188,9 @@ public abstract class Response {
         b.append(DASH_STRING);
         
         if (headers != null) {
-            headers.entrySet().stream().forEach(header -> {
+            headers.entrySet().forEach(header -> {
                 b.append(String.format("header  : %s%n", header.getKey()));
-                header.getValue().stream().forEach(v -> b.append(String.format("        : %s%n", v)));
+                header.getValue().forEach(v -> b.append(String.format("        : %s%n", v)));
             });
 
             b.append(DASH_STRING);

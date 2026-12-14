@@ -483,7 +483,7 @@ public class DefaultPluginEnvironment extends PluginEnvironment {
                 interaction.notify(level, displayMessage);
                 final PluginException nonPopupEx = new PluginException(PluginNotificationLevel.ERROR, NotifyDisplayer.BLOCK_POPUP_FLAG + displayMessage);
                 nonPopupEx.setStackTrace(ex.getStackTrace() != null ? ex.getStackTrace() : new StackTraceElement[]{});
-                LOGGER.log(Level.INFO, String.format("Plugin exception caught in %s", pluginName), nonPopupEx);
+                LOGGER.log(Level.INFO, nonPopupEx, () -> "Plugin exception caught in " + pluginName);
             } else {
                 final String message = String.format("Unexpected exception caught in %s", pluginName);
                 switch (level) {

@@ -91,7 +91,7 @@ public class AttributeValueEditOperation extends PluginSequenceEditOperation {
 
             // create a string of the previous values separated by a comma
             final StringBuilder sb = new StringBuilder();
-            previousValues.stream().forEach(previousValue -> {
+            previousValues.forEach(previousValue -> {
                 if (!sb.isEmpty()) {
                     sb.append(",");
                 }

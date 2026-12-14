@@ -175,8 +175,7 @@ public class NewLineRenderable implements GLRenderable {
             FloatBuffer fbuf = bbuf.asFloatBuffer();
 
             // Update the line endpoints in the vertex buffer.
-            float[] vertices = new float[]{
-                startPosition.getX(), startPosition.getY(), startPosition.getZ(),
+            float[] vertices = {startPosition.getX(), startPosition.getY(), startPosition.getZ(),
                 endPosition.getX(), endPosition.getY(), endPosition.getZ()};
             fbuf.put(vertices);
 

@@ -40,7 +40,7 @@ public class ErrorReportSessionData {
 
     private static ErrorReportSessionData instance = null;
     private static Double nextEntryId = 0D;
-    private static Object accessControl = new Object();
+    private static final Object accessControl = new Object();
     private static Date lastUpdate = new Date();
 
     private static boolean screenUpdateRequested = false;
@@ -118,13 +118,13 @@ public class ErrorReportSessionData {
                 sessionErrors.add(0, entry);
                 if (entry.getErrorData().contains(" Caused By:")) {
                     // put full exception details in log
-                    final StringBuilder logMessage = new StringBuilder();
-                    logMessage.append(SeparatorConstants.NEWLINE)
+                    final String logMessage = new StringBuilder(SeparatorConstants.NEWLINE)
                             .append(FULL_STACKTRACE)
                             .append(SeparatorConstants.NEWLINE)
-                            .append(entry.getErrorData());
+                            .append(entry.getErrorData())
+                            .toString();
                             
-                    LOGGER.log(Level.INFO, logMessage.toString());
+                    LOGGER.log(Level.INFO, logMessage);
                 }
             }
             lastUpdate = new Date();
@@ -227,6 +227,7 @@ public class ErrorReportSessionData {
      * @param lastPopupDate
      * @param blockPopups
      * @param expanded
+     * @param errorDialog
      */
     public void updateDisplayedEntryScreenSettings(final double entryId, final Date lastPopupDate, final Boolean blockPopups, final Boolean expanded, final ErrorReportDialog errorDialog) {
         synchronized (displayedErrors) {

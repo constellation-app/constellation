@@ -93,7 +93,7 @@ public class WebServerNGTest {
     }
 
     @BeforeMethod
-    public void setUpMethod() throws Exception {
+    public void setUpMethod() {
         // Not currently required
         final File testDir = new File(TEST_FOLDER);        
         if (!testDir.exists()) {

@@ -132,7 +132,7 @@ public class Extent {
         final float nextentRadius = Math.max(nmaxx - nminx, Math.max(nmaxy - nminy, nmaxz - nminz)) / 2;
         final float lextentRadius = Math.max(lmaxx - lminx, Math.max(lmaxy - lminy, lmaxz - lminz)) / 2;
 
-        final float[] centre = new float[]{(nmaxx + nminx) / 2, (nmaxy + nminy) / 2, (nmaxz + nminz) / 2};
+        final float[] centre = {(nmaxx + nminx) / 2, (nmaxy + nminy) / 2, (nmaxz + nminz) / 2};
 
         return new Extent(centre, nextentRadius, lextentRadius);
     }

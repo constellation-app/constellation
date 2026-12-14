@@ -130,7 +130,7 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         // Calculate what percent of the text box is currently viewable
         final float percentViewable = (float) height / textHeight;
 
-        if (percentViewable >= 1f) {
+        if (percentViewable >= 1F) {
             spellChecker.setVisibleIndices(0, length);
             return;
         }

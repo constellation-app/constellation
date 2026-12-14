@@ -48,7 +48,7 @@ public abstract class ImportFileParser {
         if (PARSERS.isEmpty()) {
             final List<ImportFileParser> parsers = new ArrayList<>(Lookup.getDefault().lookupAll(ImportFileParser.class));
             Collections.sort(parsers, (ImportFileParser o1, ImportFileParser o2) -> Integer.compare(o1.position, o2.position));
-            parsers.stream().forEach(parser -> PARSERS.put(parser.label, parser));
+            parsers.forEach(parser -> PARSERS.put(parser.label, parser));
         }
     }
 

@@ -106,8 +106,8 @@ public class AnalyticSchemaV4UpdateProviderNGTest {
         graph.setObjectValue(typeVertexAttribute, vxId11, urlType);
         graph.setObjectValue(typeVertexAttribute, vxId12, telephoneIdentifierType);
         
-        final int[] vertexIds = new int[]{vxId1, vxId2, vxId3, vxId4, vxId5, vxId6, 
-            vxId7, vxId8, vxId9, vxId10, vxId11, vxId12};
+        final int[] vertexIds = {vxId1, vxId2, vxId3, vxId4, vxId5, vxId6, vxId7, vxId8, 
+            vxId9, vxId10, vxId11, vxId12};
         for (final int vxId : vertexIds) {
             assertNull(((SchemaVertexType) graph.getObjectValue(typeVertexAttribute, vxId)).getDetectionRegex());
             assertNull(((SchemaVertexType) graph.getObjectValue(typeVertexAttribute, vxId)).getValidationRegex());           

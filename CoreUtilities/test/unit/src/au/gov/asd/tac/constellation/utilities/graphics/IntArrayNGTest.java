@@ -176,7 +176,7 @@ public class IntArrayNGTest {
     public void testArray() {
         final IntArray i = new IntArray();
         i.add(I3, I1, I4, I2);
-        final int[] expected = new int[] {I3, I1, I4, I2};
+        final int[] expected = {I3, I1, I4, I2};
         
         // safe copy method
         final int[] iSafe = i.toArray();

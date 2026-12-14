@@ -163,12 +163,12 @@ public class FactColorTranslator extends AbstractColorTranslator<FactResult, Ele
                         case VERTEX -> {
                             final ConstellationColor vertexColor = graph.getObjectValue(vertexOverlayColorAttribute, elementId);
                             vertexColors.put(elementId, vertexColor);
-                            graph.setObjectValue(vertexOverlayColorAttribute, elementId, ConstellationColor.getColorValue((float) 1.0 - colorIntensity, (float) 1.0 - colorIntensity, 1F, 1F));
+                            graph.setObjectValue(vertexOverlayColorAttribute, elementId, ConstellationColor.getColorValue(1F - colorIntensity, 1F - colorIntensity, 1F, 1F));
                         }
                         case TRANSACTION -> {
                             final ConstellationColor transactionColor = graph.getObjectValue(transactionOverlayColorAttribute, elementId);
                             transactionColors.put(elementId, transactionColor);
-                            graph.setObjectValue(transactionOverlayColorAttribute, elementId, ConstellationColor.getColorValue((float) 1.0 - colorIntensity, (float) 1.0 - colorIntensity, 1F, 1F));
+                            graph.setObjectValue(transactionOverlayColorAttribute, elementId, ConstellationColor.getColorValue(1F - colorIntensity, 1F - colorIntensity, 1F, 1F));
                         }
                         default -> throw new InvalidElementTypeException("'Color Elements' is not supported "
                                     + "for the element type associated with this analytic question.");

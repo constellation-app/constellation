@@ -68,7 +68,7 @@ public class BoundingBox3D extends AbstractBoundingBox {
 
         this.minZ = minZObserved;
         this.maxZ = maxZObserved;
-        this.midZ = minZObserved + (maxZObserved - minZObserved) * (float) 0.5;
+        this.midZ = minZObserved + (maxZObserved - minZObserved) * 0.5F;
     }
 
     private BoundingBox3D(final float minX, final float maxX, final float minY, final float maxY, final float minZ, final float maxZ) {
@@ -76,7 +76,7 @@ public class BoundingBox3D extends AbstractBoundingBox {
 
         this.minZ = minZ;
         this.maxZ = maxZ;
-        this.midZ = minZ + (maxZ - minZ) * (float) 0.5;
+        this.midZ = minZ + (maxZ - minZ) * 0.5F;
     }
 
     /**

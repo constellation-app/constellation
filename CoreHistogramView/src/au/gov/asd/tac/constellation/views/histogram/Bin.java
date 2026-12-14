@@ -89,16 +89,16 @@ public abstract class Bin implements Comparable<Bin> {
     // Is the bin activated? A bin becomes activated when the user uses shift-click to
     // select a range of bins. The start of this range (selected in the previous click)
     // is the activated bin.
-    private boolean isActivated = false;
+    private boolean activated = false;
 
     // TODO: Remove public, set to protected
-    public boolean getIsActivated() {
-        return isActivated;
+    public boolean isActivated() {
+        return activated;
     }
 
     // TODO: Remove public, set to protected
-    public void setIsActivated(final boolean newIsActivated) {
-        isActivated = newIsActivated;
+    public void setActivated(final boolean newActivated) {
+        activated = newActivated;
     }
 
     // A place to hold a saved activated value
@@ -109,7 +109,7 @@ public abstract class Bin implements Comparable<Bin> {
     private boolean savedActivated = false;
 
     // TODO: Remove public, set to protected
-    public boolean getSavedActivated() {
+    public boolean isSavedActivated() {
         return savedActivated;
     }
 

@@ -166,7 +166,7 @@ public class GLVisualProcessorGraphTester {
             Thread.sleep(2000);
         } catch (InterruptedException ex) {
         }
-        final int[] changed = new int[]{0, 1};
+        final int[] changed = {0, 1};
         try {
             WritableGraph wg = dualGraph.getWritableGraph("blazin", false);
             try {

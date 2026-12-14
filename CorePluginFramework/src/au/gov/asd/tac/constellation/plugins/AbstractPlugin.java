@@ -116,7 +116,7 @@ public abstract class AbstractPlugin implements Plugin {
         return null;
     }
 
-    private static final String[] DEFAULT_TAGS = new String[]{PluginTags.GENERAL};
+    private static final String[] DEFAULT_TAGS = {PluginTags.GENERAL};
 
     @Override
     public String[] getTags() {

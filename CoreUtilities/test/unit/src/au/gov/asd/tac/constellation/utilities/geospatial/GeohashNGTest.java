@@ -75,7 +75,7 @@ public class GeohashNGTest {
      */
     @Test
     public void testDecode() {
-        double[] expResult = new double[]{-27.29827880859375, 104.80133056640625, 0.00274658203125, 0.00274658203125};
+        double[] expResult = {-27.29827880859375, 104.80133056640625, 0.00274658203125, 0.00274658203125};
         double[] result = Geohash.decode(geohash, base);
         assertEquals(result, expResult);
     }
@@ -93,7 +93,7 @@ public class GeohashNGTest {
      */
     @Test
     public void testGetErrorForLength() {
-        double[] expResult = new double[]{0.00274658203125, 0.00274658203125};
+        double[] expResult = {0.00274658203125, 0.00274658203125};
         double[] result = Geohash.getErrorForLength(base, length);
         assertEquals(result, expResult);
     }

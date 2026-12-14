@@ -373,7 +373,7 @@ public class HistogramDisplay extends JPanel implements MouseInputListener, Mous
 
                     // Draw the unselected component of the bar
                     if (selectedLength < barLength) {
-                        Paint paint = bin.getIsActivated()
+                        Paint paint = bin.isActivated()
                                 ? new GradientPaint(0, barTop, activatedBarColor, 0, (float) barTop + barHeight, darkerActivatedBarColor)
                                 : new GradientPaint(0, barTop, barColor, 0, (float) barTop + barHeight, darkerBarColor);
                         g2.setPaint(paint);
@@ -383,7 +383,7 @@ public class HistogramDisplay extends JPanel implements MouseInputListener, Mous
 
                     // Draw the selected component of the bar
                     if (selectedLength > 0) {
-                        Paint paint = bin.getIsActivated()
+                        Paint paint = bin.isActivated()
                                 ? new GradientPaint(0, barTop, activatedSelectedColor, 0, (float) barTop + barHeight, darkerActivatedSelectedColor)
                                 : new GradientPaint(0, barTop, selectedColor, 0, (float) barTop + barHeight, darkerSelectedColor);
                         g2.setPaint(paint);

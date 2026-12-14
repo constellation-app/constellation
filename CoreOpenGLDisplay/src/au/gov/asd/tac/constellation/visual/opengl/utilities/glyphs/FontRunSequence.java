@@ -62,8 +62,9 @@ class FontRunSequence {
                 return i;
             }
         }
-
-        LOGGER.log(Level.WARNING, "{0}", String.format("Font not found for codepoint U+%04X (%d.)", codepoint, codepoint));
+        
+        final String fontNotFoundMessage = String.format("Font not found for codepoint U+%04X (%d.)", codepoint, codepoint);
+        LOGGER.log(Level.WARNING, "{0}", fontNotFoundMessage);
 
         // If no font could display this codepoint, return the default font anyway.
         return fontsInfo.length - 1;

@@ -615,8 +615,8 @@ public final class VisualGraphTopComponent extends CloneableTopComponent impleme
 
         final Component visualComponent = visualManager.getVisualComponent();
         if (visualComponent instanceof GLCanvas vc) {
-                vc.flushGLRunnables();
-                vc.update(graphics);
+            vc.flushGLRunnables();
+            vc.update(graphics);
         }
         ioProgressHandler.finish();
     }
@@ -692,9 +692,7 @@ public final class VisualGraphTopComponent extends CloneableTopComponent impleme
         }
         if (savable.isModified()) {
             final String message = String.format("Graph %s is modified. Save?", getDisplayName());
-            final Object[] options = new Object[]{
-                SAVE, DISCARD, CANCEL
-            };
+            final Object[] options = {SAVE, DISCARD, CANCEL};
             final NotifyDescriptor d = new NotifyDescriptor(message, "Close", NotifyDescriptor.YES_NO_CANCEL_OPTION, NotifyDescriptor.QUESTION_MESSAGE, options, "Save");
             final Object o = DialogDisplayer.getDefault().notify(d);
 
@@ -1383,7 +1381,6 @@ public final class VisualGraphTopComponent extends CloneableTopComponent impleme
         copyParams.getParameters().get(CopyToNewGraphPlugin.COPY_KEYS_PARAMETER_ID).setBooleanValue(true);
         PluginExecution.withPlugin(copyGraphPlugin).withParameters(copyParams).executeLater(graphNode.getGraph());
 
-        final CloneableTopComponent topComponent = (CloneableTopComponent) graphNode.getTopComponent();
-        return topComponent;
+        return (CloneableTopComponent) graphNode.getTopComponent();
     }
 }

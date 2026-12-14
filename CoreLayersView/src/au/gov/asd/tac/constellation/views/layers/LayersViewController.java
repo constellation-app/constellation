@@ -539,10 +539,10 @@ public class LayersViewController {
     @PluginInfo(pluginType = PluginType.UPDATE, tags = {PluginTags.LOW_LEVEL})
     protected class CaptureListenedAttributesPlugin extends SimpleReadPlugin {
 
-        final List<SchemaAttribute> changeListeners;
+        final List<SchemaAttribute> changeAttributeListeners;
 
         protected CaptureListenedAttributesPlugin(final List<SchemaAttribute> changeListeners) {
-            this.changeListeners = changeListeners;
+            this.changeAttributeListeners = changeListeners;
         }
 
         @Override
@@ -559,8 +559,8 @@ public class LayersViewController {
 
             final LayersViewState state = graph.getObjectValue(layerStateId, 0);
             if (state != null) {
-                changeListeners.clear();
-                changeListeners.addAll(state.getLayerAttributes());
+                changeAttributeListeners.clear();
+                changeAttributeListeners.addAll(state.getLayerAttributes());
                 LayersViewController.getDefault().setListenedAttributes();
             }
         }

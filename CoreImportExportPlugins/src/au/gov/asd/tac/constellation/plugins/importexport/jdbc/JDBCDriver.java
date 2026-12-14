@@ -74,7 +74,7 @@ public class JDBCDriver {
                             }
                         }
                     } else {
-                        final URL[] searchPath = new URL[]{jarFile.toURI().toURL()};
+                        final URL[] searchPath = {jarFile.toURI().toURL()};
                         try (final URLClassLoader clloader = new URLClassLoader(searchPath)) {
                             for (final Enumeration<JarEntry> e = jf.entries(); e.hasMoreElements();) {
                                 final JarEntry je = e.nextElement();
@@ -121,7 +121,7 @@ public class JDBCDriver {
     }
 
     public Driver getDriver() throws MalformedURLException, ClassNotFoundException, NoSuchMethodException, InstantiationException, IllegalAccessException, InvocationTargetException {
-        final URL[] searchPath = new URL[]{jarFile.toURI().toURL()};
+        final URL[] searchPath = {jarFile.toURI().toURL()};
         final ClassLoader clloader = URLClassLoader.newInstance(searchPath);
 
         // Note: we can't use DriverManager here: it only uses classes that have been loaded by the system class loader.

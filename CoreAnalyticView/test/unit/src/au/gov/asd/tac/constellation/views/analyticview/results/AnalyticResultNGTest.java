@@ -74,15 +74,15 @@ public class AnalyticResultNGTest {
         final IdentificationData idData5 = new IdentificationData(vertex, 5, "Node5");
 
         final Map<String, Float> namedScores1 = new HashMap<>();
-        namedScores1.put("Centrality.OutBetweenness", (float) .8);
+        namedScores1.put("Centrality.OutBetweenness", 0.8F);
         final Map<String, Float> namedScores2 = new HashMap<>();
-        namedScores2.put("Centrality.OutBetweenness", (float) 1.2);
+        namedScores2.put("Centrality.OutBetweenness", 1.2F);
         final Map<String, Float> namedScores3 = new HashMap<>();
-        namedScores3.put("Centrality.OutBetweenness", (float) .7);
+        namedScores3.put("Centrality.OutBetweenness", 0.7F);
         final Map<String, Float> namedScores4 = new HashMap<>();
-        namedScores4.put("Centrality.OutBetweenness", (float) 1.1);
+        namedScores4.put("Centrality.OutBetweenness", 1.1F);
         final Map<String, Float> namedScores5 = new HashMap<>();
-        namedScores5.put("Centrality.OutBetweenness", (float) .6);
+        namedScores5.put("Centrality.OutBetweenness", 0.6F);
 
         final ElementScore elementScore1 = new ElementScore(vertex, 1, "Node1", false, namedScores1);
         final ElementScore elementScore2 = new ElementScore(vertex, 2, "Node1", false, namedScores2);

@@ -334,7 +334,7 @@ public class GraphRecordStoreUtilities {
             }
         }
 
-        values.entrySet().stream().forEach(entry -> {
+        values.entrySet().forEach(entry -> {
             String key = entry.getKey();
             String type = "string";
             if (key.endsWith(">")) {
@@ -623,7 +623,7 @@ public class GraphRecordStoreUtilities {
     public static List<GraphRecordStore> getSelectedVerticesBatches(final GraphReadMethods graph, final int batchSize) {
         final List<GraphRecordStore> batches = new ArrayList<>();
 
-        final int[] offset = new int[]{0};
+        final int[] offset = {0};
         while (offset[0] < graph.getVertexCount()) {
             batches.add(getVertices(graph, false, true, false, offset, batchSize));
         }
@@ -633,7 +633,7 @@ public class GraphRecordStoreUtilities {
     public static List<GraphRecordStore> getSelectedTransactionBatches(final GraphReadMethods graph, final int batchSize) {
         final List<GraphRecordStore> batches = new ArrayList<>();
 
-        final int[] offset = new int[]{0};
+        final int[] offset = {0};
         while (offset[0] < graph.getTransactionCount()) {
             batches.add(getTransactions(graph, true, false, offset, batchSize));
         }
@@ -1218,7 +1218,7 @@ public class GraphRecordStoreUtilities {
             final List<Map<String, Object>> vertices = (List<Map<String, Object>>) read.get(VX);
             for (final Map<String, Object> vertex : vertices) {
                 rs.add();
-                vertex.entrySet().stream().forEach(entry -> {
+                vertex.entrySet().forEach(entry -> {
                     final String ekey = entry.getKey();
                     final Object evalue = entry.getValue();
                     final String key = VXID.equals(ekey) ? GraphRecordStoreUtilities.ID : ekey;
@@ -1232,7 +1232,7 @@ public class GraphRecordStoreUtilities {
             final List<Map<String, Object>> transactions = (List<Map<String, Object>>) read.get(TX);
             for (final Map<String, Object> transaction : transactions) {
                 rs.add();
-                transaction.entrySet().stream().forEach(entry -> {
+                transaction.entrySet().forEach(entry -> {
                     final String ekey = entry.getKey();
                     final Object evalue = entry.getValue();
                     final String key = switch (ekey) {

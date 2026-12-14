@@ -36,7 +36,7 @@ public class MgrsNGTest {
     @Test
     public void testDecodeMgrs() {
         final String mgrs = "55HFA 92736 90517";
-        final double[] expectedResult = new double[]{-35.30999726878406, 149.1200021825661};
+        final double[] expectedResult = {-35.30999726878406, 149.1200021825661};
         final double[] actualResult = Mgrs.decode(mgrs);
         assertEquals(expectedResult.length, actualResult.length);
         assertEquals(expectedResult[0], actualResult[0]);

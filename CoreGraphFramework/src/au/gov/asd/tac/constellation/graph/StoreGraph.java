@@ -65,8 +65,8 @@ public class StoreGraph extends LockingTarget implements GraphWriteMethods, Seri
 
     private static final int HIGH_BIT = 0x80000000;
     private static final int LOW_BITS = 0x7FFFFFFF;
-    private static final int[] CATEGORY_TO_STATE = new int[]{6, 4, 5, 1, 3, 7, 2};
-    private static final int[] STATE_TO_CATEGORY = new int[]{-1, 3, 6, 4, 1, 2, 0, 5};
+    private static final int[] CATEGORY_TO_STATE = {6, 4, 5, 1, 3, 7, 2};
+    private static final int[] STATE_TO_CATEGORY = {-1, 3, 6, 4, 1, 2, 0, 5};
 
     private final ElementStore vStore;
     private final ElementStore lStore;

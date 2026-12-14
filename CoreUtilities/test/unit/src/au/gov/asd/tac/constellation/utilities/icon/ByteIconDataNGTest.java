@@ -57,7 +57,7 @@ public class ByteIconDataNGTest {
      */
     @Test
     public void testCreateRasterInputStream() throws IOException {
-        final byte[] b = new byte[] {(byte)0xe0};
+        final byte[] b = {(byte) 0xe0};
         final ByteIconData bid = new ByteIconData(b);
         try (final ByteArrayInputStream bais = new ByteArrayInputStream(b);
                 final InputStream is = bid.createRasterInputStream()) {
@@ -72,7 +72,7 @@ public class ByteIconDataNGTest {
      */
     @Test(expectedExceptions=UnsupportedOperationException.class)
     public void testCreateVectorInputStream() throws IOException {
-        final byte[] b = new byte[] {(byte)0xe0};
+        final byte[] b = {(byte) 0xe0};
         ByteIconData bid = new ByteIconData(b);
         bid.createVectorInputStream();
     }

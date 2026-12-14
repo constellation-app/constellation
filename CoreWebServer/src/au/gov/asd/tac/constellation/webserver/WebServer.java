@@ -234,7 +234,7 @@ public class WebServer {
             };
             server.setRequestLog(requestLog);
 
-            LOGGER.log(Level.INFO, "{0}", String.format("Starting Jetty version %s on%s:%d...", Server.getVersion(), loopback, port));
+            LOGGER.log(Level.INFO, "Starting Jetty version {0} on {1}:{2}...", new Object[]{Server.getVersion(), loopback, port});
             server.start();
 
             // Wait for the server to stop (if it ever does).
@@ -347,7 +347,7 @@ public class WebServer {
                 LOGGER.log(Level.INFO, "Copying constellation_client.py into {0}", download.getPath());
                 Files.copy(Paths.get(SCRIPT_SOURCE + CONSTELLATION_CLIENT), download.toPath(), StandardCopyOption.REPLACE_EXISTING);
             } else {
-                final String[] infoParams = new String[]{download.getPath(), String.valueOf(pythonRestClientDownload)};
+                final String[] infoParams = {download.getPath(), String.valueOf(pythonRestClientDownload)};
                 LOGGER.log(Level.WARNING, "NOT copying constellation_client.py into {0}: Download REST client preference is {1}", infoParams);
             }
         } catch (final IOException e) {

@@ -76,7 +76,7 @@ public class AnalyticSchemaV7UpdateProviderNGTest {
         assertNotEquals(oldChineseWhispersColorTransactionAttribute, Graph.NOT_FOUND);
         
         assertEquals(labelPropagationColorVertexAttribute, Graph.NOT_FOUND);
-        assertEquals(labelPropagationColorVertexAttribute, Graph.NOT_FOUND);
+        assertEquals(labelPropagationVertexAttribute, Graph.NOT_FOUND);
         assertEquals(labelPropagationColorTransactionAttribute, Graph.NOT_FOUND);
         
         final AnalyticSchemaV7UpdateProvider instance = new AnalyticSchemaV7UpdateProvider();

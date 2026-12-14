@@ -160,10 +160,9 @@ public class PreferenceMenuNGTest {
         assertEquals("Set Page Size", preferencesMenu.getPageSizeMenu().getText());
         assertEquals(4, preferencesMenu.getPageSizeMenu().getItems().size());
 
-        Map.of(0, "100", 1, "250", 2, "500", 3, "1000").entrySet().stream()
-                .forEach(entry -> {
-                    verifyPageSizeRadioButton(((RadioMenuItem) preferencesMenu.getPageSizeMenu().getItems().get(entry.getKey())), entry.getValue());
-                });
+        Map.of(0, "100", 1, "250", 2, "500", 3, "1000").entrySet().forEach(entry -> {
+            verifyPageSizeRadioButton(((RadioMenuItem) preferencesMenu.getPageSizeMenu().getItems().get(entry.getKey())), entry.getValue());
+        });
 
         // Save Preferences
         assertEquals("Save Table Preferences", preferencesMenu.getSavePreferencesMenu().getText());

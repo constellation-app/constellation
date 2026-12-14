@@ -91,7 +91,7 @@ public class ScriptingExecutePlugin extends SimplePlugin {
 
         // configure the output pane
         final ScriptingInterruptAction interruptor = new ScriptingInterruptAction();
-        final Action[] actions = new Action[]{interruptor};
+        final Action[] actions = {interruptor};
         final InputOutput io = IOProvider.getDefault().getIO(graphName, newOutput, actions, null);
         if (!newOutput) {
             try {
