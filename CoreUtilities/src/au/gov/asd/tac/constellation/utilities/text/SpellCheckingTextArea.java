@@ -150,8 +150,7 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         // How far down is the middle of the user's view (e.g 0.5 is half way down)
         final float viewMidPercent = (float) clampedScroll / textHeight;
 
-        // Calculate what the lower and upper values of the "viewable percent" translate to as text indecies
-        //final int viewMidindex = Math.round(length * viewMidPercent);
+        // Calculate what the lower and upper values of the "viewable percent" translate to as text indicies
         final float lower = Math.max(0F, viewMidPercent - halfVisiblePercent - EPSILON);
         final float upper = Math.min(1F, viewMidPercent + halfVisiblePercent + EPSILON);
 

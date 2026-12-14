@@ -144,7 +144,7 @@ public abstract class SchemaElementType<T extends SchemaElementType<?>> {
      * SchemaElementType.
      */
     public final SchemaElementType<T> getTopLevelType() {
-        return getSuperType() != this ? getSuperType().getTopLevelType() : this;
+        return getSuperType() == this ? this : getSuperType().getTopLevelType();
     }
 
     /**

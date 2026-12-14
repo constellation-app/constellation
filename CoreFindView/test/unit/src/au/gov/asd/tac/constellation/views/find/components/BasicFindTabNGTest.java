@@ -377,10 +377,9 @@ public class BasicFindTabNGTest {
         assertEquals(controlllerParameters.isIgnoreCase(), basicFindTab.ignoreCaseCB.isSelected());
 
         /**
-         * All 4 should be false as currentSelectionChoiceBox is set to select
+         * All 3 should be false as currentSelectionChoiceBox is set to select
          * index 0 which is "Ignore"
          */
-        //assertEquals(controlllerParameters.isFindIn(), false);
         assertEquals(controlllerParameters.isAddTo(), false);
         assertEquals(controlllerParameters.isRemoveFrom(), false);
         assertEquals(controlllerParameters.isReplaceIn(), false);

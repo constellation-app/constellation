@@ -39,12 +39,12 @@ import org.openide.util.lookup.ServiceProvider;
 /**
  * Graph Labels and Decorators IO Provider.
  * <p>
- * Note that this should no longer be used and only remains to support legacy
- * graph files.
+ * @deprecated Note that this should no longer be used and only remains to 
+ * support legacy graph files.
  *
  * @author twinkle2_little
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AbstractGraphIOProvider.class)
 public class GraphLabelsAndDecoratorsIOProviderV0 extends AbstractGraphIOProvider {
     

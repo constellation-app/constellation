@@ -64,6 +64,7 @@ public class UpdateNGTest {
 
         wg = g.getWritableGraph("", true);
         try {
+            // nothing to add
         } finally {
             wg.commit();
         }
@@ -120,6 +121,7 @@ public class UpdateNGTest {
             try {
                 wg.rollBack();
             } catch (IllegalMonitorStateException ex) {
+                // nothing further to do here, intentional part of test
             }
         }
     }

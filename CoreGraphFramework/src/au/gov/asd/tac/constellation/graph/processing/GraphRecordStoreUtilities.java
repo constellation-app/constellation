@@ -1142,12 +1142,12 @@ public class GraphRecordStoreUtilities {
     private static String normalizeType(final String vxLabel) {
         if (vxLabel != null) {
             final String[] parts = vxLabel.split("<");
-            final String type = parts.length != 2 ? parts[0] : parts[1].substring(0, parts[1].length() - 1);
+            final String type = parts.length == 2 ? parts[1].substring(0, parts[1].length() - 1) : parts[0];
             // Identify a type that is spelt the same regardless of case.
             if (ApprovedTypes.indexOf(type) == -1) {
                 final Optional<String> foundType = ApprovedTypes.stream().filter(i -> i.equalsIgnoreCase(type)).findFirst();
                 if (foundType.isPresent()) {
-                    return parts.length != 2 ? foundType.get() : parts[0] + "<" + foundType.get() + ">";
+                    return parts.length == 2 ? parts[0] + "<" + foundType.get() + ">" : foundType.get();
                 }
             }
         }

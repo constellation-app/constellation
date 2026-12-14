@@ -31,13 +31,12 @@ import java.util.Map;
  * IOProvider for attributes described by
  * {@link au.gov.asd.tac.constellation.graph.attribute.AttrListAttributeDescription}.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author twilight_sparkle
  */
-@Deprecated
-//@ServiceProvider(service = AbstractGraphIOProvider.class)
+@Deprecated(forRemoval = false)
 public class AttrListIOProviderV0 extends AbstractGraphIOProvider {
 
     @Override

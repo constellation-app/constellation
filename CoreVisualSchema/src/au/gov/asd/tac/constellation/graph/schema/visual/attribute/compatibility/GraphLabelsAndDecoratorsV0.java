@@ -35,16 +35,14 @@ import org.apache.commons.lang3.StringUtils;
  * An object that holds the descriptions of node and connections labels and node
  * decorators.
  * <p>
- * Note that this should no longer be used and only remains to support legacy
- * graph files.
+ * @deprecated Note that this should no longer be used and only remains to 
+ * support legacy graph files.
+ * @see {@link au.gov.asd.tac.constellation.visual.labels.GraphLabels}
+ * and {@link au.gov.asd.tac.constellation.visual.decorators.Decorators}.
  *
  * @author algol
- *
- * <p>
- * Replaced by {@link au.gov.asd.tac.constellation.visual.labels.GraphLabels}
- * and {@link au.gov.asd.tac.constellation.visual.decorators.Decorators}.
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 public final class GraphLabelsAndDecoratorsV0 implements Serializable {
 
     /**

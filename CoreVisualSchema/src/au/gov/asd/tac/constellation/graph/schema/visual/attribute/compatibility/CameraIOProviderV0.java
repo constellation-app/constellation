@@ -36,12 +36,12 @@ import org.openide.util.lookup.ServiceProvider;
 /**
  * A GraphIOProvider for Camera instances.
  * <p>
- * Note that this IO Provider should no longer be used and only remains to
- * support legacy graph files.
+ * @deprecated Note that this IO Provider should no longer be used and only 
+ * remains to support legacy graph files.
  *
  * @author algol
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AbstractGraphIOProvider.class)
 public final class CameraIOProviderV0 extends AbstractGraphIOProvider {
 

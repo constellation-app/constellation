@@ -102,7 +102,7 @@ class FontDirectionalRun {
                 dir = currDir;
             } else {
                 final char d = codepointDirection(codepoint);
-                dir = d != 'R' ? 'L' : 'R';
+                dir = d == 'R' ? 'R' : 'L';
             }
 
             if (dir != currDir && currDir != ' ') {

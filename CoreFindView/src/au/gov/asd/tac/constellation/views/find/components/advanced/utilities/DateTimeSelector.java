@@ -17,6 +17,7 @@ package au.gov.asd.tac.constellation.views.find.components.advanced.utilities;
 
 import au.gov.asd.tac.constellation.utilities.javafx.JavafxStyleManager;
 import au.gov.asd.tac.constellation.utilities.temporal.TimeZoneUtilities;
+import au.gov.asd.tac.constellation.utilities.text.SeparatorConstants;
 import au.gov.asd.tac.constellation.views.find.components.advanced.DateTimeCriteriaPanel;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -39,6 +40,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * This class contains a window for selecting date / time / timezone data. This
@@ -96,7 +98,6 @@ public class DateTimeSelector extends Stage {
      * @param timeZone
      */
     private void setContent(final String date, final String time, final String timeZone) {
-
         // Create 4 spinners for, hours, min, sec and milisec
         hourSpinner = new Spinner<>(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23));
         minSpinner = new Spinner<>(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59));
@@ -105,13 +106,13 @@ public class DateTimeSelector extends Stage {
 
         // If a string time is passed parse it and format it to be displayed in
         // the window in the spinners
-        if (!"".equals(time)) {
-            final String[] splitTime = time.split(":");
+        if (StringUtils.isNotBlank(time)) {
+            final String[] splitTime = time.split(SeparatorConstants.COLON);
             final String[] splitMiliSeconds = splitTime[2].split("\\.");
-            hourSpinner.getValueFactory().setValue(Integer.parseInt(splitTime[0]));
-            minSpinner.getValueFactory().setValue(Integer.parseInt(splitTime[1]));
-            secSpinner.getValueFactory().setValue(Integer.parseInt(splitMiliSeconds[0]));
-            milliSpinner.getValueFactory().setValue(splitMiliSeconds.length > 1 ? Integer.parseInt(splitMiliSeconds[1]) : 0);
+            hourSpinner.getValueFactory().setValue(Integer.valueOf(splitTime[0]));
+            minSpinner.getValueFactory().setValue(Integer.valueOf(splitTime[1]));
+            secSpinner.getValueFactory().setValue(Integer.valueOf(splitMiliSeconds[0]));
+            milliSpinner.getValueFactory().setValue(splitMiliSeconds.length > 1 ? Integer.valueOf(splitMiliSeconds[1]) : 0);
         } else {
             hourSpinner.getValueFactory().setValue(LocalTime.now(ZoneOffset.UTC).getHour());
             minSpinner.getValueFactory().setValue(LocalTime.now(ZoneOffset.UTC).getMinute());
@@ -124,7 +125,7 @@ public class DateTimeSelector extends Stage {
         datePickerLabel.setLabelFor(datePicker);
 
         // Set the date picker value to the date passed in or the default date
-        datePicker.setValue(!"".equals(date) ? LocalDate.parse(date) : LocalDate.now(TimeZoneUtilities.UTC));
+        datePicker.setValue(StringUtils.isNotBlank(date) ? LocalDate.parse(date) : LocalDate.now(TimeZoneUtilities.UTC));
 
         // set the labels for each of the spinners
         final Label hourSpinnerLabel = new Label("hr:");
@@ -178,13 +179,13 @@ public class DateTimeSelector extends Stage {
         // the timeZoneComboBox
         timeZoneComboBox = new ComboBox<>();
         final List<ZoneId> timeZoneList = timeZones.sorted(zoneIdComparator);
-        for (ZoneId id : timeZoneList) {
+        for (final ZoneId id : timeZoneList) {
             timeZoneComboBox.getItems().add(TimeZoneUtilities.getTimeZoneAsString(id));
         }
         // if the timeZone is not the default format it so it can be read
         // as a zoneID
         String selectedTimeZone = "";
-        if (!"".equals(timeZone)) {
+        if (StringUtils.isNotBlank(timeZone)) {
             selectedTimeZone = timeZone.split("\\[")[1].replace("]", "");
         }
 
@@ -230,14 +231,16 @@ public class DateTimeSelector extends Stage {
      */
     public String saveTime() {
         final StringBuilder sb = new StringBuilder();
-        sb.append(hourSpinner.getValue() < 10 ? "0" + hourSpinner.getValue().toString() : hourSpinner.getValue().toString());
-        sb.append(":" + (minSpinner.getValue() < 10 ? "0" + minSpinner.getValue().toString() : minSpinner.getValue().toString()));
-        sb.append(":" + (secSpinner.getValue() < 10 ? "0" + secSpinner.getValue().toString() : secSpinner.getValue().toString()));
+        sb.append(hourSpinner.getValue() < 10 ? "0" + hourSpinner.getValue().toString() : hourSpinner.getValue().toString())
+                .append(SeparatorConstants.COLON)
+                .append(minSpinner.getValue() < 10 ? "0" + minSpinner.getValue().toString() : minSpinner.getValue().toString())
+                .append(SeparatorConstants.COLON)
+                .append(secSpinner.getValue() < 10 ? "0" + secSpinner.getValue().toString() : secSpinner.getValue().toString());
         if (milliSpinner.getValue() > 0) {
             if (milliSpinner.getValue() > 10 && milliSpinner.getValue() < 100) {
-                sb.append(".0" + milliSpinner.getValue().toString());
+                sb.append(".0").append(milliSpinner.getValue().toString());
             } else {
-                sb.append("." + (milliSpinner.getValue() < 10 ? "00" + milliSpinner.getValue().toString() : milliSpinner.getValue().toString()));
+                sb.append(SeparatorConstants.PERIOD).append(milliSpinner.getValue() < 10 ? "00" + milliSpinner.getValue().toString() : milliSpinner.getValue().toString());
             }
         }
         return sb.toString();

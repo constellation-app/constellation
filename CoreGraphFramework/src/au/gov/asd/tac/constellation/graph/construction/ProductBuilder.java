@@ -189,7 +189,7 @@ public class ProductBuilder extends GraphBuilder {
         final boolean g1Reverse = g1Counts && g1.getLinkLowVertex(g1Link) != g1Vertices[x];
         final boolean g2Reverse = g2Counts && g2.getLinkLowVertex(g2Link) != g2Vertices[y];
 
-        final int g1Flat = !g1Counts ? 1 : g1.getLinkTransactionCount(g1Link, Graph.FLAT);
+        final int g1Flat = g1Counts ? g1.getLinkTransactionCount(g1Link, Graph.FLAT) : 1;
 
         final int g1Uphill;
         if (!g1Counts) {
@@ -205,7 +205,7 @@ public class ProductBuilder extends GraphBuilder {
             g1Downhill = g1.getLinkTransactionCount(g1Link, g1Reverse ? Graph.UPHILL : Graph.DOWNHILL);
         }
 
-        final int g2Flat = !g2Counts ? 1 : g2.getLinkTransactionCount(g2Link, Graph.FLAT);
+        final int g2Flat = g2Counts ? g2.getLinkTransactionCount(g2Link, Graph.FLAT) : 1;
 
         final int g2Uphill;
         if (!g2Counts) {

@@ -19,7 +19,6 @@ import au.gov.asd.tac.constellation.utilities.visual.VisualAccess;
 import au.gov.asd.tac.constellation.utilities.visual.VisualChange;
 import au.gov.asd.tac.constellation.utilities.visual.VisualChangeBuilder;
 import au.gov.asd.tac.constellation.utilities.visual.VisualManager;
-import au.gov.asd.tac.constellation.utilities.visual.VisualProcessor;
 import au.gov.asd.tac.constellation.utilities.visual.VisualProperty;
 import au.gov.asd.tac.constellation.visual.opengl.renderer.GLVisualProcessor;
 import java.awt.Component;
@@ -93,14 +92,16 @@ public class GLVisualProcessorTester {
         visualManager.addMultiChangeOperation(changeSet);
         try {
             Thread.sleep(3000);
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         for (int i = 0; i < 10; i++) {
             ((DummyVisualAccess) access).zoomOut();
             visualManager.addSingleChangeOperation(new VisualChangeBuilder(VisualProperty.CAMERA).build());
             try {
                 Thread.sleep(250);
-            } catch (InterruptedException ex) {
+            } catch (final InterruptedException ex) {
+                // continue
             }
         }
     }

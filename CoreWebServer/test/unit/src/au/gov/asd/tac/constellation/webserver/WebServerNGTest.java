@@ -144,7 +144,8 @@ public class WebServerNGTest {
         Process processMock = mock(Process.class);
         try {
             when(processMock.waitFor()).thenReturn(0); // Return success
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         when(processMock.getInputStream()).thenReturn(null);
 

@@ -24,12 +24,12 @@ import java.util.List;
  * An object that holds the descriptions of node and connections labels and node
  * decorators.
  * <p>
- * Note that this should no longer be used and only remains to support legacy
- * graph files.
+ * @deprecated Note that this should no longer be used and only remains to 
+ * support legacy graph files.
  *
  * @author algol
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 public final class ElementGraphLabelsV0 {
 
     public static final int MAX_LABELS = 4;

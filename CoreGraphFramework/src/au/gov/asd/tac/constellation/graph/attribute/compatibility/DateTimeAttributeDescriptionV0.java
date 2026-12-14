@@ -55,12 +55,12 @@ import org.openide.util.lookup.ServiceProvider;
  * Note that prior to object or string retrieval, the values are updated to
  * reflect the graph's current time-zone.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author sirius
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AttributeDescription.class)
 public final class DateTimeAttributeDescriptionV0 extends AbstractAttributeDescription {
 

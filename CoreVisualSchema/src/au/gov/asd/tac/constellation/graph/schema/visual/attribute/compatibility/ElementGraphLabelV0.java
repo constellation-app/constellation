@@ -25,12 +25,12 @@ import java.util.List;
  * A description of a attributeName: the attribute from which the
  * attributeName's value is taken; color; size.
  * <p>
- * Note that this should no longer be used and only remains to support legacy
- * graph files.
+ * @deprecated Note that this should no longer be used and only remains to 
+ * support legacy graph files.
  *
  * @author algol
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 public final class ElementGraphLabelV0 implements Serializable {
 
     private final String attributeName;

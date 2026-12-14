@@ -134,7 +134,8 @@ public class GLVisualProcessorGraphTester {
         gct.graphChanged(null);
         try {
             Thread.sleep(3000);
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         try {
             WritableGraph wg = dualGraph.getWritableGraph("linkmode", false);
@@ -144,12 +145,14 @@ public class GLVisualProcessorGraphTester {
             } finally {
                 wg.commit();
             }
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         gct.graphChanged(null);
         try {
             Thread.sleep(2000);
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         try {
             WritableGraph wg = dualGraph.getWritableGraph("transmode", false);
@@ -159,12 +162,14 @@ public class GLVisualProcessorGraphTester {
             } finally {
                 wg.commit();
             }
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         gct.graphChanged(null);
         try {
             Thread.sleep(2000);
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         final int[] changed = {0, 1};
         try {
@@ -174,7 +179,8 @@ public class GLVisualProcessorGraphTester {
                 for (int i = 0; i < 10000; i++) {
                     try {
                         Thread.sleep(1);
-                    } catch (InterruptedException ex) {
+                    } catch (final InterruptedException ex) {
+                        // continue
                     }
                     wg.setObjectValue(blazeAttr, 0, new Blaze(((Blaze) wg.getObjectValue(blazeAttr, 0)).getAngle() + 1, ConstellationColor.BLUE));
                     wg = wg.flush(false);
@@ -183,7 +189,8 @@ public class GLVisualProcessorGraphTester {
             } finally {
                 wg.commit();
             }
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
     }
 }

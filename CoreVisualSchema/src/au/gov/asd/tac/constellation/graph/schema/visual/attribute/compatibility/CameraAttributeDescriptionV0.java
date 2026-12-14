@@ -26,12 +26,12 @@ import org.openide.util.lookup.ServiceProvider;
  * <p>
  * This is a legacy class, use {@link CameraAttributeDescription} instead.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author algol
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AttributeDescription.class)
 public final class CameraAttributeDescriptionV0 extends ObjectAttributeDescription {
 

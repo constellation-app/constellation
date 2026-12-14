@@ -29,12 +29,12 @@ import java.util.regex.Pattern;
  * <p>
  * Blazes consist of an angle, a color, and an icon.
  * <p>
- * Note that this should no longer be used and only remains to support legacy
- * graph files.
+ * @deprecated Note that this should no longer be used and only remains to 
+ * support legacy graph files.
  *
  * @author algol
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 public class BlazeV0 implements Serializable, Comparable<BlazeV0> {
 
     /**

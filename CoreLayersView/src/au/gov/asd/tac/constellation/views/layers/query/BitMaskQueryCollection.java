@@ -220,9 +220,9 @@ public class BitMaskQueryCollection {
                 final long queryCombinedBitMask = updateQueryBitmap(bitMask) & activeQueriesBitMask;
                 final long unionResult = bitMask & activeQueriesBitMask;
                 if (unionMode) {
-                    graph.setFloatValue(visibleAttributeId, elementId, (unionResult == 0 && queryCombinedBitMask == 0)? 0.0F : 1.0F); // union logic - accepts any match
+                    graph.setFloatValue(visibleAttributeId, elementId, (unionResult == 0 && queryCombinedBitMask == 0)? 0F : 1F); // union logic - accepts any match
                 } else {
-                    graph.setFloatValue(visibleAttributeId, elementId, (unionResult | queryCombinedBitMask) != activeQueriesBitMask ? 0.0F : 1.0F); // intersection logic - must match with all
+                    graph.setFloatValue(visibleAttributeId, elementId, (unionResult | queryCombinedBitMask) == activeQueriesBitMask ? 1F : 0F); // intersection logic - must match with all
                 }
             }
         }
