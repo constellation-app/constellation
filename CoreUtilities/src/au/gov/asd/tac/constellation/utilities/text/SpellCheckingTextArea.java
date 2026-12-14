@@ -19,6 +19,7 @@ import au.gov.asd.tac.constellation.preferences.ApplicationPreferenceKeys;
 import javax.swing.Timer;
 import java.time.Duration;
 import java.util.List;
+import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
 import javafx.application.Platform;
@@ -56,6 +57,7 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
     private static final Insets INSETS = new Insets(4, 8, 4, 8);
 
     private final SpellChecker spellChecker = new SpellChecker(this);
+    final CheckMenuItem toggleSpellCheckMenuItem = new CheckMenuItem("Turn On Spell Checking");
 
     protected static final String UNDERLINE_AND_HIGHLIGHT_STYLE = "-rtfx-background-color:derive(yellow,-30%);"
             + "-rtfx-underline-color: red; "
@@ -70,9 +72,19 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
     private int prevClampedScrollValue = -1; // Prevents infinite loop
     public static final float EPSILON = 0.1F;
 
+    private final boolean isSpellCheckEnabled;
+    private boolean useSpellCheck = true;
+
     public SpellCheckingTextArea(final boolean isSpellCheckEnabled) {
-        final boolean enableSpellChecking = PREFERENCES.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT) && isSpellCheckEnabled;
-        spellChecker.turnOffSpellChecking(!enableSpellChecking);
+        this.isSpellCheckEnabled = isSpellCheckEnabled;
+        useSpellCheck = PREFERENCES.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT) && isSpellCheckEnabled;
+
+        // Listner for spellchecking preference
+        PREFERENCES.addPreferenceChangeListener((final PreferenceChangeEvent evt) -> {
+            handlePrefChange(evt.getKey());
+        });
+
+        spellChecker.turnOffSpellChecking(!useSpellCheck);
 
         this.setAutoHeight(false);
         this.setWrapText(true);
@@ -81,14 +93,14 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         this.getStylesheets().add(css);
 
         this.setOnMouseClicked((final MouseEvent event) -> {
-            if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress()) {
+            if (useSpellCheck && event.getButton() == MouseButton.PRIMARY && event.isStillSincePress()) {
                 spellChecker.checkSpelling();
                 spellChecker.popUpSuggestionsListAction(event);
             }
         });
 
         // Set the right click context menu
-        final ContextMenu contextMenu = addRightClickContextMenu(enableSpellChecking);
+        final ContextMenu contextMenu = addRightClickContextMenu(useSpellCheck);
         this.setContextMenu(contextMenu);
 
         // May need to refactor exact type of timer, as this is java swing
@@ -98,7 +110,11 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         // Setup speckcheck to run after user stops typing
         this.multiPlainChanges()
                 .successionEnds(Duration.ofMillis(KEYBOARD_CHANGE_TIMER))
-                .subscribe(change -> spellChecker.checkSpelling());
+                .subscribe(change -> {
+                    if (useSpellCheck) {
+                        spellChecker.checkSpelling();
+                    }
+                });
 
         // Setup highlighting to run after user stops scrolling
         estimatedScrollYProperty().addListener((obs, oldVal, newVal) -> {
@@ -111,6 +127,21 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         calculateVisibleIndices(scrollValue.intValue(), (int) getHeight(), (int) getTotalHeightEstimate());
     }
 
+    private void handlePrefChange(final String prefKey) {
+        if (!ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING.equals(prefKey)) {
+            return;
+        }
+
+        useSpellCheck = this.isSpellCheckEnabled && PREFERENCES.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT);
+        System.out.println("useSpellCheck: " + useSpellCheck);
+        spellChecker.turnOffSpellChecking(!useSpellCheck);
+        toggleSpellCheckMenuItem.setSelected(useSpellCheck);
+
+        if (!useSpellCheck) {
+            clearStyles();
+        }
+    }
+
     public void forceRefreshVisibleText() {
         calculateVisibleIndices(scrollValue.intValue(), (int) getHeight(), (int) getTotalHeightEstimate(), true);
     }
@@ -121,7 +152,7 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
 
     private void calculateVisibleIndices(final int scroll, final int height, final int estHeight, final boolean force) {
         // Helps mitigate infinite loop stuff
-        if (estHeight == 0) {
+        if (!useSpellCheck || estHeight == 0) {
             return;
         }
 
@@ -197,6 +228,10 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
      * @param ends array of indexes to stop highlighting
      */
     public void highlightTextMultiple(final int[] starts, final int[] ends) {
+        if (!useSpellCheck) {
+            return;
+        }
+
         if (Platform.isFxApplicationThread()) {
             for (int i = 0; i < starts.length; i++) {
                 highlightText(starts[i], ends[i]);
@@ -251,12 +286,11 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         selectAllMenuItem.setOnAction(e -> this.selectAll());
 
         // CheckMenuItem to toggle turn On/Off Spell Checking. On by default
-        final CheckMenuItem toggleSpellCheckMenuItem = new CheckMenuItem("Turn On Spell Checking");
         toggleSpellCheckMenuItem.setSelected(enableSpellChecking);
 
         toggleSpellCheckMenuItem.setOnAction(event -> {
             final boolean enabled = toggleSpellCheckMenuItem.isSelected();
-            spellChecker.turnOffSpellChecking(!enabled);
+            PREFERENCES.putBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, enabled);
 
             if (enabled) {
                 spellChecker.checkSpellingForce();
