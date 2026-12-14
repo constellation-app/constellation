@@ -106,6 +106,28 @@ public class TreeArranger {
         }
 
         @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 89 * hash + vxId;
+            hash = 89 * hash + nChildren;
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final VxInfo other = (VxInfo) obj;
+            return this.vxId == other.vxId 
+                    && this.nChildren == other.nChildren;
+        }
+        
+        @Override
         public String toString() {
             return String.format("VxInfo[vxId=%d,nChildren=%d]", vxId, nChildren);
         }

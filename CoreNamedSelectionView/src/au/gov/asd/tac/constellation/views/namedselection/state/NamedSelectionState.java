@@ -198,7 +198,6 @@ public final class NamedSelectionState {
      * This calls the other update() with isSignificant=true.
      *
      * @param graph The graph to update.
-     * @param undoRedoManager The UndoRedo.Manager for the graph.
      * @param stateAttr The attribute id of the find_state attribute.
      * @param name The name of the undoable edit.
      *

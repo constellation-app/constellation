@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -485,6 +486,34 @@ public class SchemaVertexTypeUtilities {
                 return 1;
             }
             return 0;
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 37 * hash + Objects.hashCode(identifier);
+            hash = 37 * hash + Objects.hashCode(type);
+            hash = 37 * hash + Objects.hashCode(matchedText);
+            hash = 37 * hash + startIndex;
+            hash = 37 * hash + endIndex;
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final ExtractedVertexType other = (ExtractedVertexType) obj;
+            return this.startIndex == other.startIndex
+                    && this.endIndex == other.endIndex
+                    && Objects.equals(this.identifier, other.identifier)
+                    && Objects.equals(this.matchedText, other.matchedText)
+                    && Objects.equals(this.type, other.type);
         }
     }
 }

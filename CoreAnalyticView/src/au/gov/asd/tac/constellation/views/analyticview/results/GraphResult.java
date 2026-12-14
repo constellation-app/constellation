@@ -18,6 +18,7 @@ package au.gov.asd.tac.constellation.views.analyticview.results;
 import au.gov.asd.tac.constellation.graph.GraphElementType;
 import au.gov.asd.tac.constellation.views.analyticview.results.GraphResult.GraphScore;
 import java.util.Collection;
+import java.util.Objects;
 
 /**
  * Stores {@link GraphScore} objects which represent a float score which applies
@@ -75,6 +76,28 @@ public class GraphResult extends AnalyticResult<GraphScore> {
         @Override
         public int compareTo(final GraphScore other) {
             return Float.compare(other.score, this.score);
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 53 * hash + Objects.hashCode(type);
+            hash = 53 * hash + Float.floatToIntBits(score);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final GraphScore other = (GraphScore) obj;
+            return Float.floatToIntBits(this.score) == Float.floatToIntBits(other.score)
+                    && Objects.equals(this.type, other.type);
         }
     }
 }

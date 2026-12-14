@@ -94,4 +94,24 @@ public class GraphAttributeParameterValue extends ParameterValue implements Comp
             }
         }
     }
+
+    @Override
+    public int hashCode() {
+        int hash = 5;
+        hash = 97 * hash + Objects.hashCode(attribute);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final GraphAttributeParameterValue other = (GraphAttributeParameterValue) obj;
+        return Objects.equals(this.attribute, other.attribute);
+    }
 }

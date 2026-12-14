@@ -17,6 +17,7 @@ package au.gov.asd.tac.constellation.views.analyticview.results;
 
 import au.gov.asd.tac.constellation.graph.GraphElementType;
 import au.gov.asd.tac.constellation.views.analyticview.results.FactResult.ElementFact;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -74,6 +75,28 @@ public class FactResult extends AnalyticResult<ElementFact> {
         public int compareTo(final ElementFact other) {
             final int factComparison = other.factName.compareTo(this.factName);
             return factComparison == 0 ? Boolean.compare(other.factValue, this.factValue) : factComparison;
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 3;
+            hash = 67 * hash + Objects.hashCode(factName);
+            hash = 67 * hash + (factValue ? 1 : 0);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final ElementFact other = (ElementFact) obj;
+            return this.factValue == other.factValue
+                    && Objects.equals(this.factName, other.factName);
         }
     }
 }

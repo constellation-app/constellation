@@ -98,4 +98,38 @@ public class TreeLeaf extends TreeElement implements Comparable<TreeLeaf> {
         }
         return this.datetime == o.datetime ? 0 : 1;
     }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 79 * hash + id;
+        hash = 79 * hash + (int) (datetime ^ (datetime >>> 32));
+        hash = 79 * hash + lowerDisplayPos;
+        hash = 79 * hash + upperDisplayPos;
+        hash = 79 * hash + vertexIdA;
+        hash = 79 * hash + vertexIdB;
+        hash = 79 * hash + selectionCount;
+        hash = 79 * hash + (nodesSelected ? 1 : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final TreeLeaf other = (TreeLeaf) obj;
+        return this.id == other.id
+                && this.datetime == other.datetime
+                && this.lowerDisplayPos == other.lowerDisplayPos
+                && this.upperDisplayPos == other.upperDisplayPos
+                && this.vertexIdA == other.vertexIdA
+                && this.vertexIdB == other.vertexIdB
+                && this.selectionCount == other.selectionCount
+                && this.nodesSelected == other.nodesSelected;
+    }
 }

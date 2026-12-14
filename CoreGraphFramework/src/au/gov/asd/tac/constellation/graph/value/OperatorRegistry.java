@@ -17,6 +17,7 @@ package au.gov.asd.tac.constellation.graph.value;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -147,6 +148,28 @@ public class OperatorRegistry {
                 return 0;
             }
         }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 47 * hash + Objects.hashCode(parameterClass);
+            hash = 47 * hash + Objects.hashCode(function);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final FunctionRecord<?, ?> other = (FunctionRecord<?, ?>) obj;
+            return Objects.equals(this.parameterClass, other.parameterClass)
+                    && Objects.equals(this.function, other.function);
+        }
     }
 
     private static class BiFunctionRecord<P1, P2, R> implements Comparable<BiFunctionRecord<P1, P2, R>> {
@@ -190,6 +213,30 @@ public class OperatorRegistry {
             } else {
                 return 0;
             }
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 5;
+            hash = 29 * hash + Objects.hashCode(parameter1Class);
+            hash = 29 * hash + Objects.hashCode(parameter2Class);
+            hash = 29 * hash + Objects.hashCode(biFunction);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final BiFunctionRecord<?, ?, ?> other = (BiFunctionRecord<?, ?, ?>) obj;
+            return Objects.equals(this.parameter1Class, other.parameter1Class)
+                    && Objects.equals(this.parameter2Class, other.parameter2Class)
+                    && Objects.equals(this.biFunction, other.biFunction);
         }
     }
 }

@@ -17,6 +17,7 @@ package au.gov.asd.tac.constellation.plugins.update;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * An UpdateComponent is a pattern for responding to a specific type of update
@@ -183,6 +184,36 @@ public abstract class UpdateComponent<U> implements Comparable<UpdateComponent<U
         return Integer.compare(id, o.id);
     }
 
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 67 * hash + Objects.hashCode(name);
+        hash = 67 * hash + stage;
+        hash = 67 * hash + position;
+        hash = 67 * hash + id;
+        hash = 67 * hash + Objects.hashCode(parents);
+        hash = 67 * hash + Objects.hashCode(children);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final UpdateComponent<?> other = (UpdateComponent<?>) obj;
+        return this.stage == other.stage
+                && this.position == other.position
+                && this.id == other.id
+                && Objects.equals(this.name, other.name)
+                && Objects.equals(this.parents, other.parents)
+                && Objects.equals(this.children, other.children);
+    }
+    
     /**
      * Responds to an update on a specific thread if required.
      * <p>

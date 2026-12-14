@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import org.eclipse.collections.api.set.primitive.MutableIntSet;
@@ -323,6 +324,34 @@ public class FastNewman {
             } else {
                 return Integer.compare(hashCode(), o.hashCode());
             }
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 59 * hash + Objects.hashCode(highGroup);
+            hash = 59 * hash + Objects.hashCode(lowGroup);
+            hash = 59 * hash + Float.floatToIntBits(weight);
+            hash = 59 * hash + Float.floatToIntBits(deltaQ);
+            hash = 59 * hash + (this.initial ? 1 : 0);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final Link other = (Link) obj;
+            return Float.floatToIntBits(this.weight) == Float.floatToIntBits(other.weight)
+                    && Float.floatToIntBits(this.deltaQ) == Float.floatToIntBits(other.deltaQ)
+                    && this.initial == other.initial
+                    && Objects.equals(this.highGroup, other.highGroup)
+                    && Objects.equals(this.lowGroup, other.lowGroup);
         }
     }
 }

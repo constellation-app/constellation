@@ -17,6 +17,7 @@ package au.gov.asd.tac.constellation.graph.value;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 
 /**
@@ -112,6 +113,30 @@ public class AccessRegistry<D> {
             }
         }
 
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 97 * hash + Objects.hashCode(sourceClass);
+            hash = 97 * hash + Objects.hashCode(destinationClass);
+            hash = 97 * hash + Objects.hashCode(function);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final FunctionRecord<?, ?> other = (FunctionRecord<?, ?>) obj;
+            return Objects.equals(this.sourceClass, other.sourceClass)
+                    && Objects.equals(this.destinationClass, other.destinationClass)
+                    && Objects.equals(this.function, other.function);
+        }
+        
         @Override
         public String toString() {
             return sourceClass.getCanonicalName() + " -> " + destinationClass.getCanonicalName();

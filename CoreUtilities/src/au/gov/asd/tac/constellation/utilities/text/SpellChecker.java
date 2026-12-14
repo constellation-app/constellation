@@ -21,10 +21,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
-import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
@@ -549,7 +549,7 @@ public final class SpellChecker {
     }
 
     protected List<Match> getMatches() {
-        return matches;
+        return Collections.unmodifiableList(matches);
     }
 
     /**
@@ -581,7 +581,7 @@ public final class SpellChecker {
         }
 
         public List<String> getSuggestedReplacements() {
-            return suggestedReplacements;
+            return Collections.unmodifiableList(suggestedReplacements);
         }
 
         public String getSpecificRuleId() {
