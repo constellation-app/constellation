@@ -19,6 +19,8 @@ import au.gov.asd.tac.constellation.preferences.ApplicationPreferenceKeys;
 import javax.swing.Timer;
 import java.time.Duration;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.Preferences;
 import java.util.stream.Collectors;
@@ -52,6 +54,7 @@ import org.openide.util.NbPreferences;
  */
 public class SpellCheckingTextArea extends InlineCssTextArea {
 
+    private static final Logger LOGGER = Logger.getLogger(SpellCheckingTextArea.class.getName());
     private static final Preferences PREFERENCES = NbPreferences.forModule(ApplicationPreferenceKeys.class);
     public static final double EXTRA_HEIGHT = 3;
     private static final Insets INSETS = new Insets(4, 8, 4, 8);
@@ -133,7 +136,6 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         }
 
         useSpellCheck = this.isSpellCheckEnabled && PREFERENCES.getBoolean(ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING, ApplicationPreferenceKeys.ENABLE_SPELL_CHECKING_DEFAULT);
-        System.out.println("useSpellCheck: " + useSpellCheck);
         spellChecker.turnOffSpellChecking(!useSpellCheck);
         toggleSpellCheckMenuItem.setSelected(useSpellCheck);
 
@@ -214,11 +216,16 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
      * @param end the index to stop highlighting
      */
     protected void highlightText(final int start, final int end) {
-        final String text = getText();
-        if (StringUtils.isEmpty(text) || start > text.length() || end > text.length()) {
-            return;
+        try {
+            final String text = getText();
+            if (StringUtils.isEmpty(text) || start > text.length() || end > text.length() || start < 0 || end < 0) {
+                return;
+            }
+            setStyle(start, end, UNDERLINE_AND_HIGHLIGHT_STYLE);
+        } catch (final IndexOutOfBoundsException ex) {
+            // Happens rarely, race condition in setStyle
+            LOGGER.log(Level.INFO, ex.getMessage(), ex);
         }
-        setStyle(start, end, UNDERLINE_AND_HIGHLIGHT_STYLE);
     }
 
     /**
@@ -251,11 +258,20 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
      */
     public void clearStyles() {
         if (Platform.isFxApplicationThread()) {
-            clearStyle(0, getLength());
+            clearStylesWithCatch();
             return;
         }
 
-        Platform.runLater(() -> clearStyle(0, getLength()));
+        Platform.runLater(() -> clearStylesWithCatch());
+    }
+
+    private void clearStylesWithCatch() {
+        try {
+            clearStyle(0, getLength());
+        } catch (final IndexOutOfBoundsException ex) {
+            // Happens rarely, race condition in clearStyle
+            LOGGER.log(Level.INFO, ex.getMessage(), ex);
+        }
     }
 
     public final void setTooltip(final Tooltip tooltip) {
