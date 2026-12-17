@@ -56,7 +56,6 @@ public final class SpellChecker {
     private static Object langToolStatic;
     private Object spellingCheckRule;
     private final Label labelMessage = new Label();
-    private boolean turnOffSpellChecking = false;
     private int startOfMisspelledTextUnderCursor;
     private int endOfMisspelledTextUnderCursor;
     private String specificRuleId;
@@ -215,7 +214,7 @@ public final class SpellChecker {
         synchronized (matches) {
             final String inputText = textArea.getText();
 
-            if (langTool == null || turnOffSpellChecking || StringUtils.isBlank(inputText)) {
+            if (langTool == null || StringUtils.isBlank(inputText)) {
                 clear();
                 return;
             }
@@ -411,10 +410,6 @@ public final class SpellChecker {
      * @param event
      */
     public synchronized void popUpSuggestionsListAction(final MouseEvent event) {
-        if (turnOffSpellChecking) {
-            return;
-        }
-
         contextMenu.hide();
 
         try {
@@ -497,10 +492,6 @@ public final class SpellChecker {
             }
         }
         return false;
-    }
-
-    public void turnOffSpellChecking(final boolean turnOffSpellChecking) {
-        this.turnOffSpellChecking = turnOffSpellChecking;
     }
 
     public void addWordsToIgnore() {
