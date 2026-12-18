@@ -260,17 +260,6 @@ public class GlyphRectangleBufferNGTest {
 
     /**
      * Convenience method use to add a consistent first image to the buffer each time.
-     * Correct rectangle coordinates can be created using the code below:
-     * 
-     * float[] expectedCoordinates = new float[256 * 4];
-     * This is the position of the min x, min y coordinates and the width, height of the
-     * rectangle as a proportion of the width or height of the buffer.
-     * expectedCoordinates[0] = (float) 0.02; //min x
-     * expectedCoordinates[1] = (float) 0.02; // min y
-     * expectedCoordinates[2] = (float) 0.4; // width
-     * expectedCoordinates[3] = (float) 0.05; // height
-     * 
-     * These values are tested in testAddRectNewImage
      * 
      * @return 
      */
@@ -281,21 +270,6 @@ public class GlyphRectangleBufferNGTest {
     /**
      * Convenience method used to add a two images to the buffer such that
      * the second image has exceeded the width of the buffer.
-     * Correct rectangle coordinates can be creates using the code below:
-     * 
-     * float[] expectedCoordinates = new float[256 * 4];
-     * First 4 values the same as those in testAddRectNewImage
-     * expectedCoordinates[0] = (float) 0.02; //min x
-     * expectedCoordinates[1] = (float) 0.02; // min y
-     * expectedCoordinates[2] = (float) 0.4; // width
-     * expectedCoordinates[3] = (float) 0.05; // height
-     * Same min x, min y below bottom of first image
-     * expectedCoordinates[4] = (float) 0.02;
-     * expectedCoordinates[5] = (float) 0.09;
-     * expectedCoordinates[6] = (float) 0.65;
-     * expectedCoordinates[7] = (float) 0.05;
-     * 
-     * These values are tested in testAddRectExceedWidth
      * 
      * @return 
      */
@@ -312,28 +286,6 @@ public class GlyphRectangleBufferNGTest {
      * Convenience method used to add a three images to the buffer such that
      * the second image has exceeded the width of the buffer and the third
      * image exceed the height of the buffer.
-     * Correct rectangle coordinates can be creates using the code below:
-     * 
-     * float[] expectedCoordinates = new float[256 * 4];
-     * First 4 values the same as those in testAddRectNewImage
-     * expectedCoordinates[0] = (float) 0.02; //min x
-     * expectedCoordinates[1] = (float) 0.02; // min y
-     * expectedCoordinates[2] = (float) 0.4; // width
-     * expectedCoordinates[3] = (float) 0.05; // height
-     * Same min x, min y below bottom of first image
-     * expectedCoordinates[4] = (float) 0.02;
-     * expectedCoordinates[5] = (float) 0.09;
-     * expectedCoordinates[6] = (float) 0.65;
-     * expectedCoordinates[7] = (float) 0.05;
-     * The next 4 belong the image on the new buffer. The "page" is encoded
-     * on the min x value as the integer. Otherwise min x and y should be
-     * the same as for the first image
-     * expectedCoordinates[8] = (float) 1.02; //min x
-     * expectedCoordinates[9] = (float) 0.02; // min y
-     * expectedCoordinates[10] = (float) 0.5; // width
-     * expectedCoordinates[11] = (float) 0.95; // height
-     * 
-     * These values are tested in testAddRectExceedHeight
      * 
      * @return 
      */
