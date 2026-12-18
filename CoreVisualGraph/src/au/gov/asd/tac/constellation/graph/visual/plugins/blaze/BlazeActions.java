@@ -267,7 +267,7 @@ public final class BlazeActions extends AbstractAction implements Presenter.Tool
             presetCustomBlazeItems[idx] = new JMenuItem("Preset" + idx);
             presetCustomBlazeItems[idx].setIcon(ImageUtilities.loadImageIcon(ADD_RECENT_BLAZE_ICON, false));
             presetCustomBlazeItems[idx].setActionCommand(ADD_PRESET_BLAZE_ACTION + idx);
-            presetCustomBlazeItems[idx].addActionListener(BlazeActions.this);
+            presetCustomBlazeItems[idx].addActionListener(this);
             presetCustomBlazeItems[idx].setVisible(false);
             menu.add(presetCustomBlazeItems[idx]);
         }
@@ -275,13 +275,13 @@ public final class BlazeActions extends AbstractAction implements Presenter.Tool
         final JMenuItem colorBlazeItem = new JMenuItem("Add Custom Blazes");
         colorBlazeItem.setIcon(ImageUtilities.loadImageIcon(ADD_CUSTOM_BLAZE_ICON, false));
         colorBlazeItem.setActionCommand(ADD_CUSTOM_BLAZE_ACTION);
-        colorBlazeItem.addActionListener(BlazeActions.this);
+        colorBlazeItem.addActionListener(this);
         menu.add(colorBlazeItem);
 
         final JMenuItem removeBlazeItem = new JMenuItem("Remove Blazes");
         removeBlazeItem.setIcon(ImageUtilities.loadImageIcon(REMOVE_BLAZE_ICON, false));
         removeBlazeItem.setActionCommand(REMOVE_BLAZES_ACTION);
-        removeBlazeItem.addActionListener(BlazeActions.this);
+        removeBlazeItem.addActionListener(this);
         menu.add(removeBlazeItem);
 
         this.sizeSlider = new SliderMenuItem("Size");
@@ -302,7 +302,7 @@ public final class BlazeActions extends AbstractAction implements Presenter.Tool
         menuBar.add(menu);
         panel.add(menuBar, BorderLayout.CENTER);
 
-        GraphManager.getDefault().addGraphManagerListener(BlazeActions.this);
+        GraphManager.getDefault().addGraphManagerListener(this);
     }
 
     private void setBlazeProperties(final float size, final float opacity) {

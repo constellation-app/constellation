@@ -65,8 +65,8 @@ public class StoreGraph extends LockingTarget implements GraphWriteMethods, Seri
 
     private static final int HIGH_BIT = 0x80000000;
     private static final int LOW_BITS = 0x7FFFFFFF;
-    private static final int[] CATEGORY_TO_STATE = new int[]{6, 4, 5, 1, 3, 7, 2};
-    private static final int[] STATE_TO_CATEGORY = new int[]{-1, 3, 6, 4, 1, 2, 0, 5};
+    private static final int[] CATEGORY_TO_STATE = {6, 4, 5, 1, 3, 7, 2};
+    private static final int[] STATE_TO_CATEGORY = {-1, 3, 6, 4, 1, 2, 0, 5};
 
     private final ElementStore vStore;
     private final ElementStore lStore;
@@ -103,9 +103,9 @@ public class StoreGraph extends LockingTarget implements GraphWriteMethods, Seri
     private final ElementKeySet[] primaryKeyIndices;
     private final String id;
     private final Schema schema;
-    private ElementList[] removedFromKeys = new ElementList[GraphElementType.values().length];
+    private final ElementList[] removedFromKeys = new ElementList[GraphElementType.values().length];
     private GraphElementMerger graphElementMerger;
-    private NativeValue oldValue = new NativeValue();
+    private final NativeValue oldValue = new NativeValue();
     private GraphEdit graphEdit;
 
     // For cleaning up object for garbage collection. Replaced finalize
@@ -364,10 +364,10 @@ public class StoreGraph extends LockingTarget implements GraphWriteMethods, Seri
         this.attributeIndices = new GraphIndex[original.attributeIndices.length];
         Arrays.fill(this.attributeIndices, AttributeDescription.NULL_GRAPH_INDEX);
         for (final GraphElementType elementType : GraphElementType.values()) {
-            int attributeCount = StoreGraph.this.getAttributeCount(elementType);
+            int attributeCount = getAttributeCount(elementType);
             for (int i = 0; i < attributeCount; i++) {
-                int attribute = StoreGraph.this.getAttribute(elementType, i);
-                StoreGraph.this.setAttributeIndexType(attribute, original.attributeIndexTypes[attribute]);
+                final int attribute = getAttribute(elementType, i);
+                setAttributeIndexType(attribute, original.attributeIndexTypes[attribute]);
             }
         }
 

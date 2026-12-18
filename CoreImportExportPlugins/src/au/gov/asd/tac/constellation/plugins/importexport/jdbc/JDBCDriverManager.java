@@ -33,11 +33,11 @@ public class JDBCDriverManager {
     
     private static final Logger LOGGER = Logger.getLogger(JDBCDriverManager.class.getName());
 
-    static JDBCDriverManager driverManager = null;
+    private static JDBCDriverManager driverManager = null;
 
-    private Map<String, JDBCDriver> driversMap = new HashMap<>();
-    File driversDir;
-    private SQLiteDBManager sql;
+    private final Map<String, JDBCDriver> driversMap = new HashMap<>();
+    private final File driversDir;
+    private final SQLiteDBManager sql;
 
     private JDBCDriverManager() {
         //load drivers from db

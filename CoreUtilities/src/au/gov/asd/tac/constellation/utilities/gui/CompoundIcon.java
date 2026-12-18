@@ -35,9 +35,9 @@ public class CompoundIcon implements Icon {
     }
 
     private static final float CENTER = 0.5F;
-    private Icon[] icons;
-    private Axis axis;
-    private int gap;
+    private final Icon[] icons;
+    private final Axis axis;
+    private final int gap;
     private float alignmentX = CENTER;
     private float alignmentY = CENTER;
 

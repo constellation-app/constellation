@@ -152,7 +152,7 @@ public class HistogramPaneNGTest {
         final Bin[] bins = binCollection.getBins();
 
         for (final Bin bin : bins) {
-            assertFalse(bin.getIsActivated());
+            assertFalse(bin.isActivated());
         }
     }
 

@@ -42,12 +42,12 @@ import org.openide.util.lookup.ServiceProvider;
  * single instantiation has been enforced in setCapacity(). This should be
  * removed in future versions.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author algol
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AttributeDescription.class)
 public final class TimeZoneAttributeDescriptionV0 extends AbstractAttributeDescription {
 

@@ -115,7 +115,8 @@ public class TextPluginInteraction implements PluginInteraction {
     public void setProgressTimestamp(boolean addTimestamp) throws InterruptedException {
         final SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
         final Date date = new Date();
-        LOGGER.log(Level.INFO, "time={0}", format.format(date));
+        final String dateString = format.format(date);
+        LOGGER.log(Level.INFO, "time={0}", dateString);
     }
 
 }

@@ -76,7 +76,7 @@ public class DestinationPane extends GridPane {
         final ComboBox<ImportDestination<?>> graphComboBox = new ComboBox<>();
         graphComboBox.setItems(destinations);
         graphComboBox.setOnAction((final ActionEvent t)
-                -> DestinationPane.this.importController.setDestination(graphComboBox.getSelectionModel().getSelectedItem()));
+                -> this.importController.setDestination(graphComboBox.getSelectionModel().getSelectedItem()));
         graphComboBox.getSelectionModel().select(defaultDestination);
         GridPane.setConstraints(graphComboBox, 0, 0);
 

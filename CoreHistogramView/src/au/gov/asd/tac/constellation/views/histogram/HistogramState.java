@@ -83,33 +83,33 @@ public final class HistogramState {
      */
     public final class GraphElementState {
 
-        private AttributeType attributeType = AttributeType.ATTRIBUTE;
-        private String attribute = null;
-        private BinFormatter binFormatter = BinFormatter.DEFAULT_BIN_FORMATTER;
+        private AttributeType elementAttributeType = AttributeType.ATTRIBUTE;
+        private String elementAttribute = null;
+        private BinFormatter elementBinFormatter = BinFormatter.DEFAULT_BIN_FORMATTER;
         private PluginParameters parameters = null;
 
         private AttributeType getAttributeType() {
-            return attributeType;
+            return elementAttributeType;
         }
 
         private void setAttributeType(final AttributeType attributeType) {
-            this.attributeType = attributeType;
+            this.elementAttributeType = attributeType;
         }
 
         private String getAttribute() {
-            return attribute;
+            return elementAttribute;
         }
 
         private void setAttribute(final String attribute) {
-            this.attribute = attribute;
+            this.elementAttribute = attribute;
         }
 
         private BinFormatter getBinFormatter() {
-            return binFormatter;
+            return elementBinFormatter;
         }
 
         private void setBinFormatter(final BinFormatter binFormatter) {
-            this.binFormatter = binFormatter;
+            this.elementBinFormatter = binFormatter;
         }
 
         private PluginParameters getBinFormatterParameters() {

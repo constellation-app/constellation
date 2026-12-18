@@ -62,7 +62,7 @@ public class ItemsDialog<T> extends ConstellationDialog {
     
     private static final Logger LOGGER = Logger.getLogger(ItemsDialog.class.getName());
 
-    private TableView<ItemsRow<T>> table;
+    private final TableView<ItemsRow<T>> table;
     private final Button okButton;
     private final Button cancelButton;
 

@@ -130,7 +130,7 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         // Calculate what percent of the text box is currently viewable
         final float percentViewable = (float) height / textHeight;
 
-        if (percentViewable >= 1f) {
+        if (percentViewable >= 1F) {
             spellChecker.setVisibleIndices(0, length);
             return;
         }
@@ -150,8 +150,7 @@ public class SpellCheckingTextArea extends InlineCssTextArea {
         // How far down is the middle of the user's view (e.g 0.5 is half way down)
         final float viewMidPercent = (float) clampedScroll / textHeight;
 
-        // Calculate what the lower and upper values of the "viewable percent" translate to as text indecies
-        //final int viewMidindex = Math.round(length * viewMidPercent);
+        // Calculate what the lower and upper values of the "viewable percent" translate to as text indicies
         final float lower = Math.max(0F, viewMidPercent - halfVisiblePercent - EPSILON);
         final float upper = Math.min(1F, viewMidPercent + halfVisiblePercent + EPSILON);
 

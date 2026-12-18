@@ -816,10 +816,10 @@ public class ContentTokenizingServices {
 
             private class PermutationGenerationState {
 
-                private int n;
-                private int k;
-                private boolean ordered;
-                private BitSet availableObjects;
+                private final int n;
+                private final int k;
+                private final boolean ordered;
+                private final BitSet availableObjects;
                 private int currentIndex = 0;
                 private int[] permutation;
 

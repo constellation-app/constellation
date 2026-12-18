@@ -35,7 +35,7 @@ public class ScatterPlotPane extends BorderPane {
     public ScatterPlotPane(final ScatterPlotTopComponent parent) {
         this.scatterPlot = parent;
 
-        this.scatterOptions = new ScatterOptionsPane(ScatterPlotPane.this);
+        this.scatterOptions = new ScatterOptionsPane(this);
         try {
             scatterOptions.refreshOptions(scatterPlot.getState());
         } catch (final InterruptedException e) {
@@ -44,7 +44,7 @@ public class ScatterPlotPane extends BorderPane {
         }
         VBox.setVgrow(scatterOptions, Priority.NEVER);
 
-        this.scatterChart = new ScatterChartPane(ScatterPlotPane.this);
+        this.scatterChart = new ScatterChartPane(this);
         try {
             scatterChart.refreshChart(scatterPlot.getState());
         } catch (final InterruptedException e) {

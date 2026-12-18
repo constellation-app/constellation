@@ -216,7 +216,7 @@ public class NodeBase {
     }
 
     public Iterable<NodeBase> getChildren() {
-        return () -> new ChildrenIterator(NodeBase.this);
+        return () -> new ChildrenIterator(this);
     }
 
     @Override

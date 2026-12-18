@@ -163,12 +163,10 @@ public abstract class RecordStoreQueryPlugin extends SimpleQueryPlugin {
             // If the query thread throws an exception then cancel the plugin.
         } catch (ExecutionException ex) {
             final Throwable cause = ex.getCause();
-            if (cause instanceof RuntimeException runtimeException) {
-                throw runtimeException;
-            } else if (cause instanceof PluginException pluginException) {
-                throw pluginException;
-            } else {
-                throw new RuntimeException(ex);
+            switch (cause) {
+                case RuntimeException runtimeException -> throw runtimeException;
+                case PluginException pluginException -> throw pluginException;
+                default -> throw new RuntimeException(ex);
             }
         }
     }

@@ -125,8 +125,8 @@ public class Conversation {
     private ConversationContributionProviderListener contributorListener = null;
     private ConversationSenderAttributeListener senderAttributeListener = null;
 
-    private Set<ConversationContributionProvider> contributingContributionProviders = new TreeSet<>();
-    private List<String> possibleSenderAttributes = new ArrayList<>();
+    private final Set<ConversationContributionProvider> contributingContributionProviders = new TreeSet<>();
+    private final List<String> possibleSenderAttributes = new ArrayList<>();
 
     // Thread names.
     private static final String CONVERSATION_VIEW_VISIBILITY_THREAD_NAME = "Conversation View: Visibility Updater";

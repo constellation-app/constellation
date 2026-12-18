@@ -49,7 +49,7 @@ public class IconSelector extends Stage {
     private final HBox hbox = new HBox();
     private TreeView<String> categoryTreeView;
     private ListView<IconNode> iconListView;
-    private ConstellationIcon icon;
+    private final ConstellationIcon icon;
 
     private final TreeItem<String> rootNode = new TreeItem<>("Icons");
 

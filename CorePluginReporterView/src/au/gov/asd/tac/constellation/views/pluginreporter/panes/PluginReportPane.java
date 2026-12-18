@@ -172,7 +172,7 @@ public class PluginReportPane extends BorderPane implements PluginReportListener
         saveToClipboardItem.setOnAction((ActionEvent event) -> saveToClipboard());
         contextMenu.getItems().addAll(saveToClipboardItem);
         setOnContextMenuRequested((ContextMenuEvent event) -> {
-            contextMenu.show(PluginReportPane.this, event.getScreenX(), event.getScreenY());
+            contextMenu.show(this, event.getScreenX(), event.getScreenY());
             event.consume();
         });
         setOnMouseClicked((MouseEvent event) -> contextMenu.hide());
@@ -337,7 +337,7 @@ public class PluginReportPane extends BorderPane implements PluginReportListener
      */
     public void updateChildren() {
         Platform.runLater(() -> {
-            synchronized (PluginReportPane.this) {
+            synchronized (this) {
                 while (nextChild < pluginReport.getUChildReports().size()) {
                     PluginReport childReport = pluginReport.getUChildReports().get(nextChild++);
 

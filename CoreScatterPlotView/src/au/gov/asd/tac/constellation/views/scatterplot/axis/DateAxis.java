@@ -56,7 +56,7 @@ public class DateAxis extends Axis<Date> {
     private Date minDate;
     private Date maxDate;
 
-    private ObjectProperty<Date> lowerBound = new ObjectPropertyBase<Date>() {
+    private final ObjectProperty<Date> lowerBound = new ObjectPropertyBase<Date>() {
         @Override
         protected void invalidated() {
             if (!isAutoRanging()) {
@@ -76,7 +76,7 @@ public class DateAxis extends Axis<Date> {
         }
     };
 
-    private ObjectProperty<Date> upperBound = new ObjectPropertyBase<Date>() {
+    private final ObjectProperty<Date> upperBound = new ObjectPropertyBase<Date>() {
         @Override
         protected void invalidated() {
             if (!isAutoRanging()) {

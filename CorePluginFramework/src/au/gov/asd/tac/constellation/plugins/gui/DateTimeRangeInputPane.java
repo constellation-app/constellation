@@ -657,14 +657,14 @@ public final class DateTimeRangeInputPane extends Pane {
             final int off1 = z1.getOffset().getTotalSeconds();
             final int off2 = z2.getOffset().getTotalSeconds();
             if (off1 != off2) {
-                return off1 - off2;
+                return Integer.compare(off1, off2);
             }
 
             return zi1.getId().compareTo(zi2.getId());
         });
 
         final ObservableList<String> zones = FXCollections.observableArrayList();
-        zoned.stream().forEach(zi -> {
+        zoned.forEach(zi -> {
             final ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, zi);
             zones.add(String.format("%s %s [%s]", zdt.format(zf), zi.getId(), zi.getDisplayName(TextStyle.FULL, Locale.getDefault())));
         });

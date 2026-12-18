@@ -490,17 +490,17 @@ public final class FloatArray implements Iterable<Float> {
      */
     public class Itr implements Iterator<Float> {
 
-        final int size;
+        final int itrSize;
         int cursor;
 
         Itr() {
             cursor = 0;
-            size = size();
+            itrSize = size();
         }
 
         @Override
         public boolean hasNext() {
-            return cursor < size;
+            return cursor < itrSize;
         }
 
         @Override

@@ -174,10 +174,13 @@ public class Hashmod {
     }
 
     public String getCSVHeader(final int col) {
-        final String[] headers = getCSVFileHeaders();
-        if (headers != null && headers.length > col) {
-            return headers[col];
+        if (col >= 0) {
+            final String[] headers = getCSVFileHeaders();
+            if (headers != null && headers.length > col) {
+                return headers[col];
+            }
         }
+        
         return null;
     }
 

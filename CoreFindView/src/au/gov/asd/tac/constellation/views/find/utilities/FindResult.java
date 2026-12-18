@@ -196,7 +196,12 @@ public class FindResult {
         }
         final FindResult other = (FindResult) obj;
 
-        return this.id == other.id && this.graphId.equals(other.graphId);
+        return this.id == other.id
+                && this.uid == other.uid 
+                && Objects.equals(this.type, other.type)
+                && Objects.equals(this.attributeName, other.attributeName)
+                && Objects.equals(this.value, other.value)
+                && this.graphId.equals(other.graphId);
     }
 
     @Override

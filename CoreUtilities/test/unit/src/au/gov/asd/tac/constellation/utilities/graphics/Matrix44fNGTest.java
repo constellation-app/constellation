@@ -287,8 +287,7 @@ public class Matrix44fNGTest {
      */
     @Test
     public void testMultiplyFloat() {
-        final float[] expected
-                = new float[]{476454F, 478008F, 479562F, 481116F};
+        final float[] expected = {476454F, 478008F, 479562F, 481116F};
 
         final Matrix44f m = copyMatrix(M1);
         final float[] f = m.multiply(F1, F2, F3, F4);

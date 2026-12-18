@@ -35,6 +35,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.io.IOUtils;
@@ -106,7 +107,7 @@ public abstract class GlobalParameters {
                     .map(PositionalPluginParameter::getParameter)
                     .forEach(parameter -> globalParameters.addParameter(parameter));
 
-            globalParametersObjects.stream().forEach(globalParametersObject -> 
+            globalParametersObjects.forEach(globalParametersObject -> 
                 globalParametersObject.postProcess(globalParameters)
             );
             
@@ -205,6 +206,28 @@ public abstract class GlobalParameters {
         @Override
         public int compareTo(final PositionalPluginParameter o) {
             return Integer.compare(position, o.position);
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 5;
+            hash = 41 * hash + Objects.hashCode(parameter);
+            hash = 41 * hash + position;
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final PositionalPluginParameter other = (PositionalPluginParameter) obj;
+            return this.position == other.position
+                    && Objects.equals(this.parameter, other.parameter);
         }
     }
 }

@@ -31,13 +31,12 @@ import java.util.Arrays;
  * The string representation of an attribute value of this type consists is a
  * comma-separated list of attribute names.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files. 
  *
  * @author algol
  */
-@Deprecated
-//@ServiceProvider(service = AttributeDescription.class)
+@Deprecated(forRemoval = false)
 public final class AttrListAttributeDescriptionV0 extends AbstractAttributeDescription {
 
     private static final String DEFAULT_VALUE = null;

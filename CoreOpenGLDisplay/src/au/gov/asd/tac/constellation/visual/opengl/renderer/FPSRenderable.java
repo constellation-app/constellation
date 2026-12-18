@@ -132,7 +132,7 @@ public class FPSRenderable implements GLRenderable {
     public void reshape(final int x, final int y, final int width, final int height) {
 
         // whenever the drawable shape changes, recalculate the place where the fps is drawn
-        final int[] viewport = new int[]{x, y, width, height};
+        final int[] viewport = {x, y, width, height};
         final int dx = width / 2 - FPS_OFFSET;
         final int dy = height / 2 - FPS_OFFSET;
         pxScale = calculateXProjectionScale(viewport);

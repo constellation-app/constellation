@@ -174,7 +174,7 @@ public class FloatArrayNGTest {
     public void testArray() {
         final FloatArray f = new FloatArray();
         f.add(F3, F1, F4, F2);
-        final float[] expected = new float[] {F3, F1, F4, F2};
+        final float[] expected = {F3, F1, F4, F2};
         
         // safe copy method
         final float[] fSafe = f.toArray();

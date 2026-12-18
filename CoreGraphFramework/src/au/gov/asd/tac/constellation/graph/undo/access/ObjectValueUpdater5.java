@@ -57,7 +57,7 @@ public class ObjectValueUpdater5 implements ValueUpdater32 {
         state.setCurrentObject(state.getCurrentObject() ^ (parameters & 7));
     }
 
-    private static final ValueGetter[] OBJECT_GETTERS = new ValueGetter[]{
+    private static final ValueGetter[] OBJECT_GETTERS = {
         new ValueGetter() {
             @Override
             public void getExecute(final UndoGraphEditState edit) {

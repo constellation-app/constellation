@@ -246,9 +246,7 @@ public class FR3DArranger implements Arranger {
      * @param edge
      */
     private void attract(final int edge) {
-        final int[] endNodes = new int[]{
-            wg.getLinkLowVertex(edge), wg.getLinkHighVertex(edge)
-        };
+        final int[] endNodes = {wg.getLinkLowVertex(edge), wg.getLinkHighVertex(edge)};
         final int node1 = endNodes[0];
         final int node2 = endNodes[1];
         final Point3D point1 = points.get(node1);

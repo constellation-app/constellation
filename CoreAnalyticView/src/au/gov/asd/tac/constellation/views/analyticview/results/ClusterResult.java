@@ -55,6 +55,26 @@ public class ClusterResult extends AnalyticResult<ClusterData> {
         public int compareTo(final ClusterData other) {
             return Integer.compare(other.clusterNumber, this.clusterNumber);
         }
+
+        @Override
+        public int hashCode() {
+            int hash = 5;
+            hash = 11 * hash + clusterNumber;
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final ClusterData other = (ClusterData) obj;
+            return this.clusterNumber == other.clusterNumber;
+        }
     }
 
     public boolean getIgnoreTransactions() {

@@ -51,8 +51,8 @@ public class UpdateController<U> {
 
     private static final boolean VERBOSE = false;
 
-    private TreeSet<UpdateComponent<U>> componentsToUpdate = new TreeSet<>();
-    private Semaphore lock = new Semaphore(1);
+    private final TreeSet<UpdateComponent<U>> componentsToUpdate = new TreeSet<>();
+    private final Semaphore lock = new Semaphore(1);
     private U updateState;
 
     private static final Logger LOGGER = Logger.getLogger(UpdateController.class.getName());

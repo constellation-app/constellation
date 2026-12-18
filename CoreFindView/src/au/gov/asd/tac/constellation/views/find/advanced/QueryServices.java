@@ -58,8 +58,8 @@ public class QueryServices {
     private static final int AVAILABLE_THREADS = Math.max(1, (Runtime.getRuntime().availableProcessors() - 1));
     private static final int MAX_THRESHOLD = 10000; // The maximum number of items to assign each thread (until we don't have enough threads anyway).
     private static final String SELECTED = "selected";
-    private Graph graph;
-    private List<FindResult> findResults = new ArrayList<>();
+    private final Graph graph;
+    private final List<FindResult> findResults = new ArrayList<>();
     
     private static final String THREAD_INTERRUPTED = "Thread was interrupted";
 
@@ -138,7 +138,7 @@ public class QueryServices {
      * @param clearSelection <code>true</code> to clear previously selected
      * items on the graph, <code>false</code> to add to them.
      */
-    public static void selectOnGraph(final GraphWriteMethods graph, final List<FindResult> content, final boolean clearSelection) {
+    public static void selectOnGraph(final GraphWriteMethods graph, final Iterable<FindResult> content, final boolean clearSelection) {
         if (clearSelection) {
             clearSelection(graph);
         }
@@ -148,7 +148,7 @@ public class QueryServices {
         final int selectedEdgeAttr = graph.getAttribute(GraphElementType.EDGE, SELECTED);
         final int selectedTranAttr = graph.getAttribute(GraphElementType.TRANSACTION, SELECTED);
 
-        for (FindResult result : content) {
+        for (final FindResult result : content) {
             final int id = result.getID();
             final GraphElementType type = result.getType();
             final long uid = type.getUID(graph, id);

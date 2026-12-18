@@ -471,7 +471,7 @@ public class FileParameterType extends PluginParameterType<FileParameterValue> {
         @Override
         public String toString() {
             final StringBuilder sb = new StringBuilder();
-            files.stream().forEach(file -> {
+            files.forEach(file -> {
                 if (!sb.isEmpty()) {
                     sb.append(SeparatorConstants.SEMICOLON);
                 }

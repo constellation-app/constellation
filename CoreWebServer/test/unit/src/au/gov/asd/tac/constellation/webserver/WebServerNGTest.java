@@ -93,7 +93,7 @@ public class WebServerNGTest {
     }
 
     @BeforeMethod
-    public void setUpMethod() throws Exception {
+    public void setUpMethod() {
         // Not currently required
         final File testDir = new File(TEST_FOLDER);        
         if (!testDir.exists()) {
@@ -144,7 +144,8 @@ public class WebServerNGTest {
         Process processMock = mock(Process.class);
         try {
             when(processMock.waitFor()).thenReturn(0); // Return success
-        } catch (InterruptedException ex) {
+        } catch (final InterruptedException ex) {
+            // continue
         }
         when(processMock.getInputStream()).thenReturn(null);
 

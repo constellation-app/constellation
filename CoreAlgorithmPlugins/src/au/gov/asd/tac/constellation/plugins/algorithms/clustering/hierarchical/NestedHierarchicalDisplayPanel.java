@@ -24,6 +24,7 @@ import java.awt.event.ComponentListener;
 import java.awt.event.MouseEvent;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import javax.swing.JPanel;
@@ -153,6 +154,36 @@ public class NestedHierarchicalDisplayPanel extends JPanel implements ComponentL
             }
             
             return vertNum > other.vertNum ? 1 : 0;
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 7;
+            hash = 29 * hash + vertNum;
+            hash = 29 * hash + mergeStep;
+            hash = 29 * hash + Objects.hashCode(color);
+            hash = 29 * hash + Objects.hashCode(children);
+            hash = 29 * hash + Objects.hashCode(parent);
+            hash = 29 * hash + childSpan;
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final GroupTreeNode other = (GroupTreeNode) obj;
+            return this.vertNum == other.vertNum
+                    && this.mergeStep == other.mergeStep
+                    && this.childSpan == other.childSpan
+                    && Objects.equals(this.color, other.color)
+                    && Objects.equals(this.children, other.children)
+                    && Objects.equals(this.parent, other.parent);
         }
     }
 

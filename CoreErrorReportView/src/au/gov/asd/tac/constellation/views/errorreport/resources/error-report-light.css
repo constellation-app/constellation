@@ -52,7 +52,7 @@ and open the template in the editor.
 .button {
     -fx-background-insets: 0,0,0,0;
     -fx-background-radius: 1px, 1px, 1px, 1px;
-    -fx-padding: 4,0,4,0
+    -fx-padding: 4 0 4 0
 }
 
 .titled-pane > * {

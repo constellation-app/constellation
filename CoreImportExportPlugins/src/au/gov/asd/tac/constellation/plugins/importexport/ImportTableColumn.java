@@ -149,19 +149,19 @@ public class ImportTableColumn extends TableColumn<TableRow, CellValue> {
 
     private class ColumnHeader extends BorderPane {
 
-        private final Label label;
+        private final Label headerLabel;
 
         public ColumnHeader(final String label) {
             setPadding(BORDERPANE_PADDING);
-            this.label = new Label(label);
-            BorderPane.setAlignment(this.label, Pos.CENTER);
-            setTop(this.label);
+            this.headerLabel = new Label(label);
+            BorderPane.setAlignment(headerLabel, Pos.CENTER);
+            setTop(headerLabel);
             setCenter(new Label());
         }
 
         @Override
         public String toString() {
-            return label.getText();
+            return headerLabel.getText();
         }
     }
 }

@@ -20,6 +20,7 @@ import au.gov.asd.tac.constellation.views.qualitycontrol.rules.QualityControlRul
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import org.apache.commons.lang3.StringUtils;
 import org.openide.util.Lookup;
 
@@ -213,5 +214,37 @@ public class QualityControlEvent implements Comparable<QualityControlEvent> {
     @Override
     public int compareTo(final QualityControlEvent o) {
         return QualityControlRule.testPriority(o.getCategory(), category);
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 97 * hash + quality;
+        hash = 97 * hash + vertex;
+        hash = 97 * hash + Objects.hashCode(identifier);
+        hash = 97 * hash + Objects.hashCode(type);
+        hash = 97 * hash + Objects.hashCode(rules);
+        hash = 97 * hash + Objects.hashCode(reasons);
+        hash = 97 * hash + Objects.hashCode(category);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final QualityControlEvent other = (QualityControlEvent) obj;
+        return this.quality == other.quality
+                && this.vertex == other.vertex
+                && Objects.equals(this.identifier, other.identifier)
+                && Objects.equals(this.type, other.type)
+                && Objects.equals(this.rules, other.rules)
+                && Objects.equals(this.reasons, other.reasons)
+                && this.category == other.category;
     }
 }

@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.openide.util.Lookup;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -148,6 +149,30 @@ public class BinFormatter implements Comparable<BinFormatter> {
         return Integer.compare(position, bf.position);
     }
 
+    @Override
+    public int hashCode() {
+        int hash = 3;
+        hash = 71 * hash + Objects.hashCode(id);
+        hash = 71 * hash + Objects.hashCode(label);
+        hash = 71 * hash + position;
+        return hash;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final BinFormatter other = (BinFormatter) obj;
+        return this.position == other.position
+                && Objects.equals(this.id, other.id)
+                && Objects.equals(this.label, other.label);
+    }
+    
     /**
      * Returns true if this BinFormatter is capable of formatting a given bin.
      * If the BinFormatter returns false, it will be excluded from the list of

@@ -22,13 +22,13 @@ import org.openide.util.lookup.ServiceProvider;
 /**
  * A placeholder attribute type to hold a Labels instance.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author algol
  */
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AttributeDescription.class)
-@Deprecated
 public final class LabelsAttributeDescriptionV0 extends ObjectAttributeDescription {
 
     public static final String ATTRIBUTE_NAME = "labels";

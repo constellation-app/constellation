@@ -47,7 +47,7 @@ public class SingleChoiceInputPane extends ParameterInputPane<SingleChoiceParame
     private static final Logger LOGGER = Logger.getLogger(SingleChoiceInputPane.class.getName());
 
     public SingleChoiceInputPane(final PluginParameter<SingleChoiceParameterValue> parameter) {
-        super(new SingleChoiceInput<ParameterValue>(ChoiceType.SINGLE_DROPDOWN), parameter);
+        super(new SingleChoiceInput<>(ChoiceType.SINGLE_DROPDOWN), parameter);
         final SingleChoiceParameterType.SingleChoiceParameterValue pv = parameter.getParameterValue();
         ((SingleChoiceInput) input).setOptions(pv.getOptionsData());
         ((SingleChoiceInput) input).setIcons(pv.getIcons());

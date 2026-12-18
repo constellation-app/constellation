@@ -29,17 +29,17 @@ public class MarkdownNode {
     // Can have many children
     private final List<MarkdownNode> children = new ArrayList<>();
 
-    private int startIndex;
-    private int endIndex;
+    private final int startIndex;
+    private final int endIndex;
 
     private String value;
 
     private int tabs;
     private int latestListItem;
 
-    private Type type;
+    private final Type type;
 
-    private int headingLevel;
+    private final int headingLevel;
 
     public enum Type {
         ROOT,

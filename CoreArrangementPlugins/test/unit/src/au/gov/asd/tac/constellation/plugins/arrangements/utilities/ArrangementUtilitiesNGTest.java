@@ -150,7 +150,7 @@ public class ArrangementUtilitiesNGTest {
         assertEquals(graph.getFloatValue(y2NodeAttribute, vxId4), 0F);
         assertEquals(graph.getFloatValue(z2NodeAttribute, vxId4), 0F);
 
-        final float[] oldMean = new float[]{1F, 1F, 1F};
+        final float[] oldMean = {1F, 1F, 1F};
         ArrangementUtilities.moveMean(graph, oldMean);
 
         assertEquals(graph.getFloatValue(xNodeAttribute, vxId1), -0.5F);

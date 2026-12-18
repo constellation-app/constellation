@@ -57,12 +57,12 @@ public final class UpdateElementBitmaskPlugin extends SimpleEditPlugin {
         for (int vertexPosition = 0; vertexPosition < vertexCount; vertexPosition++) {
             final int vertexId = graph.getVertex(vertexPosition);
             if (!selectedOnly || graph.getBooleanValue(vertexSelectedAttributeId, vertexId)) {
-                if (layerAction == LayerAction.ADD) {
-                    graph.setLongValue(vertexBitmaskAttributeId, vertexId, graph.getLongValue(vertexBitmaskAttributeId, vertexId) | (1 << targetMask));
-                } else if (layerAction == LayerAction.REMOVE) {
-                    graph.setLongValue(vertexBitmaskAttributeId, vertexId, graph.getLongValue(vertexBitmaskAttributeId, vertexId) & ~(1 << targetMask));
-                } else {
-                    // Do nothing
+                switch (layerAction) {
+                    case ADD -> graph.setLongValue(vertexBitmaskAttributeId, vertexId, graph.getLongValue(vertexBitmaskAttributeId, vertexId) | (1 << targetMask));
+                    case REMOVE -> graph.setLongValue(vertexBitmaskAttributeId, vertexId, graph.getLongValue(vertexBitmaskAttributeId, vertexId) & ~(1 << targetMask));
+                    case null, default -> {
+                        // Do nothing
+                    }
                 }
             }
         }
@@ -75,12 +75,12 @@ public final class UpdateElementBitmaskPlugin extends SimpleEditPlugin {
         for (int transactionPosition = 0; transactionPosition < transactionCount; transactionPosition++) {
             final int transactionId = graph.getTransaction(transactionPosition);
             if (!selectedOnly || graph.getBooleanValue(transactionSelectedAttributeId, transactionId)) {
-                if (layerAction == LayerAction.ADD) {
-                    graph.setLongValue(transactionBitmaskAttributeId, transactionId, graph.getLongValue(transactionBitmaskAttributeId, transactionId) | (1 << targetMask));
-                } else if (layerAction == LayerAction.REMOVE) {
-                    graph.setLongValue(transactionBitmaskAttributeId, transactionId, graph.getLongValue(transactionBitmaskAttributeId, transactionId) & ~(1 << targetMask));
-                } else {
-                    // Do nothing
+                switch (layerAction) {
+                    case ADD -> graph.setLongValue(transactionBitmaskAttributeId, transactionId, graph.getLongValue(transactionBitmaskAttributeId, transactionId) | (1 << targetMask));
+                    case REMOVE -> graph.setLongValue(transactionBitmaskAttributeId, transactionId, graph.getLongValue(transactionBitmaskAttributeId, transactionId) & ~(1 << targetMask));
+                    case null, default -> {
+                        // Do nothing
+                    }
                 }
             }
         }

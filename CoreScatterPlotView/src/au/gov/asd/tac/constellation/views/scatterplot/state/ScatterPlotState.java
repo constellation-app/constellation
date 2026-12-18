@@ -41,7 +41,7 @@ public class ScatterPlotState {
         this.elementType = scatterState == null ? null : scatterState.getElementType();
         this.xAttribute = scatterState == null ? null : scatterState.getXAttribute();
         this.yAttribute = scatterState == null ? null : scatterState.getYAttribute();
-        this.selectedOnly = scatterState == null ? null : scatterState.isSelectedOnly();
+        this.selectedOnly = scatterState != null && scatterState.isSelectedOnly();
     }
 
     /**

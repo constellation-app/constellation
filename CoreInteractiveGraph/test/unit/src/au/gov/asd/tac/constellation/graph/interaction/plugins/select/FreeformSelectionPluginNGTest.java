@@ -122,7 +122,7 @@ public class FreeformSelectionPluginNGTest {
 
         beginningAsserts();
         
-        final Float[] transformedVertices = new Float[]{-0.25F, 0.1F, -0.25F, 0F, -0.2F, 0F, -0.2F, 0.1F};
+        final Float[] transformedVertices = {-0.25F, 0.1F, -0.25F, 0F, -0.2F, 0F, -0.2F, 0.1F};
         final FreeformSelectionPlugin instance = new FreeformSelectionPlugin(false, false, camera, new float[]{-0.25F, -0.2F, 0.1F, 0F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 
@@ -151,7 +151,7 @@ public class FreeformSelectionPluginNGTest {
         
         beginningAsserts();
 
-        Float[] transformedVertices = new Float[]{-0.1F, 0.1F, -0.1F, -0.1F, 0.1F, -0.1F, 0.1F, 0.1F};
+        Float[] transformedVertices = {-0.1F, 0.1F, -0.1F, -0.1F, 0.1F, -0.1F, 0.1F, 0.1F};
         FreeformSelectionPlugin instance = new FreeformSelectionPlugin(true, false, camera, new float[]{-0.1F, 0.1F, 0.1F, -0.1F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 
@@ -202,7 +202,7 @@ public class FreeformSelectionPluginNGTest {
         assertFalse(graph.getBooleanValue(tSelectedAttrId, txId1));
         assertTrue(graph.getBooleanValue(tSelectedAttrId, txId2));
 
-        Float[] transformedVertices = new Float[]{-0.1F, 0.1F, -0.1F, -0.1F, 0.1F, -0.1F, 0.1F, 0.1F};
+        Float[] transformedVertices = {-0.1F, 0.1F, -0.1F, -0.1F, 0.1F, -0.1F, 0.1F, 0.1F};
         FreeformSelectionPlugin instance = new FreeformSelectionPlugin(false, true, camera, new float[]{-0.1F, 0.1F, 0.1F, -0.1F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 
@@ -244,7 +244,7 @@ public class FreeformSelectionPluginNGTest {
         
         beginningAsserts();
 
-        Float[] transformedVertices = new Float[]{-0.1F, 0.1F, -0.1F, -0.1F, 0.1F, -0.1F, 0.1F, 0.1F};
+        Float[] transformedVertices = {-0.1F, 0.1F, -0.1F, -0.1F, 0.1F, -0.1F, 0.1F, 0.1F};
         FreeformSelectionPlugin instance = new FreeformSelectionPlugin(false, false, camera, new float[]{-0.1F, 0.1F, 0.1F, -0.1F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 
@@ -285,7 +285,7 @@ public class FreeformSelectionPluginNGTest {
         setupAltCoords();
         beginningAsserts();
         
-        final Float[] transformedVertices = new Float[]{-0.45F, 0.5F, -0.45F, 0.3F, 0.45F, 0.3F, 0.45F, 0.5F};
+        final Float[] transformedVertices = {-0.45F, 0.5F, -0.45F, 0.3F, 0.45F, 0.3F, 0.45F, 0.5F};
         final FreeformSelectionPlugin instance = new FreeformSelectionPlugin(true, false, camera, new float[]{-0.3F, 0.3F, 0.25F, 0.15F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 
@@ -314,7 +314,7 @@ public class FreeformSelectionPluginNGTest {
         
         camera.setMixRatio(10);
         
-        final Float[] transformedVertices = new Float[]{-0.45F, 0.5F, -0.45F, 0.3F, 0.45F, 0.3F, 0.45F, 0.5F};
+        final Float[] transformedVertices = {-0.45F, 0.5F, -0.45F, 0.3F, 0.45F, 0.3F, 0.45F, 0.5F};
         final FreeformSelectionPlugin instance = new FreeformSelectionPlugin(true, false, camera, new float[]{-0.3F, 0.3F, 0.25F, 0.15F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 
@@ -345,7 +345,7 @@ public class FreeformSelectionPluginNGTest {
         // 20 is the max mix ratio, giving a mix of 1
         camera.setMixRatio(20);
         
-        final Float[] transformedVertices = new Float[]{-0.45F, 0.5F, -0.45F, 0.3F, 0.45F, 0.3F, 0.45F, 0.5F};
+        final Float[] transformedVertices = {-0.45F, 0.5F, -0.45F, 0.3F, 0.45F, 0.3F, 0.45F, 0.5F};
         final FreeformSelectionPlugin instance = new FreeformSelectionPlugin(true, false, camera, new float[]{-0.3F, 0.3F, 0.25F, 0.15F}, transformedVertices, 4);
         PluginExecution.withPlugin(instance).executeNow(graph);
 

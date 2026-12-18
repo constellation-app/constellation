@@ -363,7 +363,7 @@ public class PluginReport {
     public synchronized PluginReport addChildReport(final Plugin plugin) {
         PluginReport childReport = new PluginReport(graphReport, plugin);
         childReports.add(childReport);
-        listeners.stream().forEach(listener -> listener.addedChildReport(this, childReport));
+        listeners.forEach(listener -> listener.addedChildReport(this, childReport));
         return childReport;
     }
 

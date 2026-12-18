@@ -122,7 +122,7 @@ public final class ImportJDBCIO {
             final ArrayNode definitionArray = rootNode.putArray(DEFINITIONS);
             final List<ImportDefinition> definitions = importController.getDefinitions(false);
             final String[] columns = importController.getCurrentColumns();
-            definitions.stream().forEach(impdef -> definitionCompute(definitionArray, columns, impdef));
+            definitions.forEach(impdef -> definitionCompute(definitionArray, columns, impdef));
 
             final ObjectWriter writer = mapper.writerWithDefaultPrettyPrinter().with(SerializationFeature.CLOSE_CLOSEABLE);
             final File f = new File(delimIoDir, FilenameEncoder.encode(templName + FileExtensionConstants.JSON));

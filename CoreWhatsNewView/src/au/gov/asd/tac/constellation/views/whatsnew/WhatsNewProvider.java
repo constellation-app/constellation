@@ -24,6 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
@@ -197,6 +198,32 @@ public abstract class WhatsNewProvider {
         @Override
         public int compareTo(final WhatsNewEntry other) {
             return other.date.compareTo(date);
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 3;
+            hash = 89 * hash + Objects.hashCode(date);
+            hash = 89 * hash + Objects.hashCode(header);
+            hash = 89 * hash + Objects.hashCode(text);
+            hash = 89 * hash + Objects.hashCode(section);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final WhatsNewEntry other = (WhatsNewEntry) obj;
+            return Objects.equals(this.date, other.date)
+                    && Objects.equals(this.header, other.header)
+                    && Objects.equals(this.text, other.text)
+                    && Objects.equals(this.section, other.section);
         }
     }
 }

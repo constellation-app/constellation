@@ -83,8 +83,8 @@ public abstract class AbstractBoundingBox {
         this.minY = minYObserved;
         this.maxX = maxXObserved;
         this.maxY = maxYObserved;
-        this.midX = minXObserved + (maxXObserved - minXObserved) * (float) 0.5;
-        this.midY = minYObserved + (maxYObserved - minYObserved) * (float) 0.5;
+        this.midX = minXObserved + (maxXObserved - minXObserved) * 0.5F;
+        this.midY = minYObserved + (maxYObserved - minYObserved) * 0.5F;
     }
 
     protected AbstractBoundingBox(final float minX, final float maxX, final float minY, final float maxY) {
@@ -92,8 +92,8 @@ public abstract class AbstractBoundingBox {
         this.minY = minY;
         this.maxX = maxX;
         this.maxY = maxY;
-        this.midX = minX + (maxX - minX) * (float) 0.5;
-        this.midY = minY + (maxY - minY) * (float) 0.5;
+        this.midX = minX + (maxX - minX) * 0.5F;
+        this.midY = minY + (maxY - minY) * 0.5F;
     }
 
     protected float getMinX() {

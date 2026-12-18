@@ -71,7 +71,7 @@ public class DataAccessParametersIoProvider {
 
             final Label tabCaption = (Label) step.getGraphic();
             final Label defaultCaption = (Label) tabCaption.getGraphic();
-            preferences.setStepCaption(!StringUtils.isBlank(tabCaption.getText()) ? tabCaption.getText() : defaultCaption.getText());
+            preferences.setStepCaption(StringUtils.isNotBlank(tabCaption.getText()) ? tabCaption.getText() : defaultCaption.getText());
 
             dataAccessUserPreferenceses.add(preferences);
         }

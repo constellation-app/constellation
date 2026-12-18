@@ -155,7 +155,7 @@ public class UndoGraphEdit implements GraphEdit {
         if (VERBOSE) {
             LOGGER.log(Level.INFO, "addAttribute({0}, {1}, {2}, {3}, {4}, {5})", new Object[]{elementType, attributeType, label, description, defaultValue, attribute});
         }
-        final Object[] params = new Object[]{elementType, attributeType, label, description, defaultValue, attributeMergerId};
+        final Object[] params = {elementType, attributeType, label, description, defaultValue, attributeMergerId};
         final int paramsIndex = state.addObject(params);
         UndoGraphEditOperation.ADD_ATTRIBUTE.addOperation(state, attribute,
                 state.getCurrentId(), state.getCurrentInt(), state.getCurrentLong(), paramsIndex);
@@ -167,7 +167,7 @@ public class UndoGraphEdit implements GraphEdit {
         if (VERBOSE) {
             LOGGER.log(Level.INFO, "removeAttribute({0}, {1}, {2}, {3}, {4}, {5})", new Object[]{elementType, attributeType, label, description, defaultValue, attribute});
         }
-        final Object[] params = new Object[]{elementType, attributeType, label, description, defaultValue, attributeMergerId};
+        final Object[] params = {elementType, attributeType, label, description, defaultValue, attributeMergerId};
         final int paramsIndex = state.addObject(params);
         UndoGraphEditOperation.REMOVE_ATTRIBUTE.addOperation(state, attribute, state.getCurrentId(),
                 state.getCurrentInt(), state.getCurrentLong(), paramsIndex);

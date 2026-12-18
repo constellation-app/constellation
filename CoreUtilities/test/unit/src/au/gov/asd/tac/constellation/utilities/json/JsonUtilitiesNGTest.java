@@ -161,7 +161,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for empty node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getFieldIterator(testJson, "1.Missing");
@@ -169,7 +170,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for missing node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }      
     }
     
@@ -189,7 +191,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown at end of iteration");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getTextFieldIterator(testJson, "1.k1");
@@ -197,7 +200,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for empty node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getTextFieldIterator(testJson, "1.Missing");
@@ -205,7 +209,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for missing node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }     
     }
     
@@ -273,7 +278,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown at end of iteration");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getIntegerFieldIterator(testJson, "1.k1");
@@ -281,7 +287,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for empty node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getIntegerFieldIterator(testJson, "1.Missing");
@@ -289,7 +296,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for missing node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }      
     }
     
@@ -453,7 +461,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown at end of iteration");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getBooleanFieldIterator(testJson, "1.k1");
@@ -461,7 +470,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for empty node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }
 
         iterator = JsonUtilities.getBooleanFieldIterator(testJson, "1.Missing");
@@ -469,7 +479,8 @@ public class JsonUtilitiesNGTest {
         try {
             iterator.next();
             fail("NoSuchElementException not thrown for missing node");
-        } catch (NoSuchElementException nse) {
+        } catch (final NoSuchElementException nse) {
+            // exception expected, continue on with rest of test
         }     
     }
 

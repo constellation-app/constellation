@@ -270,7 +270,7 @@ public class IOUtilitiesNGTest {
     @Test
     public void split() {
         final String in = "a;b;c;d;e";
-        final String[] expected = new String[]{"a", "b", "c", "d", "e"};
+        final String[] expected = {"a", "b", "c", "d", "e"};
         final String[] actual = IoUtilities.split(in, expected.length, ';');
         assertArrayEquals("Split", expected, actual);
     }
@@ -278,7 +278,7 @@ public class IOUtilitiesNGTest {
     @Test
     public void splitWithBlank() {
         final String in = "a\tb\tc\td\t\te";
-        final String[] expected = new String[]{"a", "b", "c", "d", "", "e"};
+        final String[] expected = {"a", "b", "c", "d", "", "e"};
         final String[] actual = IoUtilities.split(in, expected.length, '\t');
         assertArrayEquals("Split", expected, actual);
     }
@@ -286,7 +286,7 @@ public class IOUtilitiesNGTest {
     @Test
     public void splitWithBlankEnd() {
         final String in = "a\tb\tc\td\te\t";
-        final String[] expected = new String[]{"a", "b", "c", "d", "e", ""};
+        final String[] expected = {"a", "b", "c", "d", "e", ""};
         final String[] actual = IoUtilities.split(in, expected.length, '\t');
         assertArrayEquals("Split", expected, actual);
     }
@@ -294,7 +294,7 @@ public class IOUtilitiesNGTest {
     @Test
     public void splitWithNonMaximumLength() {
         final String in = "a;b;c;d;e";
-        final String[] expected = new String[]{"a", "b", "c", "d", "e", null};
+        final String[] expected = {"a", "b", "c", "d", "e", null};
         final String[] actual = IoUtilities.split(in, expected.length, ';');
         assertArrayEquals("Split", expected, actual);
     }

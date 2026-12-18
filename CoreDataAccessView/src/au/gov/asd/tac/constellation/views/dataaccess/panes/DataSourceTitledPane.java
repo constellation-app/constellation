@@ -240,7 +240,7 @@ public class DataSourceTitledPane extends TitledPane implements PluginParameters
 
                     if (perPluginParamMap != null && dataSourceParameters != null) {
                         dataSourceParameters.startParameterLoading();
-                        perPluginParamMap.entrySet().stream().forEach(entry -> {
+                        perPluginParamMap.entrySet().forEach(entry -> {
                             final String key = entry.getKey();
                             if (dataSourceParameters.hasParameter(key) && !globalParamLabels.contains(key)) {
                                 final PluginParameter<?> pp = dataSourceParameters.getParameters().get(key);

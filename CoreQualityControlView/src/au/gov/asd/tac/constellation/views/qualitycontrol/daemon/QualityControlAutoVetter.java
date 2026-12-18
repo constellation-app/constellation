@@ -195,7 +195,7 @@ public final class QualityControlAutoVetter implements GraphManagerListener, Gra
             } finally {
                 readableGraph.release();
             }
-            listeners.stream().forEach(listener -> listener.qualityControlChanged(state));
+            listeners.forEach(listener -> listener.qualityControlChanged(state));
         }
     }
 
@@ -206,7 +206,7 @@ public final class QualityControlAutoVetter implements GraphManagerListener, Gra
      */
     public static void updateQualityControlState(final Graph graph) {
         // notify listeners that rules are running
-        buttonListeners.stream().forEach(listener -> listener.qualityControlRuleChanged(false));
+        buttonListeners.forEach(listener -> listener.qualityControlRuleChanged(false));
 
         final Future<?> stateFuture = PluginExecution.withPlugin(
                 new QualityControlStateUpdater()
@@ -224,7 +224,7 @@ public final class QualityControlAutoVetter implements GraphManagerListener, Gra
         }
 
         // notify listeners that rules have finished
-        buttonListeners.stream().forEach(listener -> listener.qualityControlRuleChanged(true));
+        buttonListeners.forEach(listener -> listener.qualityControlRuleChanged(true));
     }
 
     protected static synchronized List<QualityControlRule> getRules() {
@@ -247,7 +247,7 @@ public final class QualityControlAutoVetter implements GraphManagerListener, Gra
 
     public void setQualityControlState(final QualityControlState state) {
         this.state = state;
-        listeners.stream().forEach(listener -> listener.qualityControlChanged(state));
+        listeners.forEach(listener -> listener.qualityControlChanged(state));
     }
 
     /**

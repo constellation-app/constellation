@@ -162,19 +162,19 @@ public enum BinSelectionMode {
 
             if (!shiftDown && !controlDown) {
                 for (final Bin bin : bins) {
-                    bin.setIsActivated(false);
+                    bin.setActivated(false);
                 }
             }
 
             if (controlDown) {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(!bins[i].getIsActivated());
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(!bins[i].isActivated());
                 }
             } else {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(true);
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(true);
                 }
             }
         }
@@ -191,7 +191,7 @@ public enum BinSelectionMode {
             int lastBar = Math.clamp(Math.max(dragStart, oldDragEnd), min, max); // Picks the largest index
 
             for (int i = firstBar; i <= lastBar; i++) {
-                bins[i].setIsActivated(bins[i].getSavedActivated());
+                bins[i].setActivated(bins[i].isSavedActivated());
             }
 
             firstBar = Math.clamp(Math.min(dragStart, newDragEnd), min, max); // Picks the smallest index
@@ -199,13 +199,13 @@ public enum BinSelectionMode {
 
             if (controlDown) {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(!bins[i].getIsActivated());
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(!bins[i].isActivated());
                 }
             } else {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(true);
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(true);
                 }
             }
         }
@@ -252,19 +252,19 @@ public enum BinSelectionMode {
 
             if (!shiftDown && !controlDown) {
                 for (final Bin bin : bins) {
-                    bin.setIsActivated(false);
+                    bin.setActivated(false);
                 }
             }
 
             if (controlDown) {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(!bins[i].getIsActivated());
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(!bins[i].isActivated());
                 }
             } else {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(true);
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(true);
                 }
             }
         }
@@ -281,7 +281,7 @@ public enum BinSelectionMode {
             int lastBar = Math.clamp(Math.max(dragStart, oldDragEnd), min, max); // Picks the largest index
 
             for (int i = firstBar; i <= lastBar; i++) {
-                bins[i].setIsActivated(bins[i].getSavedActivated());
+                bins[i].setActivated(bins[i].isSavedActivated());
             }
 
             firstBar = Math.clamp(Math.min(dragStart, newDragEnd), min, max); // Picks the smallest index
@@ -289,13 +289,13 @@ public enum BinSelectionMode {
 
             if (controlDown) {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(!bins[i].getIsActivated());
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(!bins[i].isActivated());
                 }
             } else {
                 for (int i = firstBar; i <= lastBar; i++) {
-                    bins[i].setSavedActivated(bins[i].getIsActivated());
-                    bins[i].setIsActivated(true);
+                    bins[i].setSavedActivated(bins[i].isActivated());
+                    bins[i].setActivated(true);
                 }
             }
         }

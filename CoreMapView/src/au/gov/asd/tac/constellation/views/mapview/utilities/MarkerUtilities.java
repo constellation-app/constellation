@@ -93,8 +93,7 @@ public class MarkerUtilities {
                 || (html.startsWith("#") && html.length() == 9)) {
             final int a = html.length() == 7 ? 127
                     : Integer.parseInt(html.substring(1, 3), 16);
-            final String rgbHtml = html.length() == 7 ? html.substring(1)
-                    : html.substring(3);
+            final String rgbHtml = html.substring(html.length() == 7 ? 1 : 3);
             final int r = Integer.parseInt(rgbHtml.substring(0, 2), 16);
             final int g = Integer.parseInt(rgbHtml.substring(2, 4), 16);
             final int b = Integer.parseInt(rgbHtml.substring(4, 6), 16);

@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import org.openide.util.Lookup;
 import org.openide.util.lookup.ServiceProvider;
@@ -161,6 +162,30 @@ public abstract class AttributeTranslator implements Comparable<AttributeTransla
         }
     }
 
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 97 * hash + Objects.hashCode(label);
+        hash = 97 * hash + priority;
+        hash = 97 * hash + Objects.hashCode(attributeTypes);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final AttributeTranslator other = (AttributeTranslator) obj;
+        return this.priority == other.priority
+                && Objects.equals(this.label, other.label)
+                && Objects.equals(this.attributeTypes, other.attributeTypes);
+    }
+    
     /**
      * Returns the PluginParameters that are required to configure this
      * AttributeTranslator. The default implementation returns null which

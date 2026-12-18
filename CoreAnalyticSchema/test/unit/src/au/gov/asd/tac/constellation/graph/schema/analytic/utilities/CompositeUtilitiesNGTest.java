@@ -119,7 +119,7 @@ public class CompositeUtilitiesNGTest {
         
         final List<String> expandedIds = Arrays.asList("copy.Identifier<Vertex #0>Type<Unknown>", "copy.Identifier<Vertex #1>Type<Unknown>");
         
-        final float[] mean = new float[]{1.5F ,1.0F, 0.5F};
+        final float[] mean = {1.5F ,1.0F, 0.5F};
         
         final ContractedCompositeNodeState contractedNodeState = new ContractedCompositeNodeState(constituentNodeStore, expandedIds, expandedIds, mean);
         contractedState = new CompositeNodeState(vxId1, contractedNodeState);

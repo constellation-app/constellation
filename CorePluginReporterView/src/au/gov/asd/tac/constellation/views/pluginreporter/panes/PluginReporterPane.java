@@ -285,7 +285,7 @@ public class PluginReporterPane extends BorderPane {
         updateReports(true);
     }
 
-    private PluginReportFilter defaultReportFilter = new PluginReportFilter() {
+    private final PluginReportFilter defaultReportFilter = new PluginReportFilter() {
         @Override
         public boolean includePluginReport(PluginReport report) {
             return report.getStartTime() > clearTime;

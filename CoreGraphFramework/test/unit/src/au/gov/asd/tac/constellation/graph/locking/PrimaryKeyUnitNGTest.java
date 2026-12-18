@@ -268,7 +268,7 @@ public class PrimaryKeyUnitNGTest {
 
                 WritableGraph wg2 = graph.getWritableGraph("Not doing anything wrong", true);
                 try {
-
+                    // nothing to add
                 } finally {
                     wg2.commit();
                 }

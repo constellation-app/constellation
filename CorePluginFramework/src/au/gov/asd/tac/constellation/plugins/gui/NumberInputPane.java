@@ -252,8 +252,7 @@ public class NumberInputPane<T> extends Pane {
      * @return IntegerSpinnerValueFactory
      */
     private IntegerSpinnerValueFactory customIntegerSpinnerValueFactory(final int min, final int max, final int initialValue) {
-        final SpinnerValueFactory.IntegerSpinnerValueFactory valueFactory
-                = new SpinnerValueFactory.IntegerSpinnerValueFactory(min, max, initialValue) {
+        return new SpinnerValueFactory.IntegerSpinnerValueFactory(min, max, initialValue) {
             @Override
             public void increment(final int steps) {
                 final int currentValue = getValue();
@@ -287,6 +286,5 @@ public class NumberInputPane<T> extends Pane {
                 }
             }
         };
-        return valueFactory;
     }
 }

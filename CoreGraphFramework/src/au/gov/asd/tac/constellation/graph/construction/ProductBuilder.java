@@ -189,36 +189,36 @@ public class ProductBuilder extends GraphBuilder {
         final boolean g1Reverse = g1Counts && g1.getLinkLowVertex(g1Link) != g1Vertices[x];
         final boolean g2Reverse = g2Counts && g2.getLinkLowVertex(g2Link) != g2Vertices[y];
 
-        final int g1Flat = !g1Counts ? 1 : g1.getLinkTransactionCount(g1Link, Graph.FLAT);
+        final int g1Flat = g1Counts ? g1.getLinkTransactionCount(g1Link, Graph.FLAT) : 1;
 
         final int g1Uphill;
         if (!g1Counts) {
             g1Uphill = 1;
         } else {
-            g1Uphill = g1Reverse ? g1.getLinkTransactionCount(g1Link, Graph.DOWNHILL) : g1.getLinkTransactionCount(g1Link, Graph.UPHILL);
+            g1Uphill = g1.getLinkTransactionCount(g1Link, g1Reverse ? Graph.DOWNHILL : Graph.UPHILL);
         }
 
         final int g1Downhill;
         if (!g1Counts) {
             g1Downhill = 1;
         } else {
-            g1Downhill = g1Reverse ? g1.getLinkTransactionCount(g1Link, Graph.UPHILL) : g1.getLinkTransactionCount(g1Link, Graph.DOWNHILL);
+            g1Downhill = g1.getLinkTransactionCount(g1Link, g1Reverse ? Graph.UPHILL : Graph.DOWNHILL);
         }
 
-        final int g2Flat = !g2Counts ? 1 : g2.getLinkTransactionCount(g2Link, Graph.FLAT);
+        final int g2Flat = g2Counts ? g2.getLinkTransactionCount(g2Link, Graph.FLAT) : 1;
 
         final int g2Uphill;
         if (!g2Counts) {
             g2Uphill = 1;
         } else {
-            g2Uphill = g2Reverse ? g2.getLinkTransactionCount(g2Link, Graph.DOWNHILL) : g2.getLinkTransactionCount(g2Link, Graph.UPHILL);
+            g2Uphill = g2.getLinkTransactionCount(g2Link, g2Reverse ? Graph.DOWNHILL : Graph.UPHILL);
         }
 
         final int g2Downhill;
         if (!g2Counts) {
             g2Downhill = 1;
         } else {
-            g2Downhill = g2Reverse ? g2.getLinkTransactionCount(g2Link, Graph.UPHILL) : g2.getLinkTransactionCount(g2Link, Graph.DOWNHILL);
+            g2Downhill = g2.getLinkTransactionCount(g2Link, g2Reverse ? Graph.UPHILL : Graph.DOWNHILL);
         }
 
         final int flat = g1Flat * g2Flat;

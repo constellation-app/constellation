@@ -45,12 +45,12 @@ import org.openide.util.lookup.ServiceProvider;
  * {@link Number} objects whose toString method yields canonical strings) using
  * {@link #getObject getObject()}.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author sirius
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AttributeDescription.class)
 public final class TimeAttributeDescriptionV0 extends AbstractAttributeDescription {
 

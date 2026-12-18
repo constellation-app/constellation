@@ -149,7 +149,7 @@ public class SelectionBoxRenderable implements GLRenderable {
             float bottom = ((float) (height - end.y) / height) * 2 - 1F;
 
             // Update the four TRIANGLE_FAN coordinates in the vertex buffer.
-            float[] v = new float[]{
+            float[] v = {
                 right, bottom, 0F,
                 left, bottom, 0F,
                 left, top, 0F,

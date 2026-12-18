@@ -137,10 +137,10 @@ public class GlyphRectangleBufferNGTest {
         float[] expectedCoordinates = new float[256 * 4];
         // This is the postion of the min x, min y coordinates and the width, height of the
         // rectangle as a proportion of the width or height of the buffer.
-        expectedCoordinates[0] = (float) 0.02; //min x
-        expectedCoordinates[1] = (float) 0.02; // min y
-        expectedCoordinates[2] = (float) 0.4; // width
-        expectedCoordinates[3] = (float) 0.05; // height
+        expectedCoordinates[0] = 0.02F; //min x
+        expectedCoordinates[1] = 0.02F; // min y
+        expectedCoordinates[2] = 0.4F; // width
+        expectedCoordinates[3] = 0.05F; // height
         assertEquals(instance.getRectangleCoordinates(), expectedCoordinates);
 
         // Now check that when we add a second image it starts to the right of
@@ -151,10 +151,10 @@ public class GlyphRectangleBufferNGTest {
         assertEquals(instance.size(), 1); // no new rectangleBuffer so same value
         assertEquals(instance.getRectangleCount(), 2); // increments by 1 each image
         // New coords in next 4 positions
-        expectedCoordinates[4] = (float) 0.44; // min x
-        expectedCoordinates[5] = (float) 0.02; // min y
-        expectedCoordinates[6] = (float) 0.1; // width
-        expectedCoordinates[7] = (float) 0.1; // height
+        expectedCoordinates[4] = 0.44F; // min x
+        expectedCoordinates[5] = 0.02F; // min y
+        expectedCoordinates[6] = 0.1F; // width
+        expectedCoordinates[7] = 0.1F; // height
         assertEquals(instance.getRectangleCoordinates(), expectedCoordinates);
     }
 
@@ -177,10 +177,10 @@ public class GlyphRectangleBufferNGTest {
         float[] expectedCoordinates = new float[256 * 4];
         // This is the postion of the min x, min y coordinates and the width, height of the
         // rectangle as a proportion of the width or height of the buffer.
-        expectedCoordinates[0] = (float) 0.02; //min x
-        expectedCoordinates[1] = (float) 0.02; // min y
-        expectedCoordinates[2] = (float) 0.4; // width
-        expectedCoordinates[3] = (float) 0.05; // height
+        expectedCoordinates[0] = 0.02F; //min x
+        expectedCoordinates[1] = 0.02F; // min y
+        expectedCoordinates[2] = 0.4F; // width
+        expectedCoordinates[3] = 0.05F; // height
         assertEquals(instance.getRectangleCoordinates(), expectedCoordinates);
     }
 
@@ -206,15 +206,15 @@ public class GlyphRectangleBufferNGTest {
         // Think of a carriage return on a typwriter.
         float[] expectedCoordinates = new float[256 * 4];
         //First 4 values the same as those in testAddRectNewImage
-        expectedCoordinates[0] = (float) 0.02; //min x
-        expectedCoordinates[1] = (float) 0.02; // min y
-        expectedCoordinates[2] = (float) 0.4; // width
-        expectedCoordinates[3] = (float) 0.05; // height
+        expectedCoordinates[0] = 0.02F; //min x
+        expectedCoordinates[1] = 0.02F; // min y
+        expectedCoordinates[2] = 0.4F; // width
+        expectedCoordinates[3] = 0.05F; // height
         // Same min x, min y below bottom of first image
-        expectedCoordinates[4] = (float) 0.02;
-        expectedCoordinates[5] = (float) 0.09;
-        expectedCoordinates[6] = (float) 0.65;
-        expectedCoordinates[7] = (float) 0.05;
+        expectedCoordinates[4] = 0.02F;
+        expectedCoordinates[5] = 0.09F;
+        expectedCoordinates[6] = 0.65F;
+        expectedCoordinates[7] = 0.05F;
         assertEquals(instance.getRectangleCoordinates(), expectedCoordinates);
     }
 
@@ -238,62 +238,42 @@ public class GlyphRectangleBufferNGTest {
 
         float[] expectedCoordinates = new float[256 * 4];
         //First 4 values the same as those in testAddRectNewImage
-        expectedCoordinates[0] = (float) 0.02; //min x
-        expectedCoordinates[1] = (float) 0.02; // min y
-        expectedCoordinates[2] = (float) 0.4; // width
-        expectedCoordinates[3] = (float) 0.05; // height
+        expectedCoordinates[0] = 0.02F; //min x
+        expectedCoordinates[1] = 0.02F; // min y
+        expectedCoordinates[2] = 0.4F; // width
+        expectedCoordinates[3] = 0.05F; // height
         //The next 4 are the values of the image used to trigger a new line
         //Same as those in testAddRectExceedWidth
-        expectedCoordinates[4] = (float) 0.02;
-        expectedCoordinates[5] = (float) 0.09;
-        expectedCoordinates[6] = (float) 0.65;
-        expectedCoordinates[7] = (float) 0.05;
+        expectedCoordinates[4] = 0.02F;
+        expectedCoordinates[5] = 0.09F;
+        expectedCoordinates[6] = 0.65F;
+        expectedCoordinates[7] = 0.05F;
         // The next 4 belong the image on the new buffer. The "page" is encoded
         // on the min x value as the integer. Otherwise min x and y should be
         // the same as for the first image
-        expectedCoordinates[8] = (float) 1.02; //min x
-        expectedCoordinates[9] = (float) 0.02; // min y
-        expectedCoordinates[10] = (float) 0.5; // width
-        expectedCoordinates[11] = (float) 0.95; // height
+        expectedCoordinates[8] = 1.02F; //min x
+        expectedCoordinates[9] = 0.02F; // min y
+        expectedCoordinates[10] = 0.5F; // width
+        expectedCoordinates[11] = 0.95F; // height
         assertEquals(instance.getRectangleCoordinates(), expectedCoordinates);
     }
 
+    /**
+     * Convenience method use to add a consistent first image to the buffer each time.
+     * 
+     * @return 
+     */
     private int addFirstImage() {
-        // Convenience method use to add a consistent first image to the buffer
-        // each time.
-        // Correct rectangle coordinates can be created using the code below:
-        //
-        // float[] expectedCoordinates = new float[256 * 4];
-        // This is the postion of the min x, min y coordinates and the width, height of the
-        // rectangle as a proportion of the width or height of the buffer.
-        // expectedCoordinates[0] = (float) 0.02; //min x
-        // expectedCoordinates[1] = (float) 0.02; // min y
-        // expectedCoordinates[2] = (float) 0.4; // width
-        // expectedCoordinates[3] = (float) 0.05; // height
-        //
-        // These values are tested in testAddRectNewImage
         return instance.addRectImage(img1, 0);
     }
 
+    /**
+     * Convenience method used to add a two images to the buffer such that
+     * the second image has exceeded the width of the buffer.
+     * 
+     * @return 
+     */
     private int exceedWidth() {
-        // Convenience method used to add a two images to the buffer such that
-        // the second image has exceeded the width of the buffer
-        // Correct rectangle coordinates can be creates using the code below:
-        //
-        // float[] expectedCoordinates = new float[256 * 4];
-        // First 4 values the same as those in testAddRectNewImage
-        // expectedCoordinates[0] = (float) 0.02; //min x
-        // expectedCoordinates[1] = (float) 0.02; // min y
-        // expectedCoordinates[2] = (float) 0.4; // width
-        // expectedCoordinates[3] = (float) 0.05; // height
-        // Same min x, min y below bottom of first image
-        // expectedCoordinates[4] = (float) 0.02;
-        // expectedCoordinates[5] = (float) 0.09;
-        // expectedCoordinates[6] = (float) 0.65;
-        // expectedCoordinates[7] = (float) 0.05;
-        //
-        // These values are tested in testAddRectExceedWidth
-
         addFirstImage();
         // Now create an image that will cause the current line to exceed the
         // width of the buffer if we add this to it
@@ -302,32 +282,14 @@ public class GlyphRectangleBufferNGTest {
         return instance.addRectImage(img2, 0);
     }
 
+    /**
+     * Convenience method used to add a three images to the buffer such that
+     * the second image has exceeded the width of the buffer and the third
+     * image exceed the height of the buffer.
+     * 
+     * @return 
+     */
     private int exceedHeight() {
-        // Convenience method used to add a three images to the buffer such that
-        // the second image has exceeded the width of the buffer and the third
-        // image exceed the height of the buffer
-        // Correct rectangle coordinates can be creates using the code below:
-        //
-        // float[] expectedCoordinates = new float[256 * 4];
-        // First 4 values the same as those in testAddRectNewImage
-        // expectedCoordinates[0] = (float) 0.02; //min x
-        // expectedCoordinates[1] = (float) 0.02; // min y
-        // expectedCoordinates[2] = (float) 0.4; // width
-        // expectedCoordinates[3] = (float) 0.05; // height
-        // Same min x, min y below bottom of first image
-        // expectedCoordinates[4] = (float) 0.02;
-        // expectedCoordinates[5] = (float) 0.09;
-        // expectedCoordinates[6] = (float) 0.65;
-        // expectedCoordinates[7] = (float) 0.05;
-        // The next 4 belong the image on the new buffer. The "page" is encoded
-        // on the min x value as the integer. Otherwise min x and y should be
-        // the same as for the first image
-        // expectedCoordinates[8] = (float) 1.02; //min x
-        // expectedCoordinates[9] = (float) 0.02; // min y
-        // expectedCoordinates[10] = (float) 0.5; // width
-        // expectedCoordinates[11] = (float) 0.95; // height
-        // These values are tested in testAddRectExceedHeight
-
         exceedWidth();
         // Now we are on a new line add an image that will exceed the height
         // of the buffer and trigger a new buffer.

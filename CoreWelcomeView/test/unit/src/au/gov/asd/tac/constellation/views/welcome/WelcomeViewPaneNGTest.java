@@ -23,7 +23,6 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import org.mockito.Mockito;
 import static org.mockito.Mockito.mock;
@@ -124,7 +123,6 @@ public class WelcomeViewPaneNGTest {
     @Test
     public void testRefreshRecentFiles() {
         System.out.println("refreshRecentFiles");
-        final FlowPane flowPaneMock = mock(FlowPane.class);
         final WelcomeViewPane welcomeViewPaneMock = spy(WelcomeViewPane.class);
         final ObservableList mockList = mock(ObservableList.class);
         final HBox bottomHBoxMock = mock(HBox.class);

@@ -230,7 +230,7 @@ public class MonitorManager implements GraphManagerListener, GraphChangeListener
     private static final class MonitorEntry {
 
         private final Monitor monitor;
-        private List<MonitorTest> tests = new ArrayList<>();
+        private final List<MonitorTest> tests = new ArrayList<>();
 
         public MonitorEntry(final Monitor monitor) {
             this.monitor = monitor;
@@ -240,7 +240,7 @@ public class MonitorManager implements GraphManagerListener, GraphChangeListener
     private static final class ListenerEntry {
 
         private final MonitorListener listener;
-        private List<MonitorTest> tests = new ArrayList<>();
+        private final List<MonitorTest> tests = new ArrayList<>();
 
         public ListenerEntry(final MonitorListener listener) {
             this.listener = listener;

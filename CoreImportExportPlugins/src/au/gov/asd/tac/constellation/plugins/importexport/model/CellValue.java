@@ -15,6 +15,8 @@
  */
 package au.gov.asd.tac.constellation.plugins.importexport.model;
 
+import java.util.Objects;
+
 /**
  *
  * @author sirius
@@ -81,5 +83,35 @@ public class CellValue implements Comparable<CellValue> {
         } else {
             return comparable.compareTo(o.comparable);
         }
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 59 * hash + Objects.hashCode(originalText);
+        hash = 59 * hash + Objects.hashCode(comparable);
+        hash = 59 * hash + Objects.hashCode(text);
+        hash = 59 * hash + Objects.hashCode(message);
+        hash = 59 * hash + (error ? 1 : 0);
+        hash = 59 * hash + (included ? 1 : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        final CellValue other = (CellValue) obj;
+        return this.error == other.error
+                && this.included == other.included
+                && Objects.equals(this.originalText, other.originalText)
+                && Objects.equals(this.text, other.text)
+                && Objects.equals(this.message, other.message)
+                && Objects.equals(this.comparable, other.comparable);
     }
 }

@@ -34,7 +34,9 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.SystemUtils;
+import org.openide.util.Exceptions;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
@@ -86,7 +88,7 @@ public class HelpServlet extends HttpServlet {
      * @throws ServletException
      */
     @Override
-    protected void doGet(final HttpServletRequest request, final HttpServletResponse response) throws ServletException {
+    protected void doGet(final HttpServletRequest request, final HttpServletResponse response) {
         try {
             final String requestPath = request.getRequestURI().replace("%20", " ");
             final String referer = request.getHeader("referer");
@@ -108,6 +110,8 @@ public class HelpServlet extends HttpServlet {
 
         } catch (final UnsupportedEncodingException ex) {
             LOGGER.log(Level.SEVERE, "Character encoding not supported", ex);
+        } catch (final ServletException ex) {
+            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
         }
     }
 
@@ -164,7 +168,7 @@ public class HelpServlet extends HttpServlet {
                         // cut-off the duplicate section in the request path
                         final String duplicateSubstring = requestPath.substring(firstIndex, secondIndex);
                         final String fileString = new StringBuilder("/file:").append(SystemUtils.IS_OS_WINDOWS ? "/" : "").toString();
-                        final String newPath = requestPath.replaceFirst(duplicateSubstring, "").replace(fileString, "");
+                        final String newPath = Strings.CS.replaceOnce(requestPath, duplicateSubstring, "").replace(fileString, "");
                         final File renamedFile = new File(newPath);
                         final URL renamedUrl = renamedFile.toURI().toURL();
                         HelpServlet.redirect = true;

@@ -111,9 +111,9 @@ public enum Subdivision {
     private static final Logger LOGGER = Logger.getLogger(Subdivision.class.getName());
     private static final String CODE_SEPARATOR = "-";
 
-    private Country country;
-    private String code;
-    private String displayName;
+    private final Country country;
+    private final String code;
+    private final String displayName;
 
     private Subdivision(final Country country, final String code, final String displayName) {
         if (country == null) {

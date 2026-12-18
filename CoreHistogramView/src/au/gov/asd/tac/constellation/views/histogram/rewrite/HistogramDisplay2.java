@@ -120,7 +120,7 @@ public class HistogramDisplay2 extends BorderPane {
     private int barHeightBase = DEFAULT_BAR_HEIGHT;
     private int barHeight = (barHeightBase * FontUtilities.getApplicationFontSize()) / DEFAULT_FONT_SIZE;   // the vertical thickness of the bars
 
-    private float minHeaderTextHeight = barHeight / 2;
+    private float minHeaderTextHeight = barHeight / 2F;
     private float maxHeaderTextHeight = barHeight * 1.5F;
 
     private BinCollection binCollection = null;
@@ -670,7 +670,7 @@ public class HistogramDisplay2 extends BorderPane {
         // Draw the unselected component of the bar
         if (selectedLength < barLength) {
             //Setting the linear gradient 
-            final Stop[] stops = bin.getIsActivated()
+            final Stop[] stops = bin.isActivated()
                     ? new Stop[]{new Stop(0, activatedBarColor), new Stop(1, darkerActivatedBarColor)}
                     : new Stop[]{new Stop(0, barColor), new Stop(1, darkerBarColor)};
 
@@ -687,7 +687,7 @@ public class HistogramDisplay2 extends BorderPane {
         // Draw the selected component of the bar
         if (selectedLength > 0) {
             //Setting the linear gradient 
-            final Stop[] stops = bin.getIsActivated()
+            final Stop[] stops = bin.isActivated()
                     ? new Stop[]{new Stop(0, activatedSelectedColor), new Stop(1, darkerActivatedSelectedColor)}
                     : new Stop[]{new Stop(0, selectedColor), new Stop(1, darkerSelectedColor)};
 
@@ -723,7 +723,7 @@ public class HistogramDisplay2 extends BorderPane {
             } else if (selectedLength < threshold) {
                 // else if blue part is behind text, and selected part (red or yellow) is not
                 binCountlabel.pseudoClassStateChanged(PseudoClass.getPseudoClass("bar-bin-count-unselected"), true);
-            } else if (!bin.getIsActivated()) {
+            } else if (!bin.isActivated()) {
                 // else the selected part (red or yellow) must be behind text, figure out if it's red or yellow
                 // is red
                 binCountlabel.pseudoClassStateChanged(PseudoClass.getPseudoClass("bar-bin-count-selected"), true);
@@ -745,7 +745,7 @@ public class HistogramDisplay2 extends BorderPane {
         barHeight = (barHeightBase * FontUtilities.getApplicationFontSize()) / DEFAULT_FONT_SIZE;
 
         final int defaultAdjustedBarHeight = DEFAULT_BAR_HEIGHT * FontUtilities.getApplicationFontSize() / DEFAULT_FONT_SIZE;
-        minHeaderTextHeight = defaultAdjustedBarHeight / 2;
+        minHeaderTextHeight = defaultAdjustedBarHeight / 2F;
         maxHeaderTextHeight = defaultAdjustedBarHeight * 1.5F;
 
         tableView.setStyle(FONT_SIZE_CSS_PROPERTY + barHeight * FONT_SCALE_FACTOR);

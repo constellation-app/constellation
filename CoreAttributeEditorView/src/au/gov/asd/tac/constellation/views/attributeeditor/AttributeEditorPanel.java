@@ -158,8 +158,8 @@ public class AttributeEditorPanel extends BorderPane {
     private static final String SCHEMA_ATTRIBUTE_COLOR = DARK_MODE ? "#333333" : "#d6d6d6";
 
     private StackPane root;
-    private List<VBox> valueTitledPaneContainers = new ArrayList<>();
-    private VBox titledPaneHeadingsContainer;
+    private final List<VBox> valueTitledPaneContainers = new ArrayList<>();
+    private final VBox titledPaneHeadingsContainer;
     private final ScrollPane scrollPane = new ScrollPane();
     private final MenuBar optionsBar = new MenuBar();
     private final Menu optionsMenu = new Menu("Options");

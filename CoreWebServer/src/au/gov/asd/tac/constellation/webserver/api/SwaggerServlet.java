@@ -26,7 +26,6 @@ import au.gov.asd.tac.constellation.webserver.restapi.RestServiceUtilities;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -35,6 +34,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import org.openide.util.NbPreferences;
 import org.openide.util.lookup.ServiceProvider;
@@ -70,6 +71,8 @@ import org.openide.util.lookup.ServiceProvider;
         urlPatterns = {"/swagger/*", "/swagger-ui/*"})
 public class SwaggerServlet extends ConstellationHttpServlet {
 
+    private static final Logger LOGGER = Logger.getLogger(SwaggerServlet.class.getName());
+
     /**
      * This *must* match the URL pattern for RestServiceServlet.
      */
@@ -81,7 +84,7 @@ public class SwaggerServlet extends ConstellationHttpServlet {
     private static final String RESPONSES = "responses";
 
     @Override
-    protected void doGet(final HttpServletRequest request, final HttpServletResponse response) throws ServletException {
+    protected void doGet(final HttpServletRequest request, final HttpServletResponse response) {
         final String requestPath = request.getPathInfo();
         final String fileName = request.getServletPath().substring(1) + requestPath;
 
@@ -187,7 +190,7 @@ public class SwaggerServlet extends ConstellationHttpServlet {
                 }
             }
         } catch (final IOException ex) {
-            throw new ServletException(ex);
+            LOGGER.log(Level.SEVERE, ex.getLocalizedMessage(), ex);
         }
     }
 }

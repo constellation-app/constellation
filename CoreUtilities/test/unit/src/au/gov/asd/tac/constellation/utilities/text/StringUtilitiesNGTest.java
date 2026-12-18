@@ -200,7 +200,7 @@ public class StringUtilitiesNGTest {
     @Test
     public void unescapeString() {
         final String escapedString = "This is a test \\\\t \\t \t";
-        final char[] metaCharacters = new char[]{'t'};
+        final char[] metaCharacters = {'t'};
         assertEquals(StringUtilities.unescapeString(escapedString, metaCharacters),
                 "This is a test t t \t");
         assertEquals(StringUtilities.unescapeString(null, metaCharacters), null);

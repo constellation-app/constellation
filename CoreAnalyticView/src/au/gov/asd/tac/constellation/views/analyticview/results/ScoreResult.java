@@ -20,6 +20,7 @@ import au.gov.asd.tac.constellation.views.analyticview.results.ScoreResult.Eleme
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -109,9 +110,29 @@ public class ScoreResult extends AnalyticResult<ElementScore> {
 
         @Override
         public int compareTo(final ElementScore other) {
-            final float otherMeanScore = other.namedScores.values().stream().reduce((x, y) -> x + y).orElse((float) 0.0) / other.namedScores.values().size();
-            final float thisMeanScore = this.namedScores.values().stream().reduce((x, y) -> x + y).orElse((float) 0.0) / this.namedScores.values().size();
+            final float otherMeanScore = other.namedScores.values().stream().reduce((x, y) -> x + y).orElse(0F) / other.namedScores.values().size();
+            final float thisMeanScore = this.namedScores.values().stream().reduce((x, y) -> x + y).orElse(0F) / this.namedScores.values().size();
             return Float.compare(otherMeanScore, thisMeanScore);
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 3;
+            hash = 17 * hash + Objects.hashCode(namedScores);
+            return hash;
+        }
+
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            
+            final ElementScore other = (ElementScore) obj;
+            return Objects.equals(this.namedScores, other.namedScores);
         }
     }
 }

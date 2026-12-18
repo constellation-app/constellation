@@ -184,7 +184,7 @@ public class NestedKTrussDisplayPanel extends JPanel implements MouseInputListen
                 if (!numDescendants.containsKey(i)) {
                     numDescendants.put(i, 0);
                 }
-                final int currentDescendants = numDescendants.get(i) + (!numDescendants.containsKey(parent) ? 0 : numDescendants.get(parent));
+                final int currentDescendants = numDescendants.get(i) + (numDescendants.containsKey(parent) ? numDescendants.get(parent) : 0);
                 numDescendants.put(parent, currentDescendants + 1);
             }
         }

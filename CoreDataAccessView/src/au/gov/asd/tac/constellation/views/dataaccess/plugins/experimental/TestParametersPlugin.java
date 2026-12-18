@@ -83,12 +83,7 @@ import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.paint.Color;
 import javafx.stage.FileChooser.ExtensionFilter;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.openide.util.NbBundle.Messages;
@@ -406,10 +401,12 @@ public class TestParametersPlugin extends RecordStoreQueryPlugin implements Data
         LOGGER.log(Level.INFO, "localdate: {0} ", localDate);
         if (localDate != null) {
             final Calendar cal = LocalDateParameterType.toCalendar(localDate);
-            LOGGER.log(Level.INFO, "{0}", String.format("toDate: [%s] [%04d-%02d-%02d]",
-                    cal, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)));
-            LOGGER.log(Level.INFO, "{0}", String.format("fields: [%04d-%02d-%02d]",
-                    localDate.get(ChronoField.YEAR), localDate.get(ChronoField.MONTH_OF_YEAR), localDate.get(ChronoField.DAY_OF_MONTH)));
+            final String toDate = String.format("toDate: [%s] [%04d-%02d-%02d]",
+                    cal, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH));
+            LOGGER.log(Level.INFO, "{0}", toDate);
+            final String fields = String.format("fields: [%04d-%02d-%02d]",
+                    localDate.get(ChronoField.YEAR), localDate.get(ChronoField.MONTH_OF_YEAR), localDate.get(ChronoField.DAY_OF_MONTH));
+            LOGGER.log(Level.INFO, "{0}", fields);
         }
 
         // Using PluginParameter<MultiChoiceParameterValue>
@@ -472,7 +469,7 @@ public class TestParametersPlugin extends RecordStoreQueryPlugin implements Data
             final String fnam = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss")) + "-testChainer.txt";
             final File fout = new File(outputDir, fnam);
             try (final PrintWriter writer = new PrintWriter(fout, StandardCharsets.UTF_8.name())) {
-                parameters.getParameters().values().stream().forEach(param -> writer.printf("%s: '%s'", param.getName(), param.getStringValue()));
+                parameters.getParameters().values().forEach(param -> writer.printf("%s: '%s'", param.getName(), param.getStringValue()));
             } catch (final FileNotFoundException ex) {
                 LOGGER.log(Level.SEVERE, "File not found", ex);
             } catch (final UnsupportedEncodingException ex) {

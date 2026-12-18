@@ -266,11 +266,9 @@ public class DataAccessUtilities {
                 });
 
         // Remove any overridden plugins.
-        pluginOverrides.stream()
-                .forEach(pluginToRemoveName
-                        -> // Gets all the plugin type lists it could be in basically itself
-                        // and favourites at most
-                        pluginNameToType.get(pluginToRemoveName)
+        pluginOverrides.forEach(pluginToRemoveName 
+                -> // Gets all the plugin type lists it could be in basically itself and favourites at most
+                pluginNameToType.get(pluginToRemoveName)
                         .forEach(pluginToRemoveType -> {
                             // For the given plugin name and type get the list that the plugin will be in
                             final List<DataAccessPlugin> pluginList = plugins.get(pluginToRemoveType);

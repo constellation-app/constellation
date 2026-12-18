@@ -174,7 +174,7 @@ public class BoundingBoxUtilitiesNGTest {
         
         
         final BoundingBox box = new BoundingBox();
-        final int[] vertices = new int[]{vxId2, vxId3};
+        final int[] vertices = {vxId2, vxId3};
         
         assertNull(box.getBoundingBoxMinimum());
         assertNull(box.getBoundingBoxMaximum());

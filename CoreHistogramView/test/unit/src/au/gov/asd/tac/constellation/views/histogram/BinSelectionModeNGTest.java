@@ -154,8 +154,8 @@ public class BinSelectionModeNGTest {
 
             instance.mousePressed(shiftDownArray[i], controlDownArray[i], new Bin[]{bin1, bin2}, dragStart, dragEnd);
 
-            assertEquals(bin1.getIsActivated(), true);
-            assertEquals(bin2.getIsActivated(), false);
+            assertEquals(bin1.isActivated(), true);
+            assertEquals(bin2.isActivated(), false);
         }
     }
 
@@ -180,17 +180,17 @@ public class BinSelectionModeNGTest {
 
         for (int i = 0; i < numTests; i++) {
             final Bin bin1 = new StringBin();
-            bin1.setIsActivated(false);
+            bin1.setActivated(false);
             bin1.setSavedActivated(false);
 
             final Bin bin2 = new StringBin();
-            bin2.setIsActivated(true);
+            bin2.setActivated(true);
             bin2.setSavedActivated(true);
 
             instance.mouseDragged(shiftDownArray[i], controlDownArray[i], new Bin[]{bin1, bin2}, dragStart, oldDragEnd, newDragEnd);
 
-            assertEquals(bin1.getIsActivated(), true);
-            assertEquals(bin2.getIsActivated(), expectedActivatedArray[i]);
+            assertEquals(bin1.isActivated(), true);
+            assertEquals(bin2.isActivated(), expectedActivatedArray[i]);
         }
     }
 
@@ -214,17 +214,17 @@ public class BinSelectionModeNGTest {
 
         for (int i = 0; i < numTests; i++) {
             final Bin bin1 = new StringBin();
-            bin1.setIsActivated(false);
+            bin1.setActivated(false);
             bin1.setSavedActivated(false);
 
             final Bin bin2 = new StringBin();
-            bin2.setIsActivated(true);
+            bin2.setActivated(true);
             bin2.setSavedActivated(true);
 
             instance.mousePressed(shiftDownArray[i], controlDownArray[i], new Bin[]{bin1, bin2}, dragStart, dragEnd);
 
-            assertEquals(bin1.getIsActivated(), true);
-            assertEquals(bin2.getIsActivated(), expectedActivatedArray[i]);
+            assertEquals(bin1.isActivated(), true);
+            assertEquals(bin2.isActivated(), expectedActivatedArray[i]);
         }
     }
 

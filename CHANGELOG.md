@@ -1,5 +1,8 @@
 # Constellation Changes
 
+## Changes in December 2026
+-   Removed `editor-dark.css`, `find-view.css`, and `constellation.css` which were unused.
+
 ## Changes in November 2026
 -   Removed `SelectableIconLabel` which was unused.
 -   Removed `ConversationBackgroundProvider` interface and renamed `DefaultConversationBackgroundProvider` to `ConversationBackgroundProvider`.

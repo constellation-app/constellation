@@ -95,7 +95,7 @@ public class BinCollection {
 
     public void deactivateBins() {
         for (final Bin bin : bins) {
-            bin.setIsActivated(false);
+            bin.setActivated(false);
         }
     }
 
@@ -180,7 +180,7 @@ public class BinCollection {
     public void filterSelection(final GraphWriteMethods graph) {
         binSelector.setElementType(graph, elementType);
         for (final Bin bin : bins) {
-            if (!bin.getIsActivated()) {
+            if (!bin.isActivated()) {
                 bin.setSelectedCount(0);
                 int position = bin.getFirstElement();
                 while (position >= 0) {
@@ -189,15 +189,15 @@ public class BinCollection {
                     position = binElements[position];
                 }
             }
-            bin.setIsActivated(false);
+            bin.setActivated(false);
         }
     }
 
     public void expandSelection(final GraphWriteMethods graph) {
         binSelector.setElementType(graph, elementType);
         for (final Bin bin : bins) {
-            if (bin.getIsActivated()) {
-                bin.setIsActivated(false);
+            if (bin.isActivated()) {
+                bin.setActivated(false);
                 bin.setSelectedCount(bin.getElementCount());
                 int position = bin.getFirstElement();
                 while (position >= 0) {

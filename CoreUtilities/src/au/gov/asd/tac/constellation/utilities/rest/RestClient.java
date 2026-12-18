@@ -104,7 +104,7 @@ public abstract class RestClient {
                     }
                     query.append(String.format("%s=%s", key, value));
                 } else {
-                    LOGGER.log(Level.INFO, "{0}", String.format("Unable to add rest key/value: %s=%s to URL=%s", key, value, url));
+                    LOGGER.log(Level.INFO, "Unable to add rest key/value: {0}={1} to URL={2}", new Object[]{key, value, url});
                 }
             }
         }
@@ -443,9 +443,9 @@ public abstract class RestClient {
             sb.append(String.format("message : %s%n", responseMessage));
             sb.append(DASH_STRING);
             if (headerFields != null) {
-                headerFields.entrySet().stream().forEach(header -> {
+                headerFields.entrySet().forEach(header -> {
                     sb.append(String.format("header  : %s%n", header.getKey()));
-                    header.getValue().stream().forEach(v -> sb.append(String.format("        : %s%n", v)));
+                    header.getValue().forEach(v -> sb.append(String.format("        : %s%n", v)));
                 });
 
                 sb.append(DASH_STRING);

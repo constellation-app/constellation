@@ -84,7 +84,7 @@ public class ComponentSubgraph implements GraphWriteMethods {
     public ComponentSubgraph(final GraphWriteMethods proxy, final Set<Integer> includedVertexIDs) {
         this.proxy = proxy;
         this.includedVertexIDs = new BitSet();
-        includedVertexIDs.stream().forEach(this.includedVertexIDs::set);
+        includedVertexIDs.forEach(this.includedVertexIDs::set);
         vertexList = new int[includedVertexIDs.size()];
         vertexPositions = new int[proxy.getVertexCapacity()];
         int pos = 0;

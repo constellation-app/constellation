@@ -86,7 +86,7 @@ public final class GraphRenderable implements GLRenderable {
     private final BlazeBatcher blazeBatcher = new BlazeBatcher();
 
     // We need default values for the background and the draw flags, as the earlier we always display (even with no data) and we check the latter to tell us what to display (again, even with no data).
-    private float[] graphBackgroundColor = new float[]{ConstellationColor.BLACK.getRed(), ConstellationColor.BLACK.getGreen(), ConstellationColor.BLACK.getBlue(), 1};
+    private float[] graphBackgroundColor = {ConstellationColor.BLACK.getRed(), ConstellationColor.BLACK.getGreen(), ConstellationColor.BLACK.getBlue(), 1};
     private DrawFlags drawFlags = DrawFlags.NONE;
     private Camera camera;
     // How many pixels per world unit exist at distance 1

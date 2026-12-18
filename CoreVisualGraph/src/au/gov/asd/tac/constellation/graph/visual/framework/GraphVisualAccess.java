@@ -756,7 +756,7 @@ public final class GraphVisualAccess implements VisualAccess {
                     connectionElementIds[currentPos] = linkId;
                     currentPos++;
                     break;
-                default:
+                case null, default:
                     break;
             }
         }

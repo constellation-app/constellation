@@ -315,7 +315,7 @@ public final class PluginParametersPane extends GridPane {
 
         private final String message;
         private final int fontSize;
-        private ImageView warningIcon;
+        private final ImageView warningIcon;
         private Label warningLabel;
         private SimpleDoubleProperty maxParamWidth = new SimpleDoubleProperty(0);
 

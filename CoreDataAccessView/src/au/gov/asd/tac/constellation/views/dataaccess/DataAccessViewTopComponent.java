@@ -77,7 +77,7 @@ public final class DataAccessViewTopComponent extends JavaFxTopComponent<DataAcc
     private final ExecutorService executorService = ConstellationGlobalThreadPool.getThreadPool().getFixedThreadPool("DAV-Thread", 1);
     private final DataAccessPane dataAccessPane;
 
-    private LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<Object> queue = new LinkedBlockingQueue<>();
     private Thread refreshThread;
     private final Runnable refreshRunnable;
     private long latestGraphChangeID = 0;

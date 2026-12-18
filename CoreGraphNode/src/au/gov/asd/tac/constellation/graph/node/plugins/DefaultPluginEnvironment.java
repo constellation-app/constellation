@@ -118,7 +118,7 @@ public class DefaultPluginEnvironment extends PluginEnvironment {
                 LOGGER.log(Level.SEVERE, ex.getLocalizedMessage());
             }
 
-            final PluginManager manager = new PluginManager(DefaultPluginEnvironment.this, plugin, graph, interactive, synchronizer);
+            final PluginManager manager = new PluginManager(this, plugin, graph, interactive, synchronizer);
             final PluginGraphs graphs = new DefaultPluginGraphs(manager);
             final PluginInteraction interaction = new DefaultPluginInteraction(manager, currentReport);
 
@@ -209,7 +209,7 @@ public class DefaultPluginEnvironment extends PluginEnvironment {
             callingConstraints.setCurrentReport(currentReport);
         }
 
-        final PluginManager manager = new PluginManager(DefaultPluginEnvironment.this, plugin, graph, interactive, null);
+        final PluginManager manager = new PluginManager(this, plugin, graph, interactive, null);
         final PluginGraphs graphs = new DefaultPluginGraphs(manager);
         final PluginInteraction interaction = new DefaultPluginInteraction(manager, currentReport);
 
@@ -291,7 +291,7 @@ public class DefaultPluginEnvironment extends PluginEnvironment {
             callingConstraints.setCurrentReport(currentReport);
         }
         
-        final PluginManager manager = new PluginManager(DefaultPluginEnvironment.this, plugin, graph, interactive, null);
+        final PluginManager manager = new PluginManager(this, plugin, graph, interactive, null);
         final PluginInteraction interaction = new DefaultPluginInteraction(manager, currentReport);
         try {
             ConstellationLogger.getDefault().pluginStarted(plugin, parameters, GraphNode.getGraph(graph != null ? graph.getId() : null));
@@ -361,7 +361,7 @@ public class DefaultPluginEnvironment extends PluginEnvironment {
             callingConstraints.setCurrentReport(currentReport);
         }
 
-        final PluginManager manager = new PluginManager(DefaultPluginEnvironment.this, plugin, graph, interactive, null);
+        final PluginManager manager = new PluginManager(this, plugin, graph, interactive, null);
         final PluginInteraction interaction = new DefaultPluginInteraction(manager, currentReport);
         try {
             ConstellationLogger.getDefault().pluginStarted(plugin, parameters, GraphNode.getGraph(graph != null ? graph.getId() : null));
@@ -483,7 +483,7 @@ public class DefaultPluginEnvironment extends PluginEnvironment {
                 interaction.notify(level, displayMessage);
                 final PluginException nonPopupEx = new PluginException(PluginNotificationLevel.ERROR, NotifyDisplayer.BLOCK_POPUP_FLAG + displayMessage);
                 nonPopupEx.setStackTrace(ex.getStackTrace() != null ? ex.getStackTrace() : new StackTraceElement[]{});
-                LOGGER.log(Level.INFO, String.format("Plugin exception caught in %s", pluginName), nonPopupEx);
+                LOGGER.log(Level.INFO, nonPopupEx, () -> "Plugin exception caught in " + pluginName);
             } else {
                 final String message = String.format("Unexpected exception caught in %s", pluginName);
                 switch (level) {

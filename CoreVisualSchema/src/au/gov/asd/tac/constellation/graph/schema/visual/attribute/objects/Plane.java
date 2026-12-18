@@ -235,7 +235,7 @@ public final class Plane {
 
                 jg.writeStringField("plane_ref", reference);
 
-                LOGGER.log(Level.INFO, "{0}", String.format("Write plane '%s', byteLabel '%s', size %d", label, reference, bytes.length));
+                LOGGER.log(Level.INFO, "Write plane ''{0}'', byteLabel ''{1}'', size {2}", new Object[]{label, reference, bytes.length});
             }
         }
     }

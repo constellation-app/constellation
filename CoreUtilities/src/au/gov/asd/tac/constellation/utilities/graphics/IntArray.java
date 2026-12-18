@@ -486,17 +486,17 @@ public final class IntArray implements Iterable<Integer> {
      */
     public class Itr implements Iterator<Integer> {
 
-        final int size;
+        final int itrSize;
         int cursor;
 
         Itr() {
             cursor = 0;
-            size = size();
+            itrSize = size();
         }
 
         @Override
         public boolean hasNext() {
-            return cursor < size;
+            return cursor < itrSize;
         }
 
         @Override

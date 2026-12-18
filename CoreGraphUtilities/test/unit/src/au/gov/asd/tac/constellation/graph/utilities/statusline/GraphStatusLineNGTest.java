@@ -53,15 +53,13 @@ public class GraphStatusLineNGTest {
 
     @Test
     public void testInstantiation() {
-
         try (
                 final MockedStatic<SwingUtilities> swingUtilsMockedStatic = Mockito.mockStatic(SwingUtilities.class);
                 final MockedConstruction<JButton> mockedButton = mockConstruction(JButton.class); 
                 final MockedConstruction<JPanel> mockedPanel = mockConstruction(JPanel.class); 
                 final MockedStatic<Utilities> utilitiesMockedStatic = Mockito.mockStatic(Utilities.class); 
                 final MockedStatic<TopComponent> topComponentMockedStatic = Mockito.mockStatic(TopComponent.class);) {
-
-            final UserInterfaceIconProvider userInterfaceIconProvider = mock(UserInterfaceIconProvider.class);
+            
             final Lookup.Result<GraphNode> mockResult = mock(Result.class);
             final Lookup mockLookup = mock(Lookup.class);
             when(mockLookup.lookupResult(GraphNode.class)).thenReturn(mockResult);

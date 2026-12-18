@@ -22,12 +22,12 @@ import org.openide.util.lookup.ServiceProvider;
 /**
  * Node Graph Labels Attribute Description.
  * <p>
- * Note that this attribute description should no longer be used and only
- * remains to support legacy graph files.
+ * @deprecated Note that this attribute description should no longer be used and 
+ * only remains to support legacy graph files.
  *
  * @author twilight_sparkle
  */
-@Deprecated
+@Deprecated(forRemoval = false)
 @ServiceProvider(service = AttributeDescription.class)
 public final class VertexGraphLabelsAttributeDescriptionV0 extends AbstractObjectAttributeDescription<ElementGraphLabelsV0> {
 

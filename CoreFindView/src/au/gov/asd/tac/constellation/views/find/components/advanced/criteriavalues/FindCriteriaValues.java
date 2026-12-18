@@ -24,9 +24,9 @@ import java.util.Objects;
  */
 public class FindCriteriaValues {
 
-    private String attributeType;
-    private String attribute;
-    private String filter;
+    private final String attributeType;
+    private final String attribute;
+    private final String filter;
 
     public FindCriteriaValues(final String attributeType, final String attribute, final String filter) {
         this.attributeType = attributeType;

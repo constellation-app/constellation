@@ -46,7 +46,7 @@ public class ProxyUtilities implements PreferenceChangeListener {
 
     public ProxyUtilities() {
         NbPreferences.forModule(ProxyPreferenceKeys.class)
-                .addPreferenceChangeListener(ProxyUtilities.this);
+                .addPreferenceChangeListener(this);
     }
 
     @Override

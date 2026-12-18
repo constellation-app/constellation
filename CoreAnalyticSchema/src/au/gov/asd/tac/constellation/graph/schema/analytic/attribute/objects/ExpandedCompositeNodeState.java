@@ -109,7 +109,7 @@ public class ExpandedCompositeNodeState {
         idToCopiedId.put(vxId, copiedId[0]);
 
         // Add to the expansion store those transactions between this vertex and all vertices already added to the expansion store
-        idToCopiedId.entrySet().stream().forEach(entry
+        idToCopiedId.entrySet().forEach(entry
                 -> GraphRecordStoreUtilities.copyTransactionsBetweenVertices(wg, constituentNodeStore, vxId, entry.getKey(), copiedId[0], entry.getValue())
         );
 
@@ -175,7 +175,7 @@ public class ExpandedCompositeNodeState {
         }
 
         // The contracted state of this composite node, to be set on the composite node after it has been created.
-        final float[] mean = new float[]{x, y, z};
+        final float[] mean = {x, y, z};
         final ContractedCompositeNodeState contractionState = new ContractedCompositeNodeState(constituentNodeStore, expandedIds, affectedExpandedIds, mean);
 
         final RecordStore addToGraphStore = new GraphRecordStore();

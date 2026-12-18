@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Logger;
 
 /**
  * Utility for encoding and decoding geohashes, as well as performing various
@@ -125,8 +124,8 @@ public class Geohash {
      */
     public static String encode(final double latitude, final double longitude, final int length, final Base base) {
         final char[] geohash = new char[length];
-        final double[] latitudeRange = new double[]{base.minLatitude, base.maxLatitude};
-        final double[] longitudeRange = new double[]{base.minLongitude, base.maxLongitude};
+        final double[] latitudeRange = {base.minLatitude, base.maxLatitude};
+        final double[] longitudeRange = {base.minLongitude, base.maxLongitude};
 
         double mid;
         int c = 0;
@@ -178,8 +177,8 @@ public class Geohash {
             throw new IllegalArgumentException("The provided geohash is null");
         }
 
-        final double[] latitudeRange = new double[]{base.minLatitude, base.maxLatitude};
-        final double[] longitudeRange = new double[]{base.minLongitude, base.maxLongitude};
+        final double[] latitudeRange = {base.minLatitude, base.maxLatitude};
+        final double[] longitudeRange = {base.minLongitude, base.maxLongitude};
         double latitudeError = base.maxLatitude;
         double longitudeError = base.maxLongitude;
 

@@ -65,8 +65,8 @@ import org.openide.windows.TopComponent;
 public final class ScatterPlotTopComponent extends JavaFxTopComponent<ScatterPlotPane> {
 
     private ScatterPlotState currentState;
-    private ScatterPlotPane scatterPlotPane;
-    private Consumer<Graph> selectionHandler;
+    private final ScatterPlotPane scatterPlotPane;
+    private final Consumer<Graph> selectionHandler;
     private Consumer<Graph> refreshHandler;
     private AttributeValueMonitor xAttributeMonitor;
     private AttributeValueMonitor yAttributeMonitor;
@@ -80,7 +80,7 @@ public final class ScatterPlotTopComponent extends JavaFxTopComponent<ScatterPlo
         initComponents();
 
         currentState = null;
-        scatterPlotPane = new ScatterPlotPane(ScatterPlotTopComponent.this);
+        scatterPlotPane = new ScatterPlotPane(this);
         initContent();
 
         selectionHandler = graph -> {

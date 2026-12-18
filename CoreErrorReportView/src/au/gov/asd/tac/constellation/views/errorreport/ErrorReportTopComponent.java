@@ -74,11 +74,9 @@ import org.openide.util.NbBundle;
 import org.openide.windows.TopComponent;
 
 /**
+ * The ErrorReportTopComponent provides the UI for the entire error report.
  *
  * @author OrionsGuardian
- */
-/**
- * The ErrorReportTopComponent provides the UI for the entire error report.
  */
 @TopComponent.Description(
         preferredID = "ErrorReportTopComponent",
@@ -167,7 +165,7 @@ public class ErrorReportTopComponent extends JavaFxTopComponent<BorderPane> {
     private boolean iconFlashing = false;
     private boolean alertStateActive = true;
 
-    private AtomicBoolean updateInProgress = new AtomicBoolean(false);
+    private final AtomicBoolean updateInProgress = new AtomicBoolean(false);
 
     private Image alertIcon = null;
     private Image defaultIcon = null;
@@ -992,13 +990,15 @@ public class ErrorReportTopComponent extends JavaFxTopComponent<BorderPane> {
         final Button blockPopupsButton = new Button("");
         blockPopupsButton.setStyle(FX_BACKGROUND + (DARK_MODE ? "#404040" : "#aabaca") + ";" + " -fx-border-color: #606060");
         blockPopupsButton.setGraphic(entry.isBlockRepeatedPopups() ? blockPopups : allowPopups);
-        blockPopupsButton.setTooltip(entry.isBlockRepeatedPopups() ? new Tooltip("Popups Blocked.\nRight click to review exception") : new Tooltip("Popups Allowed.\nRight click to review exception"));
+        final String popupsMessage = entry.isBlockRepeatedPopups() ? "Popups Blocked.\nRight click to review exception" : "Popups Allowed.\nRight click to review exception";
+        blockPopupsButton.setTooltip(new Tooltip(popupsMessage));
         blockPopupsButton.setPadding(new Insets(2, 2, 2, 2));
         blockPopupsButton.setOnAction((final ActionEvent event) -> {
             entry.setBlockRepeatedPopups(!entry.isBlockRepeatedPopups());
             ErrorReportSessionData.getInstance().updateDisplayedEntryScreenSettings(entry.getEntryId(), null, entry.isBlockRepeatedPopups(), null, null);
             blockPopupsButton.setGraphic(entry.isBlockRepeatedPopups() ? blockPopups : allowPopups);
-            blockPopupsButton.setTooltip(entry.isBlockRepeatedPopups() ? new Tooltip("Popups Blocked.\nRight click to review exception") : new Tooltip("Popups Allowed.\nRight click to review exception"));
+            final String popupsMessage1 = entry.isBlockRepeatedPopups() ? "Popups Blocked.\nRight click to review exception" : "Popups Allowed.\nRight click to review exception";
+            blockPopupsButton.setTooltip(new Tooltip(popupsMessage1));
         });
         final ContextMenu contextMenu = new ContextMenu();
         final MenuItem redisplay = new MenuItem("Redisplay Exception Dialog");
