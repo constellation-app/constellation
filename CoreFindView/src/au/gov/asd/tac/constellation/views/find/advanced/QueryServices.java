@@ -138,7 +138,7 @@ public class QueryServices {
      * @param clearSelection <code>true</code> to clear previously selected
      * items on the graph, <code>false</code> to add to them.
      */
-    public static void selectOnGraph(final GraphWriteMethods graph, final List<FindResult> content, final boolean clearSelection) {
+    public static void selectOnGraph(final GraphWriteMethods graph, final Iterable<FindResult> content, final boolean clearSelection) {
         if (clearSelection) {
             clearSelection(graph);
         }
@@ -148,7 +148,7 @@ public class QueryServices {
         final int selectedEdgeAttr = graph.getAttribute(GraphElementType.EDGE, SELECTED);
         final int selectedTranAttr = graph.getAttribute(GraphElementType.TRANSACTION, SELECTED);
 
-        for (FindResult result : content) {
+        for (final FindResult result : content) {
             final int id = result.getID();
             final GraphElementType type = result.getType();
             final long uid = type.getUID(graph, id);
