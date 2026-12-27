@@ -76,9 +76,23 @@ final class ApplicationOptionsPanel extends JPanel {
         return (Integer) autosaveSpinner.getModel().getValue();
     }
 
-    /** Get the value in the textfield from the spinner editor */
+    /**
+     * Get the text field for the autosave interval.
+     *
+     * @return The autosave spinner's editor field.
+     */
+    JTextField getAutosaveEditor() {
+        return ((JSpinner.DefaultEditor) autosaveSpinner.getEditor()).getTextField();
+    }
+
+    /**
+     * Get the autosave frequency being edited, before the spinner commits it.
+     *
+     * @return The entered frequency, or zero while the editor is blank.
+     */
     public int getAutosaveEditorFrequency() {
-        return Integer.parseInt(((JSpinner.DefaultEditor)autosaveSpinner.getEditor()).getTextField().getText());        
+        final String text = getAutosaveEditor().getText();
+        return text.isBlank() ? 0 : Integer.parseInt(text);
     }
 
     public void setAutosaveFrequency(final int autosaveFrequency) {
