@@ -1,5 +1,8 @@
 # Constellation Changes
 
+## Changes in December 2026
+-   Fixed an exception when clearing the autosave interval in the application options.
+
 ## Changes in November 2026
 -   Removed `SelectableIconLabel` which was unused.
 -   Removed `ConversationBackgroundProvider` interface and renamed `DefaultConversationBackgroundProvider` to `ConversationBackgroundProvider`.

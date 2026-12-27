@@ -16,6 +16,8 @@
 package au.gov.asd.tac.constellation.preferences;
 
 import java.awt.GraphicsEnvironment;
+import java.lang.reflect.InvocationTargetException;
+import javax.swing.SwingUtilities;
 import static org.testng.Assert.assertEquals;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
@@ -84,6 +86,27 @@ public class ApplicationOptionsPanelNGTest {
         instance.setAutosaveFrequency(autosaveFrequency);
         assertEquals(instance.getAutosaveFrequency(), autosaveFrequency);
 
+    }
+
+    /**
+     * Clearing the editor must leave the committed frequency intact while the user types a replacement.
+     *
+     * @throws InterruptedException if interrupted while waiting for the event dispatch thread
+     * @throws InvocationTargetException if the edit fails on the event dispatch thread
+     */
+    @Test
+    public void testGetAutosaveEditorFrequencyWhileEditing() throws InterruptedException, InvocationTargetException {
+        SwingUtilities.invokeAndWait(() -> {
+            final ApplicationOptionsPanel panel = new ApplicationOptionsPanel();
+            panel.setAutosaveFrequency(10);
+
+            panel.getAutosaveEditor().setText("");
+            assertEquals(panel.getAutosaveEditorFrequency(), 0);
+            assertEquals(panel.getAutosaveFrequency(), 10);
+
+            panel.getAutosaveEditor().setText("15");
+            assertEquals(panel.getAutosaveEditorFrequency(), 15);
+        });
     }
 
     /**
